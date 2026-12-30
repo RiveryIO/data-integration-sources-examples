@@ -1,0 +1,463 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "Viasource from S3 to Raw_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2023-10-03T08:34:45.670000Z",
+    "last_updated_at": "2026-12-30T08:14:34.292000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "s3",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "file_delimiter": "\\r\\n",
+        "file_pattern": "*.xlsx",
+        "filters": [
+          {
+            "file_adjs": {},
+            "file_type": "excel",
+            "fields": [
+              {
+                "source_type": "source",
+                "type": "TIMESTAMP",
+                "name": "call_date",
+                "alias": "call_date"
+              },
+              {
+                "source_type": "source",
+                "type": "TIMESTAMP",
+                "name": "entry_date",
+                "alias": "entry_date"
+              },
+              {
+                "source_type": "source",
+                "length": 64,
+                "type": "STRING",
+                "name": "user_id",
+                "alias": "user_id"
+              },
+              {
+                "source_type": "source",
+                "type": "STRING",
+                "name": "session_ID",
+                "alias": "session_id"
+              },
+              {
+                "source_type": "source",
+                "length": 9223372036000000000,
+                "type": "INTEGER",
+                "name": "ma_lead_id",
+                "alias": "ma_lead_id"
+              },
+              {
+                "source_type": "source",
+                "length": 2147483648,
+                "type": "INTEGER",
+                "name": "phone_number",
+                "alias": "phone_number"
+              },
+              {
+                "source_type": "source",
+                "type": "TIMESTAMP",
+                "name": "modify_date",
+                "alias": "modify_date"
+              },
+              {
+                "source_type": "source",
+                "length": 1,
+                "type": "STRING",
+                "name": "transfer",
+                "alias": "transfer"
+              },
+              {
+                "source_type": "source",
+                "length": 1,
+                "type": "STRING",
+                "name": "successful_transfer",
+                "alias": "successful_transfer"
+              },
+              {
+                "source_type": "source",
+                "length": 1,
+                "type": "STRING",
+                "name": "contacted",
+                "alias": "contacted"
+              },
+              {
+                "source_type": "source",
+                "length": 64,
+                "type": "STRING",
+                "name": "last_dispo",
+                "alias": "last_dispo"
+              },
+              {
+                "source_type": "source",
+                "length": 8,
+                "type": "INTEGER",
+                "name": "called_count",
+                "alias": "called_count"
+              }
+            ],
+            "csv_details": {
+              "quotechar": "\"",
+              "delimiter": ","
+            },
+            "source_column_by": "name",
+            "has_headers": true,
+            "header_row": 1,
+            "required_tabs": 1
+          }
+        ],
+        "connection_type": "aws",
+        "interval_time": "dont_split",
+        "fz_partition": "d",
+        "source_format": "CSV",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "gzipTypeMust": null,
+        "start_date": "2023-10-17 10:00:29",
+        "extract_method": "incremental_modified_timestamp",
+        "end_date": null,
+        "quote": "\"",
+        "required_mapping_flag": false,
+        "fz_batched": true,
+        "number_files_to_pull": 1,
+        "copied_files": "remain_original",
+        "interval_type": "datetime",
+        "bucket": "<YOUR_BUCKET>",
+        "file_path": "<YOUR_FILE_PATH>",
+        "delimiter": ","
+      }
+    },
+    "target": {
+      "name": "bigquery",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "",
+            "type": "TIMESTAMP",
+            "expression": "CURRENT_TIMESTAMP()",
+            "length": 256,
+            "id": "115064",
+            "fieldName": "elt_date"
+          },
+          {
+            "name": "call_date",
+            "type": "TIMESTAMP",
+            "alias": "call_date",
+            "fields": [],
+            "dateFormat": "yyyy-mm-dd HH:MM:SS",
+            "fieldName": "call_date",
+            "id": "call_date"
+          },
+          {
+            "name": "entry_date",
+            "type": "TIMESTAMP",
+            "alias": "entry_date",
+            "fields": [],
+            "dateFormat": "yyyy-mm-dd HH:MM:SS",
+            "fieldName": "entry_date",
+            "id": "entry_date"
+          },
+          {
+            "name": "user_id",
+            "type": "STRING",
+            "alias": "user_id",
+            "fields": [],
+            "fieldName": "user_id",
+            "id": "user_id"
+          },
+          {
+            "name": "session_ID",
+            "type": "STRING",
+            "alias": "session_id",
+            "fields": [],
+            "fieldName": "session_ID",
+            "id": "session_id"
+          },
+          {
+            "name": "ma_lead_id",
+            "type": "INTEGER",
+            "alias": "ma_lead_id",
+            "fields": [],
+            "fieldName": "ma_lead_id",
+            "id": "ma_lead_id"
+          },
+          {
+            "name": "phone_number",
+            "type": "INTEGER",
+            "alias": "phone_number",
+            "fields": [],
+            "fieldName": "phone_number",
+            "id": "phone_number"
+          },
+          {
+            "name": "modify_date",
+            "type": "TIMESTAMP",
+            "alias": "modify_date",
+            "fields": [],
+            "dateFormat": "yyyy-mm-dd HH:MM:SS",
+            "fieldName": "modify_date",
+            "id": "modify_date"
+          },
+          {
+            "name": "transfer",
+            "type": "STRING",
+            "alias": "transfer",
+            "fields": [],
+            "fieldName": "transfer",
+            "id": "transfer"
+          },
+          {
+            "name": "successful_transfer",
+            "type": "STRING",
+            "alias": "successful_transfer",
+            "fields": [],
+            "fieldName": "successful_transfer",
+            "id": "successful_transfer"
+          },
+          {
+            "name": "contacted",
+            "type": "STRING",
+            "alias": "contacted",
+            "fields": [],
+            "fieldName": "contacted",
+            "id": "contacted"
+          },
+          {
+            "name": "last_dispo",
+            "type": "STRING",
+            "alias": "last_dispo",
+            "fields": [],
+            "fieldName": "last_dispo",
+            "id": "last_dispo"
+          },
+          {
+            "name": "called_count",
+            "type": "INTEGER",
+            "alias": "called_count",
+            "fields": [],
+            "fieldName": "called_count",
+            "id": "called_count"
+          }
+        ],
+        "sql_dialect": "standard",
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "header": 1,
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "has_headers": true,
+        "sync_schema_back": false,
+        "source_format": "CSV",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1699555887618,
+        "quote": "\"",
+        "csvTypeMust": "csv",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "name": "call_date",
+            "source_type": "source",
+            "fields": [],
+            "dateFormat": "yyyy-mm-dd HH:MM:SS",
+            "alias": "call_date",
+            "length": null,
+            "fieldName": "call_date",
+            "exp": null,
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "entry_date",
+            "source_type": "source",
+            "fields": [],
+            "dateFormat": "yyyy-mm-dd HH:MM:SS",
+            "alias": "entry_date",
+            "length": null,
+            "fieldName": "entry_date",
+            "exp": null,
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "user_id",
+            "alias": "user_id",
+            "fields": [],
+            "source_type": "source",
+            "length": 64,
+            "fieldName": "user_id",
+            "exp": null,
+            "type": "STRING"
+          },
+          {
+            "name": "session_ID",
+            "alias": "session_id",
+            "fields": [],
+            "source_type": "source",
+            "length": null,
+            "fieldName": "session_ID",
+            "exp": null,
+            "type": "STRING"
+          },
+          {
+            "name": "ma_lead_id",
+            "alias": "ma_lead_id",
+            "fields": [],
+            "source_type": "source",
+            "length": 9223372036000000000,
+            "fieldName": "ma_lead_id",
+            "exp": null,
+            "type": "INTEGER"
+          },
+          {
+            "name": "phone_number",
+            "alias": "phone_number",
+            "fields": [],
+            "source_type": "source",
+            "length": 2147483648,
+            "fieldName": "phone_number",
+            "exp": null,
+            "type": "INTEGER"
+          },
+          {
+            "name": "modify_date",
+            "source_type": "source",
+            "fields": [],
+            "dateFormat": "yyyy-mm-dd HH:MM:SS",
+            "alias": "modify_date",
+            "length": null,
+            "fieldName": "modify_date",
+            "exp": null,
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "transfer",
+            "alias": "transfer",
+            "fields": [],
+            "source_type": "source",
+            "length": 1,
+            "fieldName": "transfer",
+            "exp": null,
+            "type": "STRING"
+          },
+          {
+            "name": "successful_transfer",
+            "alias": "successful_transfer",
+            "fields": [],
+            "source_type": "source",
+            "length": 1,
+            "fieldName": "successful_transfer",
+            "exp": null,
+            "type": "STRING"
+          },
+          {
+            "name": "contacted",
+            "alias": "contacted",
+            "fields": [],
+            "source_type": "source",
+            "length": 1,
+            "fieldName": "contacted",
+            "exp": null,
+            "type": "STRING"
+          },
+          {
+            "name": "last_dispo",
+            "alias": "last_dispo",
+            "fields": [],
+            "source_type": "source",
+            "length": 64,
+            "fieldName": "last_dispo",
+            "exp": null,
+            "type": "STRING"
+          },
+          {
+            "name": "called_count",
+            "alias": "called_count",
+            "fields": [],
+            "source_type": "source",
+            "length": 8,
+            "fieldName": "called_count",
+            "exp": null,
+            "type": "INTEGER"
+          }
+        ]
+      },
+      "dataset_id": "<YOUR_DATASET_ID>",
+      "sql_dialect": "standard",
+      "auto_detect_datatype_changes": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "OU_DV360_Daily_Historical_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:30:06.894000Z",
+    "last_updated_at": "2026-12-29T12:30:06.894000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "display_video_360",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "new",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "dv360",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "is_convert_file": false,
+        "extract_method": "all",
+        "partners_type": "manually",
+        "locale": "en",
+        "filter_partner_ids": [
+          "<YOUR_FILTER_PARTNER_IDS>"
+        ],
+        "filters": [],
+        "timezone": "UTC",
+        "entity_type": "lineitems",
+        "interval_time": "daily",
+        "source_format": "CSV",
+        "group_by": [
+          "FILTER_ADVERTISER",
+          "FILTER_ADVERTISER_CURRENCY",
+          "FILTER_MEDIA_PLAN_NAME",
+          "FILTER_CREATIVE",
+          "FILTER_CREATIVE_TYPE",
+          "FILTER_EXCHANGE",
+          "FILTER_INSERTION_ORDER",
+          "FILTER_INVENTORY_SOURCE",
+          "FILTER_LINE_ITEM",
+          "FILTER_LINE_ITEM_TYPE",
+          "FILTER_DEVICE_TYPE",
+          "FILTER_DATE",
+          "FILTER_PARTNER",
+          "FILTER_PARTNER_NAME",
+          "FILTER_PARTNER_STATUS"
+        ],
+        "interval_size": 1,
+        "type": "STANDARD",
+        "start_date": "2021-02-21 00:00:00",
+        "utc_offset": 0,
+        "required_mapping_flag": true,
+        "metrics": [
+          "METRIC_IMPRESSIONS",
+          "METRIC_BILLABLE_IMPRESSIONS",
+          "METRIC_CLICKS",
+          "METRIC_RICH_MEDIA_VIDEO_FIRST_QUARTILE_COMPLETES",
+          "METRIC_RICH_MEDIA_VIDEO_MIDPOINTS",
+          "METRIC_RICH_MEDIA_VIDEO_THIRD_QUARTILE_COMPLETES",
+          "METRIC_RICH_MEDIA_VIDEO_COMPLETIONS",
+          "METRIC_MEDIA_COST_ADVERTISER",
+          "METRIC_TRUEVIEW_VIEWS",
+          "METRIC_ACTIVE_VIEW_ELIGIBLE_IMPRESSIONS",
+          "METRIC_ACTIVE_VIEW_MEASURABLE_IMPRESSIONS",
+          "METRIC_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS",
+          "METRIC_ACTIVE_VIEW_VIEWABLE_FOR_TIME_THRESHOLD",
+          "METRIC_ACTIVE_VIEW_PERCENT_VISIBLE_ON_COMPLETE",
+          "METRIC_MEDIA_COST_USD"
+        ],
+        "time_period": "date_range",
+        "filter_type_lineitems_values": [],
+        "keep_query": false
+      }
+    },
+    "target": {
+      "name": "s3",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": null,
+      "path": "<YOUR_PATH>",
+      "partitioned_kind": "by_day",
+      "fz_loading_mode": "auto-period",
+      "convert_file_type": null,
+      "bucket_name": "<YOUR_BUCKET_NAME>"
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

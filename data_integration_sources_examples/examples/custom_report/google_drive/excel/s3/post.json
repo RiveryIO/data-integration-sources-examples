@@ -1,0 +1,256 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "legacy_custom_report_google_drive_excel_s3_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T13:28:47.936000Z",
+    "last_updated_at": "2026-12-29T13:28:47.936000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_drive",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "google_drive",
+        "extract_method": "all",
+        "filters": [
+          {
+            "file_adjs": {},
+            "file_type": "excel",
+            "fields": [
+              {
+                "source_type": "source",
+                "type": "TIMESTAMP",
+                "name": "Time",
+                "alias": "time"
+              },
+              {
+                "source_type": "source",
+                "length": 2048,
+                "type": "INTEGER",
+                "name": "Channel",
+                "alias": "channel"
+              },
+              {
+                "source_type": "source",
+                "length": 128,
+                "type": "INTEGER",
+                "name": "RSRP",
+                "alias": "rsrp"
+              },
+              {
+                "source_type": "source",
+                "length": 16,
+                "type": "INTEGER",
+                "name": "RSRQ",
+                "alias": "rsrq"
+              },
+              {
+                "source_type": "source",
+                "length": 16,
+                "type": "INTEGER",
+                "name": "SINR",
+                "alias": "sinr"
+              },
+              {
+                "source_type": "source",
+                "length": 128,
+                "type": "INTEGER",
+                "name": "PCI",
+                "alias": "pci"
+              },
+              {
+                "source_type": "source",
+                "length": 4,
+                "type": "INTEGER",
+                "name": "Band",
+                "alias": "band"
+              },
+              {
+                "source_type": "source",
+                "type": "FLOAT",
+                "name": "DL_Mbps",
+                "alias": "dl_mbps"
+              },
+              {
+                "source_type": "source",
+                "type": "FLOAT",
+                "name": "UL_Mbps",
+                "alias": "ul_mbps"
+              },
+              {
+                "source_type": "source",
+                "length": 32,
+                "type": "INTEGER",
+                "name": "Latency_ms",
+                "alias": "latency_ms"
+              },
+              {
+                "source_type": "source",
+                "type": "FLOAT",
+                "name": "Lat",
+                "alias": "lat"
+              },
+              {
+                "source_type": "source",
+                "type": "FLOAT",
+                "name": "Lon",
+                "alias": "lon"
+              },
+              {
+                "source_type": "source",
+                "length": 64,
+                "type": "INTEGER",
+                "name": "Speed",
+                "alias": "speed"
+              },
+              {
+                "source_type": "source",
+                "length": 4096,
+                "type": "INTEGER",
+                "name": "Cell_ID",
+                "alias": "cell_id"
+              },
+              {
+                "source_type": "source",
+                "length": 128,
+                "type": "INTEGER",
+                "name": "TAC",
+                "alias": "tac"
+              },
+              {
+                "source_type": "source",
+                "length": 512,
+                "type": "INTEGER",
+                "name": "MCC",
+                "alias": "mcc"
+              },
+              {
+                "source_type": "source",
+                "length": 1,
+                "type": "INTEGER",
+                "name": "MNC",
+                "alias": "mnc"
+              },
+              {
+                "source_type": "source",
+                "length": 128,
+                "type": "INTEGER",
+                "name": "RSSI",
+                "alias": "rssi"
+              },
+              {
+                "source_type": "source",
+                "length": 16,
+                "type": "INTEGER",
+                "name": "CQI",
+                "alias": "cqi"
+              },
+              {
+                "source_type": "source",
+                "length": 4,
+                "type": "STRING",
+                "name": "Notes",
+                "alias": "notes"
+              },
+              {
+                "source_type": "meta_data",
+                "type": "STRING",
+                "name": "file_name",
+                "alias": "file_name"
+              },
+              {
+                "source_type": "meta_data",
+                "type": "STRING",
+                "name": "tab_name",
+                "alias": "sheet_name"
+              },
+              {
+                "source_type": "meta_data",
+                "type": "STRING",
+                "name": "file_path",
+                "alias": "file_path"
+              }
+            ],
+            "header_row": 1,
+            "not_null_columns": "Time, Channel , rrrr, hh",
+            "source_column_by": "name",
+            "has_headers": true,
+            "required_tabs": "2,3"
+          }
+        ],
+        "end_date": null,
+        "quote": "\"",
+        "folder_link": "<YOUR_FOLDER_LINK>",
+        "file_pattern": "API5107_A_name_mode.xlsx",
+        "fz_partition": "d",
+        "delimiter": ",",
+        "required_mapping_flag": false,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "file_delimiter": "\\r\\n",
+        "is_mapping_in_source": true,
+        "fz_batched": true,
+        "gzipTypeMust": null,
+        "start_date": "2026-12-15 18:44:49.674000",
+        "source_format": "CSV"
+      }
+    },
+    "target": {
+      "name": "s3",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": null,
+      "path": "<YOUR_PATH>",
+      "partitioned_kind": "by_day",
+      "fz_loading_mode": "auto-period",
+      "convert_file_type": null,
+      "bucket_name": "<YOUR_BUCKET_NAME>"
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

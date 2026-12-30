@@ -1,0 +1,156 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "S32_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2019-08-22T08:05:43.129000Z",
+    "last_updated_at": "2026-12-29T12:25:34.459000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "s3",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "aws",
+        "extract_method": "all",
+        "end_date": null,
+        "interval_time": "dont_split",
+        "start_date": "2019-08-22 08:08:08.492000",
+        "interval_type": "datetime",
+        "bucket": "<YOUR_BUCKET>",
+        "file_pattern": "Sales.json",
+        "fz_partition": "d",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "copied_files": "remain_original",
+        "file_path": "<YOUR_FILE_PATH>",
+        "filters": [
+          {
+            "file_adjs": {},
+            "file_type": "json",
+            "header_row": 1,
+            "fields": [],
+            "csv_details": {
+              "quotechar": "\"",
+              "delimiter": ","
+            },
+            "required_tabs": 1,
+            "is_compressed": false,
+            "has_headers": true
+          }
+        ]
+      }
+    },
+    "target": {
+      "name": "snowflake",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "snowflake_target_connection_copied",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "",
+            "type": "INTEGER",
+            "alias": "CID",
+            "id": 0,
+            "fieldName": "Sales.CID"
+          },
+          {
+            "name": "",
+            "type": "INTEGER",
+            "alias": "Amount",
+            "length": 256,
+            "id": "845082",
+            "fieldName": "Sales.Amount"
+          }
+        ],
+        "sql_dialect": null,
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "compression": false,
+        "ignore_unknown_values": true,
+        "strip_outer_array": true,
+        "skip_loaded_files": false,
+        "header": 1,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "start_date": 1566461856578,
+        "sync_schema_back": false,
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "max_bad_records": 100,
+        "allow_quoted_new_line": true,
+        "mapping_order": []
+      },
+      "database_name": "<YOUR_DATABASE_NAME>",
+      "schema_name": "<YOUR_SCHEMA_NAME>"
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "country translation_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2023-12-04T10:50:41.938000Z",
+    "last_updated_at": "2026-12-29T12:25:39.097000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "google_ads_connection_copied",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "google_ads",
+        "convert_file_type": null,
+        "report_field_list": [
+          {
+            "category": "ATTRIBUTE",
+            "selectableWith": [],
+            "type": "RESOURCE_NAME",
+            "name": "geo_target_constant.resource_name",
+            "parent": "geo_target_constant"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "geo_target_constant.country_code",
+            "parent": "geo_target_constant"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "geo_target_constant.name",
+            "parent": "geo_target_constant"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "geo_target_constant.parent_geo_target",
+            "parent": "geo_target_constant"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "geo_target_constant.status",
+            "parent": "geo_target_constant"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "geo_target_constant.resource_name",
+            "parent": "geo_target_constant"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "geo_target_constant.canonical_name",
+            "parent": "geo_target_constant"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "geo_target_constant.target_type",
+            "parent": "geo_target_constant"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "geo_target_constant.id",
+            "parent": "geo_target_constant"
+          }
+        ],
+        "quote": "\"",
+        "accounts_manual": true,
+        "required_mapping_flag": true,
+        "delimiter": ",",
+        "fz_partition": "d",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "extract_method": "all",
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "filters": [],
+        "increment_field": null,
+        "report": "geo_target_constant",
+        "gzipTypeMust": null,
+        "is_convert_file": false,
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ]
+      }
+    },
+    "target": {
+      "name": "s3",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": null,
+      "path": "<YOUR_PATH>",
+      "partitioned_kind": "by_day",
+      "fz_loading_mode": "auto-period",
+      "convert_file_type": null,
+      "bucket_name": "<YOUR_BUCKET_NAME>"
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

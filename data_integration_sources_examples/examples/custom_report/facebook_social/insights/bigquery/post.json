@@ -1,0 +1,870 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "Facebook - social inter page_stats_daily_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2021-03-02T20:49:24.393000Z",
+    "last_updated_at": "2026-12-30T08:11:38.150000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "fb_social",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "insights",
+      "cdc_settings": null,
+      "additional_settings": {
+        "video_fields": [
+          "id",
+          "created_time",
+          "title",
+          "status",
+          "ad_breaks",
+          "content_category",
+          "content_tags",
+          "description",
+          "custom_labels",
+          "is_crosspost_video",
+          "is_crossposting_eligible",
+          "length",
+          "live_status"
+        ],
+        "last_days": null,
+        "connection_type": "fb_social",
+        "fz_partition": "d",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": "2022-06-17 16:41:35.805000",
+        "utc_offset": 0,
+        "end_date": null,
+        "quote": "\"",
+        "required_mapping_flag": false,
+        "period": "day",
+        "metrics": [
+          "page_video_views",
+          "page_post_engagements",
+          "page_video_complete_views_30s",
+          "page_video_views_10s",
+          "page_video_view_time",
+          "page_video_views_unique",
+          "page_posts_impressions",
+          "page_posts_impressions_unique",
+          "page_posts_impressions_paid",
+          "page_posts_impressions_paid_unique",
+          "page_posts_impressions_viral",
+          "page_posts_impressions_viral_unique",
+          "page_video_views_10s_unique"
+        ],
+        "metrics_video": [
+          "total_video_ad_break_ad_cpm",
+          "total_video_ad_break_ad_impressions",
+          "total_video_ad_break_earnings",
+          "total_video_views",
+          "total_video_views_unique",
+          "total_video_complete_views",
+          "total_video_complete_views_unique",
+          "total_video_10s_views",
+          "total_video_10s_views_unique",
+          "total_video_view_total_time",
+          "total_video_avg_time_watched",
+          "total_video_impressions",
+          "total_video_impressions_unique",
+          "total_video_retention_graph",
+          "total_video_reactions_by_type_total",
+          "total_video_view_time_by_age_bucket_and_gender"
+        ],
+        "fz_batched": true,
+        "time_resolution": "monthly",
+        "time_period": "date_range",
+        "pages": [
+          "<PAGES — leave pages empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular pages(s).>"
+        ],
+        "posts_fields": [
+          "id",
+          "attachments"
+        ],
+        "feed_report_tree": [
+          {
+            "checked": true,
+            "nodes": [
+              {
+                "checked": true,
+                "nodes": [
+                  {
+                    "checked": true,
+                    "type": "reactions",
+                    "id": "_reactions2",
+                    "fields": []
+                  },
+                  {
+                    "type": "comments",
+                    "nodes": [
+                      {
+                        "type": "reactions",
+                        "checked": true,
+                        "id": "reactions3",
+                        "fields": []
+                      }
+                    ],
+                    "checked": true,
+                    "id": "_comments2",
+                    "fields": []
+                  }
+                ],
+                "type": "comments",
+                "id": "comments1",
+                "fields": []
+              },
+              {
+                "type": "reactions",
+                "checked": true,
+                "id": "_reactions0",
+                "fields": []
+              }
+            ],
+            "type": "feed",
+            "id": "_feed",
+            "fields": []
+          }
+        ],
+        "delimiter": ",",
+        "pages_fields": [
+          "id",
+          "name",
+          "business",
+          "category",
+          "followers_count"
+        ]
+      }
+    },
+    "target": {
+      "name": "bigquery",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "page_video_views_day",
+            "type": "INTEGER",
+            "alias": "page_video_views_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_video_views_day",
+            "fields": [],
+            "id": "page_video_views_day"
+          },
+          {
+            "name": "end_time",
+            "type": "STRING",
+            "alias": "end_time",
+            "mode": "NULLABLE",
+            "fieldName": "end_time",
+            "fields": [],
+            "id": "end_time"
+          },
+          {
+            "name": "page_post_engagements_day",
+            "type": "INTEGER",
+            "alias": "page_post_engagements_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_post_engagements_day",
+            "fields": [],
+            "id": "page_post_engagements_day"
+          },
+          {
+            "name": "page_impressions_day",
+            "type": "INTEGER",
+            "alias": "page_impressions_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_impressions_day",
+            "fields": [],
+            "id": "page_impressions_day"
+          },
+          {
+            "name": "page_fans_day",
+            "type": "INTEGER",
+            "alias": "page_fans_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_fans_day",
+            "fields": [],
+            "id": "page_fans_day"
+          },
+          {
+            "name": "page_fan_adds_day",
+            "type": "INTEGER",
+            "alias": "page_fan_adds_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_fan_adds_day",
+            "fields": [],
+            "id": "page_fan_adds_day"
+          },
+          {
+            "name": "page_fan_removes_day",
+            "type": "INTEGER",
+            "alias": "page_fan_removes_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_fan_removes_day",
+            "fields": [],
+            "id": "page_fan_removes_day"
+          },
+          {
+            "name": "page_video_complete_views_30s_day",
+            "type": "INTEGER",
+            "alias": "page_video_complete_views_30s_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_video_complete_views_30s_day",
+            "fields": [],
+            "id": "page_video_complete_views_30s_day"
+          },
+          {
+            "name": "page_video_views_10s_day",
+            "type": "INTEGER",
+            "alias": "page_video_views_10s_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_video_views_10s_day",
+            "fields": [],
+            "id": "page_video_views_10s_day"
+          },
+          {
+            "name": "page_video_view_time_day",
+            "type": "INTEGER",
+            "alias": "page_video_view_time_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_video_view_time_day",
+            "fields": [],
+            "id": "page_video_view_time_day"
+          },
+          {
+            "name": "page_impressions_unique_day",
+            "type": "INTEGER",
+            "alias": "page_impressions_unique_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_impressions_unique_day",
+            "fields": [],
+            "id": "page_impressions_unique_day"
+          },
+          {
+            "name": "page_video_views_unique_day",
+            "type": "INTEGER",
+            "alias": "page_video_views_unique_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_video_views_unique_day",
+            "fields": [],
+            "id": "page_video_views_unique_day"
+          },
+          {
+            "name": "page_posts_impressions_day",
+            "type": "INTEGER",
+            "alias": "page_posts_impressions_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_posts_impressions_day",
+            "fields": [],
+            "id": "page_posts_impressions_day"
+          },
+          {
+            "name": "page_posts_impressions_unique_day",
+            "type": "INTEGER",
+            "alias": "page_posts_impressions_unique_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_posts_impressions_unique_day",
+            "fields": [],
+            "id": "page_posts_impressions_unique_day"
+          },
+          {
+            "name": "page_posts_impressions_paid_day",
+            "type": "INTEGER",
+            "alias": "page_posts_impressions_paid_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_posts_impressions_paid_day",
+            "fields": [],
+            "id": "page_posts_impressions_paid_day"
+          },
+          {
+            "name": "page_posts_impressions_paid_unique_day",
+            "type": "INTEGER",
+            "alias": "page_posts_impressions_paid_unique_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_posts_impressions_paid_unique_day",
+            "fields": [],
+            "id": "page_posts_impressions_paid_unique_day"
+          },
+          {
+            "name": "page_posts_impressions_organic_day",
+            "type": "INTEGER",
+            "alias": "page_posts_impressions_organic_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_posts_impressions_organic_day",
+            "fields": [],
+            "id": "page_posts_impressions_organic_day"
+          },
+          {
+            "name": "page_posts_impressions_organic_unique_day",
+            "type": "INTEGER",
+            "alias": "page_posts_impressions_organic_unique_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_posts_impressions_organic_unique_day",
+            "fields": [],
+            "id": "page_posts_impressions_organic_unique_day"
+          },
+          {
+            "name": "page_posts_impressions_viral_day",
+            "type": "INTEGER",
+            "alias": "page_posts_impressions_viral_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_posts_impressions_viral_day",
+            "fields": [],
+            "id": "page_posts_impressions_viral_day"
+          },
+          {
+            "name": "page_posts_impressions_viral_unique_day",
+            "type": "INTEGER",
+            "alias": "page_posts_impressions_viral_unique_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_posts_impressions_viral_unique_day",
+            "fields": [],
+            "id": "page_posts_impressions_viral_unique_day"
+          },
+          {
+            "name": "page_video_views_10s_unique_day",
+            "type": "INTEGER",
+            "alias": "page_video_views_10s_unique_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_video_views_10s_unique_day",
+            "fields": [],
+            "id": "page_video_views_10s_unique_day"
+          },
+          {
+            "name": "page_content_activity_unique_day",
+            "type": "INTEGER",
+            "alias": "page_content_activity_unique_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_content_activity_unique_day",
+            "fields": [],
+            "id": "page_content_activity_unique_day"
+          },
+          {
+            "name": "page_content_activity_by_action_type_page_post_day",
+            "type": "INTEGER",
+            "alias": "page_content_activity_by_action_type_page_post_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_content_activity_by_action_type_page_post_day",
+            "fields": [],
+            "id": "page_content_activity_by_action_type_page_post_day"
+          },
+          {
+            "name": "page_content_activity_by_action_type_other_day",
+            "type": "INTEGER",
+            "alias": "page_content_activity_by_action_type_other_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_content_activity_by_action_type_other_day",
+            "fields": [],
+            "id": "page_content_activity_by_action_type_other_day"
+          },
+          {
+            "name": "page_content_activity_by_action_type_fan_day",
+            "type": "INTEGER",
+            "alias": "page_content_activity_by_action_type_fan_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_content_activity_by_action_type_fan_day",
+            "fields": [],
+            "id": "page_content_activity_by_action_type_fan_day"
+          },
+          {
+            "name": "id",
+            "type": "STRING",
+            "alias": "id",
+            "mode": "NULLABLE",
+            "is_key": true,
+            "fieldName": "id",
+            "fields": [],
+            "id": "id"
+          },
+          {
+            "name": "name",
+            "type": "STRING",
+            "alias": "name",
+            "mode": "NULLABLE",
+            "fieldName": "name",
+            "fields": [],
+            "id": "name"
+          },
+          {
+            "name": "business",
+            "type": "RECORD",
+            "alias": null,
+            "mode": "NULLABLE",
+            "fieldName": "business",
+            "fields": [
+              {
+                "name": "id",
+                "fields": [],
+                "alias": "id",
+                "length": 32,
+                "fieldName": "id",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "name",
+                "fields": [],
+                "alias": "name",
+                "length": 32,
+                "fieldName": "name",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "id": "business"
+          },
+          {
+            "name": "category",
+            "type": "STRING",
+            "alias": "category",
+            "mode": "NULLABLE",
+            "fieldName": "category",
+            "fields": [],
+            "id": "category"
+          },
+          {
+            "name": "followers_count",
+            "type": "INTEGER",
+            "alias": "followers_count",
+            "mode": "NULLABLE",
+            "fieldName": "followers_count",
+            "fields": [],
+            "id": "followers_count"
+          },
+          {
+            "name": "date",
+            "type": "STRING",
+            "alias": "date",
+            "mode": "NULLABLE",
+            "is_key": true,
+            "fieldName": "date",
+            "fields": [],
+            "id": "date"
+          },
+          {
+            "name": "page_content_activity_by_action_type_mention_day",
+            "type": "INTEGER",
+            "alias": "page_content_activity_by_action_type_mention_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_content_activity_by_action_type_mention_day",
+            "fields": [],
+            "id": "page_content_activity_by_action_type_mention_day"
+          },
+          {
+            "name": "page_content_activity_by_action_type_user_post_day",
+            "type": "INTEGER",
+            "alias": "page_content_activity_by_action_type_user_post_day",
+            "mode": "NULLABLE",
+            "fieldName": "page_content_activity_by_action_type_user_post_day",
+            "fields": [],
+            "id": "page_content_activity_by_action_type_user_post_day"
+          }
+        ],
+        "sql_dialect": "legacy",
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": "daily",
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "merge",
+      "merge_method": "merge",
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "header": 1,
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1655484445786,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "name": "page_video_views_day",
+            "fields": [],
+            "alias": "page_video_views_day",
+            "length": 8388608,
+            "fieldName": "page_video_views_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "end_time",
+            "fields": [],
+            "alias": "end_time",
+            "length": 32,
+            "fieldName": "end_time",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "page_post_engagements_day",
+            "fields": [],
+            "alias": "page_post_engagements_day",
+            "length": 1048576,
+            "fieldName": "page_post_engagements_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_impressions_day",
+            "fields": [],
+            "alias": "page_impressions_day",
+            "length": 16777216,
+            "fieldName": "page_impressions_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_fans_day",
+            "fields": [],
+            "alias": "page_fans_day",
+            "length": 8388608,
+            "fieldName": "page_fans_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_fan_adds_day",
+            "fields": [],
+            "alias": "page_fan_adds_day",
+            "length": 1024,
+            "fieldName": "page_fan_adds_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_fan_removes_day",
+            "fields": [],
+            "alias": "page_fan_removes_day",
+            "length": 128,
+            "fieldName": "page_fan_removes_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_video_complete_views_30s_day",
+            "fields": [],
+            "alias": "page_video_complete_views_30s_day",
+            "length": 4194304,
+            "fieldName": "page_video_complete_views_30s_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_video_views_10s_day",
+            "fields": [],
+            "alias": "page_video_views_10s_day",
+            "length": 4194304,
+            "fieldName": "page_video_views_10s_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_video_view_time_day",
+            "fields": [],
+            "alias": "page_video_view_time_day",
+            "length": 549755813888,
+            "fieldName": "page_video_view_time_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_impressions_unique_day",
+            "fields": [],
+            "alias": "page_impressions_unique_day",
+            "length": 8388608,
+            "fieldName": "page_impressions_unique_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_video_views_unique_day",
+            "fields": [],
+            "alias": "page_video_views_unique_day",
+            "length": 4194304,
+            "fieldName": "page_video_views_unique_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_posts_impressions_day",
+            "fields": [],
+            "alias": "page_posts_impressions_day",
+            "length": 16777216,
+            "fieldName": "page_posts_impressions_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_posts_impressions_unique_day",
+            "fields": [],
+            "alias": "page_posts_impressions_unique_day",
+            "length": 8388608,
+            "fieldName": "page_posts_impressions_unique_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_posts_impressions_paid_day",
+            "fields": [],
+            "alias": "page_posts_impressions_paid_day",
+            "length": 1048576,
+            "fieldName": "page_posts_impressions_paid_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_posts_impressions_paid_unique_day",
+            "fields": [],
+            "alias": "page_posts_impressions_paid_unique_day",
+            "length": 524288,
+            "fieldName": "page_posts_impressions_paid_unique_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_posts_impressions_organic_day",
+            "fields": [],
+            "alias": "page_posts_impressions_organic_day",
+            "length": 16777216,
+            "fieldName": "page_posts_impressions_organic_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_posts_impressions_organic_unique_day",
+            "fields": [],
+            "alias": "page_posts_impressions_organic_unique_day",
+            "length": 8388608,
+            "fieldName": "page_posts_impressions_organic_unique_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_posts_impressions_viral_day",
+            "fields": [],
+            "alias": "page_posts_impressions_viral_day",
+            "length": 262144,
+            "fieldName": "page_posts_impressions_viral_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_posts_impressions_viral_unique_day",
+            "fields": [],
+            "alias": "page_posts_impressions_viral_unique_day",
+            "length": 262144,
+            "fieldName": "page_posts_impressions_viral_unique_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_video_views_10s_unique_day",
+            "fields": [],
+            "alias": "page_video_views_10s_unique_day",
+            "length": 4194304,
+            "fieldName": "page_video_views_10s_unique_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_content_activity_unique_day",
+            "fields": [],
+            "alias": "page_content_activity_unique_day",
+            "length": 131072,
+            "fieldName": "page_content_activity_unique_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_content_activity_by_action_type_page_post_day",
+            "fields": [],
+            "alias": "page_content_activity_by_action_type_page_post_day",
+            "length": 8192,
+            "fieldName": "page_content_activity_by_action_type_page_post_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_content_activity_by_action_type_other_day",
+            "fields": [],
+            "alias": "page_content_activity_by_action_type_other_day",
+            "length": 131072,
+            "fieldName": "page_content_activity_by_action_type_other_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_content_activity_by_action_type_fan_day",
+            "fields": [],
+            "alias": "page_content_activity_by_action_type_fan_day",
+            "length": 1024,
+            "fieldName": "page_content_activity_by_action_type_fan_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "id",
+            "fields": [],
+            "alias": "id",
+            "length": 16,
+            "fieldName": "id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "name",
+            "fields": [],
+            "alias": "name",
+            "length": 64,
+            "fieldName": "name",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "business",
+            "fields": [
+              {
+                "name": "id",
+                "fields": [],
+                "alias": "id",
+                "length": 32,
+                "fieldName": "id",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "name",
+                "fields": [],
+                "alias": "name",
+                "length": 32,
+                "fieldName": "name",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "alias": "business",
+            "fieldName": "business",
+            "mode": "NULLABLE",
+            "type": "RECORD"
+          },
+          {
+            "name": "category",
+            "fields": [],
+            "alias": "category",
+            "length": 32,
+            "fieldName": "category",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "followers_count",
+            "fields": [],
+            "alias": "followers_count",
+            "length": 8388608,
+            "fieldName": "followers_count",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "date",
+            "fields": [],
+            "alias": "date",
+            "length": 16,
+            "fieldName": "date",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "page_content_activity_by_action_type_mention_day",
+            "fields": [],
+            "alias": "page_content_activity_by_action_type_mention_day",
+            "length": 1,
+            "fieldName": "page_content_activity_by_action_type_mention_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "page_content_activity_by_action_type_user_post_day",
+            "fields": [],
+            "alias": "page_content_activity_by_action_type_user_post_day",
+            "length": 1,
+            "fieldName": "page_content_activity_by_action_type_user_post_day",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          }
+        ]
+      },
+      "dataset_id": "<YOUR_DATASET_ID>",
+      "sql_dialect": "legacy",
+      "auto_detect_datatype_changes": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

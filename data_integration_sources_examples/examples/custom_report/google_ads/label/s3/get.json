@@ -1,0 +1,145 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "legacy_custom_report_google_ads_label_s3_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:44:12.038000Z",
+    "last_updated_at": "2026-12-29T12:44:12.038000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "google_ads_connection_copied",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "google_ads",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "is_convert_file": false,
+        "report_field_list": [
+          {
+            "category": "ATTRIBUTE",
+            "parent": "label",
+            "type": "INT64",
+            "name": "label.id",
+            "selectableWith": []
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "label.name",
+            "parent": "label"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "label.resource_name",
+            "parent": "label"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "customer.id",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "customer.descriptive_name",
+            "parent": "customer"
+          }
+        ],
+        "accounts_manual": true,
+        "required_mapping_flag": false,
+        "extract_method": "all",
+        "filters": [
+          {
+            "operator": "NOT IN",
+            "field": {
+              "name": "customer.id",
+              "filterable": true,
+              "is_repeated": false,
+              "values": [],
+              "operator_type": "INT64",
+              "type": "INT64",
+              "format_type": "numeric"
+            },
+            "value": [
+              "<YOUR_FILTER_VALUE>"
+            ]
+          }
+        ],
+        "report": "label",
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ]
+      }
+    },
+    "target": {
+      "name": "s3",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": null,
+      "path": "<YOUR_PATH>",
+      "partitioned_kind": "by_day",
+      "fz_loading_mode": "auto-period",
+      "convert_file_type": null,
+      "bucket_name": "<YOUR_BUCKET_NAME>"
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

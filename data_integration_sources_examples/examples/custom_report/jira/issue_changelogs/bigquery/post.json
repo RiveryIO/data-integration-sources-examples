@@ -1,0 +1,648 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "JIra: Issue Changelogs_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2023-05-31T12:44:24.558000Z",
+    "last_updated_at": "2026-12-30T08:14:26.101000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "jira",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "jira",
+        "end_date": null,
+        "quote": "\"",
+        "required_mapping_flag": false,
+        "delimiter": ",",
+        "fz_partition": "d",
+        "keep_raw_customfields": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "interval_time": "dont_split",
+        "utc_offset": 0,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "report": "issue_changelogs",
+        "fz_batched": true,
+        "time_period": "date_range",
+        "gzipTypeMust": null,
+        "excluded_projects": [],
+        "start_date": "2023-06-11 12:06:29.250000",
+        "projects": [
+          "<PROJECTS — leave projects empty to automatically discover/use all entities accessible via this connection; add specific entries to restrict to particular projects. Each entry looks like: {\"id\": <ID>, \"name\": <NAME>}.>"
+        ],
+        "is_fields_description_content_string": false
+      }
+    },
+    "target": {
+      "name": "bigquery",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "issue_id",
+            "type": "STRING",
+            "alias": "issue_id",
+            "mode": "NULLABLE",
+            "is_key": true,
+            "fields": [],
+            "fieldName": "issue_id",
+            "id": "issue_id"
+          },
+          {
+            "name": "issue_key",
+            "type": "STRING",
+            "alias": "issue_key",
+            "mode": "NULLABLE",
+            "is_key": false,
+            "fields": [],
+            "fieldName": "issue_key",
+            "id": "issue_key"
+          },
+          {
+            "name": "id",
+            "type": "STRING",
+            "alias": "id",
+            "mode": "NULLABLE",
+            "is_key": true,
+            "fields": [],
+            "fieldName": "id",
+            "id": "id"
+          },
+          {
+            "name": "author",
+            "type": "RECORD",
+            "alias": null,
+            "mode": "NULLABLE",
+            "fields": [
+              {
+                "name": "self",
+                "fields": [],
+                "alias": "self",
+                "length": 128,
+                "fieldName": "self",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "accountid",
+                "fields": [],
+                "alias": "accountid",
+                "length": 64,
+                "fieldName": "accountid",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "avatarurls",
+                "fields": [
+                  {
+                    "name": "_48x48",
+                    "fields": [],
+                    "alias": "_48x48",
+                    "length": 256,
+                    "fieldName": "_48x48",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "_24x24",
+                    "fields": [],
+                    "alias": "_24x24",
+                    "length": 256,
+                    "fieldName": "_24x24",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "_16x16",
+                    "fields": [],
+                    "alias": "_16x16",
+                    "length": 256,
+                    "fieldName": "_16x16",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "_32x32",
+                    "fields": [],
+                    "alias": "_32x32",
+                    "length": 256,
+                    "fieldName": "_32x32",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  }
+                ],
+                "alias": "avatarurls",
+                "fieldName": "avatarurls",
+                "mode": "NULLABLE",
+                "type": "RECORD"
+              },
+              {
+                "name": "displayname",
+                "fields": [],
+                "alias": "displayname",
+                "length": 64,
+                "fieldName": "displayname",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "active",
+                "fields": [],
+                "alias": "active",
+                "length": 1,
+                "fieldName": "active",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "timezone",
+                "fields": [],
+                "alias": "timezone",
+                "length": 32,
+                "fieldName": "timezone",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "accounttype",
+                "fields": [],
+                "alias": "accounttype",
+                "length": 16,
+                "fieldName": "accounttype",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "emailaddress",
+                "fields": [],
+                "alias": "emailaddress",
+                "length": 32,
+                "fieldName": "emailaddress",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "fieldName": "author",
+            "id": "author"
+          },
+          {
+            "name": "created",
+            "type": "STRING",
+            "alias": "created",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "created",
+            "id": "created"
+          },
+          {
+            "name": "items",
+            "type": "RECORD",
+            "alias": "items",
+            "mode": "REPEATED",
+            "fields": [
+              {
+                "name": "field",
+                "fields": [],
+                "alias": "field",
+                "length": 8,
+                "fieldName": "field",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "fieldtype",
+                "fields": [],
+                "alias": "fieldtype",
+                "length": 8,
+                "fieldName": "fieldtype",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "fieldid",
+                "fields": [],
+                "alias": "fieldid",
+                "length": 8,
+                "fieldName": "fieldid",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "from",
+                "fields": [],
+                "alias": "from",
+                "length": 8,
+                "fieldName": "from",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "fromstring",
+                "fields": [],
+                "alias": "fromstring",
+                "length": 8,
+                "fieldName": "fromstring",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "to",
+                "fields": [],
+                "alias": "to",
+                "length": 8,
+                "fieldName": "to",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "tostring",
+                "fields": [],
+                "alias": "tostring",
+                "length": 8,
+                "fieldName": "tostring",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "tmpfromaccountid",
+                "fields": [],
+                "alias": "tmpfromaccountid",
+                "length": 8,
+                "fieldName": "tmpfromaccountid",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "tmptoaccountid",
+                "fields": [],
+                "alias": "tmptoaccountid",
+                "length": 8,
+                "fieldName": "tmptoaccountid",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "fieldName": "items",
+            "id": "items"
+          },
+          {
+            "name": "historymetadata",
+            "type": "RECORD",
+            "alias": null,
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "historymetadata",
+            "id": "historymetadata"
+          }
+        ],
+        "sql_dialect": "standard",
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "merge",
+      "merge_method": "merge",
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "strip_outer_array": true,
+        "skip_loaded_files": false,
+        "header": 1,
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1686485456190,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "name": "issue_id",
+            "fields": [],
+            "alias": "issue_id",
+            "length": 8,
+            "fieldName": "issue_id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "issue_key",
+            "fields": [],
+            "alias": "issue_key",
+            "length": 8,
+            "fieldName": "issue_key",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "id",
+            "fields": [],
+            "alias": "id",
+            "length": 8,
+            "fieldName": "id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "author",
+            "fields": [
+              {
+                "name": "self",
+                "fields": [],
+                "alias": "self",
+                "length": 128,
+                "fieldName": "self",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "accountid",
+                "fields": [],
+                "alias": "accountid",
+                "length": 64,
+                "fieldName": "accountid",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "avatarurls",
+                "fields": [
+                  {
+                    "name": "_48x48",
+                    "fields": [],
+                    "alias": "_48x48",
+                    "length": 256,
+                    "fieldName": "_48x48",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "_24x24",
+                    "fields": [],
+                    "alias": "_24x24",
+                    "length": 256,
+                    "fieldName": "_24x24",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "_16x16",
+                    "fields": [],
+                    "alias": "_16x16",
+                    "length": 256,
+                    "fieldName": "_16x16",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "_32x32",
+                    "fields": [],
+                    "alias": "_32x32",
+                    "length": 256,
+                    "fieldName": "_32x32",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  }
+                ],
+                "alias": "avatarurls",
+                "fieldName": "avatarurls",
+                "mode": "NULLABLE",
+                "type": "RECORD"
+              },
+              {
+                "name": "displayname",
+                "fields": [],
+                "alias": "displayname",
+                "length": 64,
+                "fieldName": "displayname",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "active",
+                "fields": [],
+                "alias": "active",
+                "length": 1,
+                "fieldName": "active",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "timezone",
+                "fields": [],
+                "alias": "timezone",
+                "length": 32,
+                "fieldName": "timezone",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "accounttype",
+                "fields": [],
+                "alias": "accounttype",
+                "length": 16,
+                "fieldName": "accounttype",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "emailaddress",
+                "fields": [],
+                "alias": "emailaddress",
+                "length": 32,
+                "fieldName": "emailaddress",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "alias": "author",
+            "fieldName": "author",
+            "mode": "NULLABLE",
+            "type": "RECORD"
+          },
+          {
+            "name": "created",
+            "fields": [],
+            "alias": "created",
+            "length": 32,
+            "fieldName": "created",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "items",
+            "fields": [
+              {
+                "name": "field",
+                "fields": [],
+                "alias": "field",
+                "length": 8,
+                "fieldName": "field",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "fieldtype",
+                "fields": [],
+                "alias": "fieldtype",
+                "length": 8,
+                "fieldName": "fieldtype",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "fieldid",
+                "fields": [],
+                "alias": "fieldid",
+                "length": 8,
+                "fieldName": "fieldid",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "from",
+                "fields": [],
+                "alias": "from",
+                "length": 8,
+                "fieldName": "from",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "fromstring",
+                "fields": [],
+                "alias": "fromstring",
+                "length": 8,
+                "fieldName": "fromstring",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "to",
+                "fields": [],
+                "alias": "to",
+                "length": 8,
+                "fieldName": "to",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "tostring",
+                "fields": [],
+                "alias": "tostring",
+                "length": 8,
+                "fieldName": "tostring",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "tmpfromaccountid",
+                "fields": [],
+                "alias": "tmpfromaccountid",
+                "length": 8,
+                "fieldName": "tmpfromaccountid",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "tmptoaccountid",
+                "fields": [],
+                "alias": "tmptoaccountid",
+                "length": 8,
+                "fieldName": "tmptoaccountid",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "alias": "items",
+            "length": 32768,
+            "fieldName": "items",
+            "mode": "REPEATED",
+            "type": "RECORD"
+          },
+          {
+            "name": "historymetadata",
+            "fields": [],
+            "alias": "historymetadata",
+            "fieldName": "historymetadata",
+            "mode": "NULLABLE",
+            "type": "RECORD"
+          }
+        ]
+      },
+      "dataset_id": "<YOUR_DATASET_ID>",
+      "sql_dialect": "standard",
+      "auto_detect_datatype_changes": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

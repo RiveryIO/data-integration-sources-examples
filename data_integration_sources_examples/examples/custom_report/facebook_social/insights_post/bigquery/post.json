@@ -1,0 +1,554 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "FB - posts lifetime - webedia daily_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2022-01-27T15:11:41.227000Z",
+    "last_updated_at": "2026-12-30T08:12:31.472000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "fb_social",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "insights_post",
+      "cdc_settings": null,
+      "additional_settings": {
+        "video_fields": [
+          "id",
+          "created_time",
+          "title",
+          "status",
+          "ad_breaks",
+          "content_category",
+          "content_tags",
+          "description",
+          "custom_labels",
+          "is_crosspost_video",
+          "is_crossposting_eligible",
+          "length",
+          "live_status"
+        ],
+        "last_days": null,
+        "metrics_post": [
+          "post_clicks",
+          "post_reactions_like_total",
+          "post_reactions_love_total",
+          "post_reactions_wow_total",
+          "post_reactions_haha_total",
+          "post_reactions_sorry_total",
+          "post_reactions_anger_total",
+          "post_video_views"
+        ],
+        "connection_type": "fb_social",
+        "fz_partition": "d",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "include_promotable_posts": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": "2021-12-31 00:00:00",
+        "utc_offset": 0,
+        "end_date": null,
+        "quote": "\"",
+        "period": "lifetime",
+        "metrics": [],
+        "metrics_video": [
+          "total_video_ad_break_ad_cpm",
+          "total_video_ad_break_ad_impressions",
+          "total_video_ad_break_earnings",
+          "total_video_views",
+          "total_video_views_unique",
+          "total_video_complete_views",
+          "total_video_complete_views_unique",
+          "total_video_10s_views",
+          "total_video_10s_views_unique",
+          "total_video_view_total_time",
+          "total_video_avg_time_watched",
+          "total_video_impressions",
+          "total_video_impressions_unique",
+          "total_video_retention_graph",
+          "total_video_reactions_by_type_total",
+          "total_video_view_time_by_age_bucket_and_gender"
+        ],
+        "fz_batched": true,
+        "time_resolution": "monthly",
+        "time_period": "date_range",
+        "pages": [
+          "<PAGES — leave pages empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular pages(s).>"
+        ],
+        "posts_fields": [
+          "id",
+          "created_time",
+          "is_published",
+          "permalink_url",
+          "message"
+        ],
+        "feed_report_tree": [
+          {
+            "checked": true,
+            "nodes": [
+              {
+                "checked": true,
+                "nodes": [
+                  {
+                    "checked": true,
+                    "type": "reactions",
+                    "id": "_reactions2",
+                    "fields": []
+                  },
+                  {
+                    "type": "comments",
+                    "nodes": [
+                      {
+                        "type": "reactions",
+                        "checked": true,
+                        "id": "reactions3",
+                        "fields": []
+                      }
+                    ],
+                    "checked": true,
+                    "id": "_comments2",
+                    "fields": []
+                  }
+                ],
+                "type": "comments",
+                "id": "comments1",
+                "fields": []
+              },
+              {
+                "type": "reactions",
+                "checked": true,
+                "id": "_reactions0",
+                "fields": []
+              }
+            ],
+            "type": "feed",
+            "id": "_feed",
+            "fields": []
+          }
+        ],
+        "delimiter": ",",
+        "pages_fields": [
+          "name",
+          "id",
+          "followers_count"
+        ]
+      }
+    },
+    "target": {
+      "name": "bigquery",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "post_impressions_lifetime",
+            "type": "INTEGER",
+            "alias": "post_impressions_lifetime",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "post_impressions_lifetime",
+            "fieldName": "post_impressions_lifetime"
+          },
+          {
+            "name": "date",
+            "type": "STRING",
+            "alias": "date",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "date",
+            "fieldName": "date"
+          },
+          {
+            "name": "end_time",
+            "type": "STRING",
+            "alias": "end_time",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "end_time",
+            "fieldName": "end_time"
+          },
+          {
+            "name": "id",
+            "type": "STRING",
+            "alias": "id",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "id",
+            "fieldName": "id"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "length": 256,
+            "fieldName": "message",
+            "id": "250698"
+          },
+          {
+            "name": "created_time",
+            "type": "STRING",
+            "alias": "created_time",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "created_time",
+            "fieldName": "created_time"
+          },
+          {
+            "name": "is_published",
+            "type": "BOOLEAN",
+            "alias": "is_published",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "is_published",
+            "fieldName": "is_published"
+          },
+          {
+            "name": "permalink_url",
+            "type": "STRING",
+            "alias": "permalink_url",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "permalink_url",
+            "fieldName": "permalink_url"
+          },
+          {
+            "name": "page_id",
+            "type": "STRING",
+            "alias": "page_id",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "page_id",
+            "fieldName": "page_id"
+          },
+          {
+            "name": "",
+            "type": "INTEGER",
+            "length": 256,
+            "fieldName": "post_video_views_lifetime",
+            "id": "888372"
+          },
+          {
+            "name": "post_impressions_unique_lifetime",
+            "type": "INTEGER",
+            "alias": "post_impressions_unique_lifetime",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "post_impressions_unique_lifetime",
+            "fieldName": "post_impressions_unique_lifetime"
+          },
+          {
+            "name": "post_clicks_lifetime",
+            "type": "INTEGER",
+            "alias": "post_clicks_lifetime",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "post_clicks_lifetime",
+            "fieldName": "post_clicks_lifetime"
+          },
+          {
+            "name": "post_clicks_unique_lifetime",
+            "type": "INTEGER",
+            "alias": "post_clicks_unique_lifetime",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "post_clicks_unique_lifetime",
+            "fieldName": "post_clicks_unique_lifetime"
+          },
+          {
+            "name": "post_reactions_like_total_lifetime",
+            "type": "INTEGER",
+            "alias": "post_reactions_like_total_lifetime",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "post_reactions_like_total_lifetime",
+            "fieldName": "post_reactions_like_total_lifetime"
+          },
+          {
+            "name": "post_reactions_love_total_lifetime",
+            "type": "INTEGER",
+            "alias": "post_reactions_love_total_lifetime",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "post_reactions_love_total_lifetime",
+            "fieldName": "post_reactions_love_total_lifetime"
+          },
+          {
+            "name": "post_reactions_wow_total_lifetime",
+            "type": "INTEGER",
+            "alias": "post_reactions_wow_total_lifetime",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "post_reactions_wow_total_lifetime",
+            "fieldName": "post_reactions_wow_total_lifetime"
+          },
+          {
+            "name": "post_reactions_haha_total_lifetime",
+            "type": "INTEGER",
+            "alias": "post_reactions_haha_total_lifetime",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "post_reactions_haha_total_lifetime",
+            "fieldName": "post_reactions_haha_total_lifetime"
+          },
+          {
+            "name": "post_reactions_sorry_total_lifetime",
+            "type": "INTEGER",
+            "alias": "post_reactions_sorry_total_lifetime",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "post_reactions_sorry_total_lifetime",
+            "fieldName": "post_reactions_sorry_total_lifetime"
+          },
+          {
+            "name": "post_reactions_anger_total_lifetime",
+            "type": "INTEGER",
+            "alias": "post_reactions_anger_total_lifetime",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "post_reactions_anger_total_lifetime",
+            "fieldName": "post_reactions_anger_total_lifetime"
+          }
+        ],
+        "sql_dialect": "legacy",
+        "split_tables": "record",
+        "split_data": null,
+        "split_interval": "daily",
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "header": 1,
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1644253595347,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "name": "post_impressions_lifetime",
+            "fields": [],
+            "alias": "post_impressions_lifetime",
+            "length": 33554432,
+            "fieldName": "post_impressions_lifetime",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "date",
+            "fields": [],
+            "alias": "date",
+            "length": 16,
+            "fieldName": "date",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "end_time",
+            "fields": [],
+            "alias": "end_time",
+            "length": 32,
+            "fieldName": "end_time",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "id",
+            "fields": [],
+            "alias": "id",
+            "length": 64,
+            "fieldName": "id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "created_time",
+            "fields": [],
+            "alias": "created_time",
+            "length": 32,
+            "fieldName": "created_time",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "is_published",
+            "fields": [],
+            "alias": "is_published",
+            "length": 1,
+            "fieldName": "is_published",
+            "mode": "NULLABLE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "permalink_url",
+            "fields": [],
+            "alias": "permalink_url",
+            "length": 128,
+            "fieldName": "permalink_url",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "page_id",
+            "fields": [],
+            "alias": "page_id",
+            "length": 16,
+            "fieldName": "page_id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "post_impressions_unique_lifetime",
+            "fields": [],
+            "alias": "post_impressions_unique_lifetime",
+            "length": 33554432,
+            "fieldName": "post_impressions_unique_lifetime",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "post_clicks_lifetime",
+            "fields": [],
+            "alias": "post_clicks_lifetime",
+            "length": 4194304,
+            "fieldName": "post_clicks_lifetime",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "post_clicks_unique_lifetime",
+            "fields": [],
+            "alias": "post_clicks_unique_lifetime",
+            "length": 4194304,
+            "fieldName": "post_clicks_unique_lifetime",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "post_reactions_like_total_lifetime",
+            "fields": [],
+            "alias": "post_reactions_like_total_lifetime",
+            "length": 131072,
+            "fieldName": "post_reactions_like_total_lifetime",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "post_reactions_love_total_lifetime",
+            "fields": [],
+            "alias": "post_reactions_love_total_lifetime",
+            "length": 16384,
+            "fieldName": "post_reactions_love_total_lifetime",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "post_reactions_wow_total_lifetime",
+            "fields": [],
+            "alias": "post_reactions_wow_total_lifetime",
+            "length": 4096,
+            "fieldName": "post_reactions_wow_total_lifetime",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "post_reactions_haha_total_lifetime",
+            "fields": [],
+            "alias": "post_reactions_haha_total_lifetime",
+            "length": 131072,
+            "fieldName": "post_reactions_haha_total_lifetime",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "post_reactions_sorry_total_lifetime",
+            "fields": [],
+            "alias": "post_reactions_sorry_total_lifetime",
+            "length": 8192,
+            "fieldName": "post_reactions_sorry_total_lifetime",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "post_reactions_anger_total_lifetime",
+            "fields": [],
+            "alias": "post_reactions_anger_total_lifetime",
+            "length": 4096,
+            "fieldName": "post_reactions_anger_total_lifetime",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          }
+        ]
+      },
+      "dataset_id": "<YOUR_DATASET_ID>",
+      "sql_dialect": "legacy",
+      "auto_detect_datatype_changes": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

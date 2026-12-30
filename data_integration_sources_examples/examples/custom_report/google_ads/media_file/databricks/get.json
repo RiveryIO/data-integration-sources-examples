@@ -1,0 +1,362 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "legacy_custom_report_google_ads_media_file_databricks_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:44:25.779000Z",
+    "last_updated_at": "2026-12-29T12:44:25.779000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "google_ads_connection_copied",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "google_ads",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "report_field_list": [
+          {
+            "category": "ATTRIBUTE",
+            "parent": "media_file",
+            "type": "INT64",
+            "name": "media_file.audio.ad_duration_millis",
+            "selectableWith": []
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "media_file.file_size",
+            "parent": "media_file"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "media_file.id",
+            "parent": "media_file"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "media_file.mime_type",
+            "parent": "media_file"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "media_file.name",
+            "parent": "media_file"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "media_file.video.ad_duration_millis",
+            "parent": "media_file"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "media_file.video.youtube_video_id",
+            "parent": "media_file"
+          }
+        ],
+        "accounts_manual": true,
+        "required_mapping_flag": false,
+        "extract_method": "all",
+        "accounts": [
+          "<ACCOUNTS — leave accounts empty to automatically discover/use all entities accessible via this connection; add specific entries to restrict to particular accounts. Each entry looks like: {\"id\": <ID>, \"manager_account\": <MANAGER_ACCOUNT>, \"manager_id\": <MANAGER_ID>, \"name\": <NAME>}.>"
+        ],
+        "filters": [],
+        "report": "media_file",
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ]
+      }
+    },
+    "target": {
+      "name": "databricks",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "customer_descriptiveName",
+            "type": "STRING",
+            "alias": "customer_descriptiveName",
+            "id": "customer_descriptiveName",
+            "fields": [],
+            "fieldName": "customer_descriptiveName"
+          },
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "alias": "customer_id",
+            "id": "customer_id",
+            "fields": [],
+            "fieldName": "customer_id"
+          },
+          {
+            "name": "mediaFile_audio_adDurationMillis",
+            "type": "INTEGER",
+            "alias": "mediaFile_audio_adDurationMillis",
+            "id": "mediaFile_audio_adDurationMillis",
+            "fields": [],
+            "fieldName": "mediaFile_audio_adDurationMillis"
+          },
+          {
+            "name": "mediaFile_fileSize",
+            "type": "INTEGER",
+            "alias": "mediaFile_fileSize",
+            "id": "mediaFile_fileSize",
+            "fields": [],
+            "fieldName": "mediaFile_fileSize"
+          },
+          {
+            "name": "mediaFile_id",
+            "type": "INTEGER",
+            "alias": "mediaFile_id",
+            "id": "mediaFile_id",
+            "fields": [],
+            "fieldName": "mediaFile_id"
+          },
+          {
+            "name": "mediaFile_mimeType",
+            "type": "STRING",
+            "alias": "mediaFile_mimeType",
+            "id": "mediaFile_mimeType",
+            "fields": [],
+            "fieldName": "mediaFile_mimeType"
+          },
+          {
+            "name": "mediaFile_name",
+            "type": "STRING",
+            "alias": "mediaFile_name",
+            "id": "mediaFile_name",
+            "fields": [],
+            "fieldName": "mediaFile_name"
+          },
+          {
+            "name": "mediaFile_video_adDurationMillis",
+            "type": "INTEGER",
+            "alias": "mediaFile_video_adDurationMillis",
+            "id": "mediaFile_video_adDurationMillis",
+            "fields": [],
+            "fieldName": "mediaFile_video_adDurationMillis"
+          },
+          {
+            "name": "mediaFile_video_youtubeVideoId",
+            "type": "STRING",
+            "alias": "mediaFile_video_youtubeVideoId",
+            "id": "mediaFile_video_youtubeVideoId",
+            "fields": [],
+            "fieldName": "mediaFile_video_youtubeVideoId"
+          }
+        ],
+        "sql_dialect": "legacy",
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "ansi_replace_invalid_values_with_null": false,
+        "use_rivery_metadata": false,
+        "number_of_errors_allowed": 0,
+        "allow_jagged_rows": true,
+        "header": 1,
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1635588532793,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "source_name": "customer_descriptive_name",
+            "name": "customer_descriptiveName",
+            "fields": [],
+            "alias": "customer_descriptiveName",
+            "length": 2147483647,
+            "fieldName": "customer_descriptiveName",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "customer_id",
+            "name": "customer_id",
+            "fields": [],
+            "alias": "customer_id",
+            "length": 64,
+            "fieldName": "customer_id",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "media_file_audio_ad_duration_millis",
+            "name": "mediaFile_audio_adDurationMillis",
+            "fields": [],
+            "alias": "mediaFile_audio_adDurationMillis",
+            "length": 64,
+            "fieldName": "mediaFile_audio_adDurationMillis",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "media_file_file_size",
+            "name": "mediaFile_fileSize",
+            "fields": [],
+            "alias": "mediaFile_fileSize",
+            "length": 64,
+            "fieldName": "mediaFile_fileSize",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "media_file_id",
+            "name": "mediaFile_id",
+            "fields": [],
+            "alias": "mediaFile_id",
+            "length": 64,
+            "fieldName": "mediaFile_id",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "media_file_mime_type",
+            "name": "mediaFile_mimeType",
+            "fields": [],
+            "alias": "mediaFile_mimeType",
+            "length": 2147483647,
+            "fieldName": "mediaFile_mimeType",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "media_file_name",
+            "name": "mediaFile_name",
+            "fields": [],
+            "alias": "mediaFile_name",
+            "length": 2147483647,
+            "fieldName": "mediaFile_name",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "media_file_video_ad_duration_millis",
+            "name": "mediaFile_video_adDurationMillis",
+            "fields": [],
+            "alias": "mediaFile_video_adDurationMillis",
+            "length": 64,
+            "fieldName": "mediaFile_video_adDurationMillis",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "media_file_video_youtube_video_id",
+            "name": "mediaFile_video_youtubeVideoId",
+            "fields": [],
+            "alias": "mediaFile_video_youtubeVideoId",
+            "length": 2147483647,
+            "fieldName": "mediaFile_video_youtubeVideoId",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          }
+        ],
+        "connection_type": "databricks"
+      },
+      "catalog_name": "<YOUR_CATALOG_NAME>",
+      "schema_name": "<YOUR_SCHEMA_NAME>",
+      "store_in_custom_location": null,
+      "custom_location_type": null,
+      "custom_location_path": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

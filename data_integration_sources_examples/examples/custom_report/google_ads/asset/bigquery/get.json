@@ -1,0 +1,2418 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "test_ods_asset_report_ggads_dc_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-30T08:20:13.745000Z",
+    "last_updated_at": "2026-12-30T08:20:13.745000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "google_ads_connection_copied",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "google_ads",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "accounts": [],
+        "filters": [],
+        "interval_time": "daily",
+        "last_days": 30,
+        "interval_size": 1,
+        "start_date": "2022-02-02 08:41:52.858000",
+        "utc_offset": 0,
+        "extract_method": "all",
+        "accounts_manual": true,
+        "required_mapping_flag": false,
+        "report": "asset",
+        "time_period": "date_range",
+        "report_field_list": [
+          {
+            "category": "ATTRIBUTE",
+            "selectableWith": [],
+            "type": "STRING",
+            "name": "asset.lead_form_asset.custom_disclosure",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.lead_form_asset.custom_disclosure",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "customer.conversion_tracking_setting.conversion_tracking_id",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.sitelink_asset.description2",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "asset.lead_form_asset.post_submit_call_to_action_type",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.text_asset.text",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "MESSAGE",
+            "name": "asset.callout_asset.ad_schedule_targets",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "MESSAGE",
+            "name": "asset.promotion_asset.ad_schedule_targets",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.promotion_asset.money_amount_off.currency_code",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.lead_form_asset.privacy_policy_url",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "asset.resource_name",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "customer.call_reporting_setting.call_conversion_action",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "asset.image_asset.mime_type",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.structured_snippet_asset.header",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.lead_form_asset.post_submit_description",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "customer.conversion_tracking_setting.cross_account_conversion_tracking_id",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "asset.policy_summary.approval_status",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "asset.promotion_asset.money_amount_off.amount_micros",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.final_mobile_urls",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "customer.resource_name",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.youtube_video_asset.youtube_video_title",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "BOOLEAN",
+            "name": "customer.call_reporting_setting.call_reporting_enabled",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "customer.tracking_url_template",
+            "parent": "customer"
+          },
+          {
+            "category": "SEGMENT",
+            "type": "BOOLEAN",
+            "name": "segments.conversion_adjustment",
+            "parent": "segments"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.image_asset.full_size.url",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "asset.promotion_asset.orders_over_amount.amount_micros",
+            "parent": "asset"
+          },
+          {
+            "category": "SEGMENT",
+            "type": "ENUM",
+            "name": "segments.conversion_or_adjustment_lag_bucket",
+            "parent": "segments"
+          },
+          {
+            "category": "SEGMENT",
+            "type": "ENUM",
+            "name": "segments.conversion_lag_bucket",
+            "parent": "segments"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "BOOLEAN",
+            "name": "customer.manager",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "DATE",
+            "name": "asset.callout_asset.start_date",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.lead_form_asset.call_to_action_description",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.promotion_asset.orders_over_amount.currency_code",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.lead_form_asset.business_name",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "asset.lead_form_asset.desired_intent",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "asset.promotion_asset.discount_modifier",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.sitelink_asset.description1",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "DATE",
+            "name": "asset.sitelink_asset.end_date",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "asset.image_asset.file_size",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "customer.time_zone",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.callout_asset.callout_text",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "customer.currency_code",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.promotion_asset.language_code",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "DATE",
+            "name": "asset.promotion_asset.redemption_start_date",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "DATE",
+            "name": "asset.callout_asset.end_date",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "customer.pay_per_conversion_eligibility_failure_reasons",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.structured_snippet_asset.values",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "MESSAGE",
+            "name": "asset.sitelink_asset.ad_schedule_targets",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "MESSAGE",
+            "name": "asset.lead_form_asset.delivery_methods",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "BOOLEAN",
+            "name": "customer.call_reporting_setting.call_conversion_reporting_enabled",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.promotion_asset.promotion_target",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.name",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "BOOLEAN",
+            "name": "customer.test_account",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.lead_form_asset.description",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "DATE",
+            "name": "asset.sitelink_asset.start_date",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "asset.promotion_asset.percent_off",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.promotion_asset.promotion_code",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "asset.promotion_asset.occasion",
+            "parent": "asset"
+          },
+          {
+            "category": "SEGMENT",
+            "type": "STRING",
+            "name": "segments.conversion_action_name",
+            "parent": "segments"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "DATE",
+            "name": "asset.promotion_asset.start_date",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "asset.type",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "MESSAGE",
+            "name": "asset.url_custom_parameters",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "customer.final_url_suffix",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "asset.lead_form_asset.call_to_action_type",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.final_url_suffix",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "DATE",
+            "name": "asset.promotion_asset.redemption_end_date",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.lead_form_asset.post_submit_headline",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "asset.lead_form_asset.background_image_asset",
+            "parent": "asset"
+          },
+          {
+            "category": "SEGMENT",
+            "type": "ENUM",
+            "name": "segments.conversion_action_category",
+            "parent": "segments"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "BOOLEAN",
+            "name": "customer.auto_tagging_enabled",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "asset.id",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.sitelink_asset.link_text",
+            "parent": "asset"
+          },
+          {
+            "category": "SEGMENT",
+            "type": "ENUM",
+            "name": "segments.external_conversion_source",
+            "parent": "segments"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "customer.remarketing_setting.google_global_site_tag",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "BOOLEAN",
+            "name": "customer.has_partners_badge",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "MESSAGE",
+            "name": "asset.lead_form_asset.fields",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "customer.descriptive_name",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "asset.policy_summary.review_status",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "DOUBLE",
+            "name": "customer.optimization_score",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "customer.id",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "DOUBLE",
+            "name": "customer.optimization_score_weight",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.youtube_video_asset.youtube_video_id",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "asset.image_asset.full_size.width_pixels",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.lead_form_asset.headline",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "asset.image_asset.full_size.height_pixels",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.final_urls",
+            "parent": "asset"
+          },
+          {
+            "category": "SEGMENT",
+            "type": "RESOURCE_NAME",
+            "name": "segments.conversion_action",
+            "parent": "segments"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "MESSAGE",
+            "name": "asset.policy_summary.policy_topic_entries",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.tracking_url_template",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "DATE",
+            "name": "asset.promotion_asset.end_date",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "MESSAGE",
+            "name": "asset.book_on_google_asset",
+            "parent": "asset"
+          }
+        ],
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ]
+      }
+    },
+    "target": {
+      "name": "bigquery",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "asset_bookOnGoogleAsset",
+            "type": "STRING",
+            "alias": "asset_bookOnGoogleAsset",
+            "fields": [],
+            "fieldName": "asset_bookOnGoogleAsset",
+            "id": "asset_bookOnGoogleAsset"
+          },
+          {
+            "name": "asset_calloutAsset_adScheduleTargets",
+            "type": "STRING",
+            "alias": "asset_calloutAsset_adScheduleTargets",
+            "mode": "REPEATED",
+            "fields": [],
+            "fieldName": "asset_calloutAsset_adScheduleTargets",
+            "id": "asset_calloutAsset_adScheduleTargets"
+          },
+          {
+            "name": "asset_calloutAsset_calloutText",
+            "type": "STRING",
+            "alias": "asset_calloutAsset_calloutText",
+            "fields": [],
+            "fieldName": "asset_calloutAsset_calloutText",
+            "id": "asset_calloutAsset_calloutText"
+          },
+          {
+            "name": "asset_calloutAsset_endDate",
+            "type": "DATE",
+            "alias": "asset_calloutAsset_endDate",
+            "fields": [],
+            "fieldName": "asset_calloutAsset_endDate",
+            "id": "asset_calloutAsset_endDate"
+          },
+          {
+            "name": "asset_calloutAsset_startDate",
+            "type": "DATE",
+            "alias": "asset_calloutAsset_startDate",
+            "fields": [],
+            "fieldName": "asset_calloutAsset_startDate",
+            "id": "asset_calloutAsset_startDate"
+          },
+          {
+            "name": "asset_finalMobileUrls",
+            "type": "STRING",
+            "alias": "asset_finalMobileUrls",
+            "mode": "REPEATED",
+            "fields": [],
+            "fieldName": "asset_finalMobileUrls",
+            "id": "asset_finalMobileUrls"
+          },
+          {
+            "name": "asset_finalUrlSuffix",
+            "type": "STRING",
+            "alias": "asset_finalUrlSuffix",
+            "fields": [],
+            "fieldName": "asset_finalUrlSuffix",
+            "id": "asset_finalUrlSuffix"
+          },
+          {
+            "name": "asset_finalUrls",
+            "type": "STRING",
+            "alias": "asset_finalUrls",
+            "mode": "REPEATED",
+            "fields": [],
+            "fieldName": "asset_finalUrls",
+            "id": "asset_finalUrls"
+          },
+          {
+            "name": "asset_id",
+            "type": "INTEGER",
+            "alias": "asset_id",
+            "fields": [],
+            "fieldName": "asset_id",
+            "id": "asset_id"
+          },
+          {
+            "name": "asset_imageAsset_fileSize",
+            "type": "INTEGER",
+            "alias": "asset_imageAsset_fileSize",
+            "fields": [],
+            "fieldName": "asset_imageAsset_fileSize",
+            "id": "asset_imageAsset_fileSize"
+          },
+          {
+            "name": "asset_imageAsset_fullSize_heightPixels",
+            "type": "INTEGER",
+            "alias": "asset_imageAsset_fullSize_heightPixels",
+            "fields": [],
+            "fieldName": "asset_imageAsset_fullSize_heightPixels",
+            "id": "asset_imageAsset_fullSize_heightPixels"
+          },
+          {
+            "name": "asset_imageAsset_fullSize_url",
+            "type": "STRING",
+            "alias": "asset_imageAsset_fullSize_url",
+            "fields": [],
+            "fieldName": "asset_imageAsset_fullSize_url",
+            "id": "asset_imageAsset_fullSize_url"
+          },
+          {
+            "name": "asset_imageAsset_fullSize_widthPixels",
+            "type": "INTEGER",
+            "alias": "asset_imageAsset_fullSize_widthPixels",
+            "fields": [],
+            "fieldName": "asset_imageAsset_fullSize_widthPixels",
+            "id": "asset_imageAsset_fullSize_widthPixels"
+          },
+          {
+            "name": "asset_imageAsset_mimeType",
+            "type": "STRING",
+            "alias": "asset_imageAsset_mimeType",
+            "fields": [],
+            "fieldName": "asset_imageAsset_mimeType",
+            "id": "asset_imageAsset_mimeType"
+          },
+          {
+            "name": "asset_leadFormAsset_backgroundImageAsset",
+            "type": "STRING",
+            "alias": "asset_leadFormAsset_backgroundImageAsset",
+            "fields": [],
+            "fieldName": "asset_leadFormAsset_backgroundImageAsset",
+            "id": "asset_leadFormAsset_backgroundImageAsset"
+          },
+          {
+            "name": "asset_leadFormAsset_businessName",
+            "type": "STRING",
+            "alias": "asset_leadFormAsset_businessName",
+            "fields": [],
+            "fieldName": "asset_leadFormAsset_businessName",
+            "id": "asset_leadFormAsset_businessName"
+          },
+          {
+            "name": "asset_leadFormAsset_callToActionDescription",
+            "type": "STRING",
+            "alias": "asset_leadFormAsset_callToActionDescription",
+            "fields": [],
+            "fieldName": "asset_leadFormAsset_callToActionDescription",
+            "id": "asset_leadFormAsset_callToActionDescription"
+          },
+          {
+            "name": "asset_leadFormAsset_callToActionType",
+            "type": "STRING",
+            "alias": "asset_leadFormAsset_callToActionType",
+            "fields": [],
+            "fieldName": "asset_leadFormAsset_callToActionType",
+            "id": "asset_leadFormAsset_callToActionType"
+          },
+          {
+            "name": "asset_leadFormAsset_customDisclosure",
+            "type": "STRING",
+            "alias": "asset_leadFormAsset_customDisclosure",
+            "fields": [],
+            "fieldName": "asset_leadFormAsset_customDisclosure",
+            "id": "asset_leadFormAsset_customDisclosure"
+          },
+          {
+            "name": "asset_leadFormAsset_deliveryMethods",
+            "type": "STRING",
+            "alias": "asset_leadFormAsset_deliveryMethods",
+            "mode": "REPEATED",
+            "fields": [],
+            "fieldName": "asset_leadFormAsset_deliveryMethods",
+            "id": "asset_leadFormAsset_deliveryMethods"
+          },
+          {
+            "name": "asset_leadFormAsset_description",
+            "type": "STRING",
+            "alias": "asset_leadFormAsset_description",
+            "fields": [],
+            "fieldName": "asset_leadFormAsset_description",
+            "id": "asset_leadFormAsset_description"
+          },
+          {
+            "name": "asset_leadFormAsset_desiredIntent",
+            "type": "STRING",
+            "alias": "asset_leadFormAsset_desiredIntent",
+            "fields": [],
+            "fieldName": "asset_leadFormAsset_desiredIntent",
+            "id": "asset_leadFormAsset_desiredIntent"
+          },
+          {
+            "name": "asset_leadFormAsset_fields",
+            "type": "STRING",
+            "alias": "asset_leadFormAsset_fields",
+            "mode": "REPEATED",
+            "fields": [],
+            "fieldName": "asset_leadFormAsset_fields",
+            "id": "asset_leadFormAsset_fields"
+          },
+          {
+            "name": "asset_leadFormAsset_headline",
+            "type": "STRING",
+            "alias": "asset_leadFormAsset_headline",
+            "fields": [],
+            "fieldName": "asset_leadFormAsset_headline",
+            "id": "asset_leadFormAsset_headline"
+          },
+          {
+            "name": "asset_leadFormAsset_postSubmitCallToActionType",
+            "type": "STRING",
+            "alias": "asset_leadFormAsset_postSubmitCallToActionType",
+            "fields": [],
+            "fieldName": "asset_leadFormAsset_postSubmitCallToActionType",
+            "id": "asset_leadFormAsset_postSubmitCallToActionType"
+          },
+          {
+            "name": "asset_leadFormAsset_postSubmitDescription",
+            "type": "STRING",
+            "alias": "asset_leadFormAsset_postSubmitDescription",
+            "fields": [],
+            "fieldName": "asset_leadFormAsset_postSubmitDescription",
+            "id": "asset_leadFormAsset_postSubmitDescription"
+          },
+          {
+            "name": "asset_leadFormAsset_postSubmitHeadline",
+            "type": "STRING",
+            "alias": "asset_leadFormAsset_postSubmitHeadline",
+            "fields": [],
+            "fieldName": "asset_leadFormAsset_postSubmitHeadline",
+            "id": "asset_leadFormAsset_postSubmitHeadline"
+          },
+          {
+            "name": "asset_leadFormAsset_privacyPolicyUrl",
+            "type": "STRING",
+            "alias": "asset_leadFormAsset_privacyPolicyUrl",
+            "fields": [],
+            "fieldName": "asset_leadFormAsset_privacyPolicyUrl",
+            "id": "asset_leadFormAsset_privacyPolicyUrl"
+          },
+          {
+            "name": "asset_name",
+            "type": "STRING",
+            "alias": "asset_name",
+            "fields": [],
+            "fieldName": "asset_name",
+            "id": "asset_name"
+          },
+          {
+            "name": "asset_policySummary_approvalStatus",
+            "type": "STRING",
+            "alias": "asset_policySummary_approvalStatus",
+            "fields": [],
+            "fieldName": "asset_policySummary_approvalStatus",
+            "id": "asset_policySummary_approvalStatus"
+          },
+          {
+            "name": "asset_policySummary_policyTopicEntries",
+            "type": "STRING",
+            "alias": "asset_policySummary_policyTopicEntries",
+            "mode": "REPEATED",
+            "fields": [],
+            "fieldName": "asset_policySummary_policyTopicEntries",
+            "id": "asset_policySummary_policyTopicEntries"
+          },
+          {
+            "name": "asset_policySummary_reviewStatus",
+            "type": "STRING",
+            "alias": "asset_policySummary_reviewStatus",
+            "fields": [],
+            "fieldName": "asset_policySummary_reviewStatus",
+            "id": "asset_policySummary_reviewStatus"
+          },
+          {
+            "name": "asset_promotionAsset_adScheduleTargets",
+            "type": "STRING",
+            "alias": "asset_promotionAsset_adScheduleTargets",
+            "mode": "REPEATED",
+            "fields": [],
+            "fieldName": "asset_promotionAsset_adScheduleTargets",
+            "id": "asset_promotionAsset_adScheduleTargets"
+          },
+          {
+            "name": "asset_promotionAsset_discountModifier",
+            "type": "STRING",
+            "alias": "asset_promotionAsset_discountModifier",
+            "fields": [],
+            "fieldName": "asset_promotionAsset_discountModifier",
+            "id": "asset_promotionAsset_discountModifier"
+          },
+          {
+            "name": "asset_promotionAsset_endDate",
+            "type": "DATE",
+            "alias": "asset_promotionAsset_endDate",
+            "fields": [],
+            "fieldName": "asset_promotionAsset_endDate",
+            "id": "asset_promotionAsset_endDate"
+          },
+          {
+            "name": "asset_promotionAsset_languageCode",
+            "type": "STRING",
+            "alias": "asset_promotionAsset_languageCode",
+            "fields": [],
+            "fieldName": "asset_promotionAsset_languageCode",
+            "id": "asset_promotionAsset_languageCode"
+          },
+          {
+            "name": "asset_promotionAsset_moneyAmountOff_amountMicros",
+            "type": "INTEGER",
+            "alias": "asset_promotionAsset_moneyAmountOff_amountMicros",
+            "fields": [],
+            "fieldName": "asset_promotionAsset_moneyAmountOff_amountMicros",
+            "id": "asset_promotionAsset_moneyAmountOff_amountMicros"
+          },
+          {
+            "name": "asset_promotionAsset_moneyAmountOff_currencyCode",
+            "type": "STRING",
+            "alias": "asset_promotionAsset_moneyAmountOff_currencyCode",
+            "fields": [],
+            "fieldName": "asset_promotionAsset_moneyAmountOff_currencyCode",
+            "id": "asset_promotionAsset_moneyAmountOff_currencyCode"
+          },
+          {
+            "name": "asset_promotionAsset_occasion",
+            "type": "STRING",
+            "alias": "asset_promotionAsset_occasion",
+            "fields": [],
+            "fieldName": "asset_promotionAsset_occasion",
+            "id": "asset_promotionAsset_occasion"
+          },
+          {
+            "name": "asset_promotionAsset_ordersOverAmount_amountMicros",
+            "type": "INTEGER",
+            "alias": "asset_promotionAsset_ordersOverAmount_amountMicros",
+            "fields": [],
+            "fieldName": "asset_promotionAsset_ordersOverAmount_amountMicros",
+            "id": "asset_promotionAsset_ordersOverAmount_amountMicros"
+          },
+          {
+            "name": "asset_promotionAsset_ordersOverAmount_currencyCode",
+            "type": "STRING",
+            "alias": "asset_promotionAsset_ordersOverAmount_currencyCode",
+            "fields": [],
+            "fieldName": "asset_promotionAsset_ordersOverAmount_currencyCode",
+            "id": "asset_promotionAsset_ordersOverAmount_currencyCode"
+          },
+          {
+            "name": "asset_promotionAsset_percentOff",
+            "type": "INTEGER",
+            "alias": "asset_promotionAsset_percentOff",
+            "fields": [],
+            "fieldName": "asset_promotionAsset_percentOff",
+            "id": "asset_promotionAsset_percentOff"
+          },
+          {
+            "name": "asset_promotionAsset_promotionCode",
+            "type": "STRING",
+            "alias": "asset_promotionAsset_promotionCode",
+            "fields": [],
+            "fieldName": "asset_promotionAsset_promotionCode",
+            "id": "asset_promotionAsset_promotionCode"
+          },
+          {
+            "name": "asset_promotionAsset_promotionTarget",
+            "type": "STRING",
+            "alias": "asset_promotionAsset_promotionTarget",
+            "fields": [],
+            "fieldName": "asset_promotionAsset_promotionTarget",
+            "id": "asset_promotionAsset_promotionTarget"
+          },
+          {
+            "name": "asset_promotionAsset_redemptionEndDate",
+            "type": "DATE",
+            "alias": "asset_promotionAsset_redemptionEndDate",
+            "fields": [],
+            "fieldName": "asset_promotionAsset_redemptionEndDate",
+            "id": "asset_promotionAsset_redemptionEndDate"
+          },
+          {
+            "name": "asset_promotionAsset_redemptionStartDate",
+            "type": "DATE",
+            "alias": "asset_promotionAsset_redemptionStartDate",
+            "fields": [],
+            "fieldName": "asset_promotionAsset_redemptionStartDate",
+            "id": "asset_promotionAsset_redemptionStartDate"
+          },
+          {
+            "name": "asset_promotionAsset_startDate",
+            "type": "DATE",
+            "alias": "asset_promotionAsset_startDate",
+            "fields": [],
+            "fieldName": "asset_promotionAsset_startDate",
+            "id": "asset_promotionAsset_startDate"
+          },
+          {
+            "name": "asset_resourceName",
+            "type": "STRING",
+            "alias": "asset_resourceName",
+            "fields": [],
+            "fieldName": "asset_resourceName",
+            "id": "asset_resourceName"
+          },
+          {
+            "name": "asset_sitelinkAsset_adScheduleTargets",
+            "type": "STRING",
+            "alias": "asset_sitelinkAsset_adScheduleTargets",
+            "mode": "REPEATED",
+            "fields": [],
+            "fieldName": "asset_sitelinkAsset_adScheduleTargets",
+            "id": "asset_sitelinkAsset_adScheduleTargets"
+          },
+          {
+            "name": "asset_sitelinkAsset_description1",
+            "type": "STRING",
+            "alias": "asset_sitelinkAsset_description1",
+            "fields": [],
+            "fieldName": "asset_sitelinkAsset_description1",
+            "id": "asset_sitelinkAsset_description1"
+          },
+          {
+            "name": "asset_sitelinkAsset_description2",
+            "type": "STRING",
+            "alias": "asset_sitelinkAsset_description2",
+            "fields": [],
+            "fieldName": "asset_sitelinkAsset_description2",
+            "id": "asset_sitelinkAsset_description2"
+          },
+          {
+            "name": "asset_sitelinkAsset_endDate",
+            "type": "DATE",
+            "alias": "asset_sitelinkAsset_endDate",
+            "fields": [],
+            "fieldName": "asset_sitelinkAsset_endDate",
+            "id": "asset_sitelinkAsset_endDate"
+          },
+          {
+            "name": "asset_sitelinkAsset_linkText",
+            "type": "STRING",
+            "alias": "asset_sitelinkAsset_linkText",
+            "fields": [],
+            "fieldName": "asset_sitelinkAsset_linkText",
+            "id": "asset_sitelinkAsset_linkText"
+          },
+          {
+            "name": "asset_sitelinkAsset_startDate",
+            "type": "DATE",
+            "alias": "asset_sitelinkAsset_startDate",
+            "fields": [],
+            "fieldName": "asset_sitelinkAsset_startDate",
+            "id": "asset_sitelinkAsset_startDate"
+          },
+          {
+            "name": "asset_structuredSnippetAsset_header",
+            "type": "STRING",
+            "alias": "asset_structuredSnippetAsset_header",
+            "fields": [],
+            "fieldName": "asset_structuredSnippetAsset_header",
+            "id": "asset_structuredSnippetAsset_header"
+          },
+          {
+            "name": "asset_structuredSnippetAsset_values",
+            "type": "STRING",
+            "alias": "asset_structuredSnippetAsset_values",
+            "mode": "REPEATED",
+            "fields": [],
+            "fieldName": "asset_structuredSnippetAsset_values",
+            "id": "asset_structuredSnippetAsset_values"
+          },
+          {
+            "name": "asset_textAsset_text",
+            "type": "STRING",
+            "alias": "asset_textAsset_text",
+            "fields": [],
+            "fieldName": "asset_textAsset_text",
+            "id": "asset_textAsset_text"
+          },
+          {
+            "name": "asset_trackingUrlTemplate",
+            "type": "STRING",
+            "alias": "asset_trackingUrlTemplate",
+            "fields": [],
+            "fieldName": "asset_trackingUrlTemplate",
+            "id": "asset_trackingUrlTemplate"
+          },
+          {
+            "name": "asset_type",
+            "type": "STRING",
+            "alias": "asset_type",
+            "fields": [],
+            "fieldName": "asset_type",
+            "id": "asset_type"
+          },
+          {
+            "name": "asset_urlCustomParameters",
+            "type": "STRING",
+            "alias": "asset_urlCustomParameters",
+            "mode": "REPEATED",
+            "fields": [],
+            "fieldName": "asset_urlCustomParameters",
+            "id": "asset_urlCustomParameters"
+          },
+          {
+            "name": "asset_youtubeVideoAsset_youtubeVideoId",
+            "type": "STRING",
+            "alias": "asset_youtubeVideoAsset_youtubeVideoId",
+            "fields": [],
+            "fieldName": "asset_youtubeVideoAsset_youtubeVideoId",
+            "id": "asset_youtubeVideoAsset_youtubeVideoId"
+          },
+          {
+            "name": "asset_youtubeVideoAsset_youtubeVideoTitle",
+            "type": "STRING",
+            "alias": "asset_youtubeVideoAsset_youtubeVideoTitle",
+            "fields": [],
+            "fieldName": "asset_youtubeVideoAsset_youtubeVideoTitle",
+            "id": "asset_youtubeVideoAsset_youtubeVideoTitle"
+          },
+          {
+            "name": "customer_autoTaggingEnabled",
+            "type": "BOOLEAN",
+            "alias": "customer_autoTaggingEnabled",
+            "fields": [],
+            "fieldName": "customer_autoTaggingEnabled",
+            "id": "customer_autoTaggingEnabled"
+          },
+          {
+            "name": "customer_callReportingSetting_callConversionAction",
+            "type": "STRING",
+            "alias": "customer_callReportingSetting_callConversionAction",
+            "fields": [],
+            "fieldName": "customer_callReportingSetting_callConversionAction",
+            "id": "customer_callReportingSetting_callConversionAction"
+          },
+          {
+            "name": "customer_callReportingSetting_callConversionReportingEnabled",
+            "type": "BOOLEAN",
+            "alias": "customer_callReportingSetting_callConversionReportingEnabled",
+            "fields": [],
+            "fieldName": "customer_callReportingSetting_callConversionReportingEnabled",
+            "id": "customer_callReportingSetting_callConversionReportingEnabled"
+          },
+          {
+            "name": "customer_callReportingSetting_callReportingEnabled",
+            "type": "BOOLEAN",
+            "alias": "customer_callReportingSetting_callReportingEnabled",
+            "fields": [],
+            "fieldName": "customer_callReportingSetting_callReportingEnabled",
+            "id": "customer_callReportingSetting_callReportingEnabled"
+          },
+          {
+            "name": "customer_conversionTrackingSetting_conversionTrackingId",
+            "type": "INTEGER",
+            "alias": "customer_conversionTrackingSetting_conversionTrackingId",
+            "fields": [],
+            "fieldName": "customer_conversionTrackingSetting_conversionTrackingId",
+            "id": "customer_conversionTrackingSetting_conversionTrackingId"
+          },
+          {
+            "name": "customer_conversionTrackingSetting_crossAccountConversionTrackingId",
+            "type": "INTEGER",
+            "alias": "customer_conversionTrackingSetting_crossAccountConversionTrackingId",
+            "fields": [],
+            "fieldName": "customer_conversionTrackingSetting_crossAccountConversionTrackingId",
+            "id": "customer_conversionTrackingSetting_crossAccountConversionTrackingId"
+          },
+          {
+            "name": "customer_currencyCode",
+            "type": "STRING",
+            "alias": "customer_currencyCode",
+            "fields": [],
+            "fieldName": "customer_currencyCode",
+            "id": "customer_currencyCode"
+          },
+          {
+            "name": "customer_descriptiveName",
+            "type": "STRING",
+            "alias": "customer_descriptiveName",
+            "fields": [],
+            "fieldName": "customer_descriptiveName",
+            "id": "customer_descriptiveName"
+          },
+          {
+            "name": "customer_finalUrlSuffix",
+            "type": "STRING",
+            "alias": "customer_finalUrlSuffix",
+            "fields": [],
+            "fieldName": "customer_finalUrlSuffix",
+            "id": "customer_finalUrlSuffix"
+          },
+          {
+            "name": "customer_hasPartnersBadge",
+            "type": "BOOLEAN",
+            "alias": "customer_hasPartnersBadge",
+            "fields": [],
+            "fieldName": "customer_hasPartnersBadge",
+            "id": "customer_hasPartnersBadge"
+          },
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "alias": "customer_id",
+            "fields": [],
+            "fieldName": "customer_id",
+            "id": "customer_id"
+          },
+          {
+            "name": "customer_manager",
+            "type": "BOOLEAN",
+            "alias": "customer_manager",
+            "fields": [],
+            "fieldName": "customer_manager",
+            "id": "customer_manager"
+          },
+          {
+            "name": "customer_optimizationScore",
+            "type": "FLOAT",
+            "alias": "customer_optimizationScore",
+            "fields": [],
+            "fieldName": "customer_optimizationScore",
+            "id": "customer_optimizationScore"
+          },
+          {
+            "name": "customer_optimizationScoreWeight",
+            "type": "FLOAT",
+            "alias": "customer_optimizationScoreWeight",
+            "fields": [],
+            "fieldName": "customer_optimizationScoreWeight",
+            "id": "customer_optimizationScoreWeight"
+          },
+          {
+            "name": "customer_payPerConversionEligibilityFailureReasons",
+            "type": "STRING",
+            "alias": "customer_payPerConversionEligibilityFailureReasons",
+            "mode": "REPEATED",
+            "fields": [],
+            "fieldName": "customer_payPerConversionEligibilityFailureReasons",
+            "id": "customer_payPerConversionEligibilityFailureReasons"
+          },
+          {
+            "name": "customer_remarketingSetting_googleGlobalSiteTag",
+            "type": "STRING",
+            "alias": "customer_remarketingSetting_googleGlobalSiteTag",
+            "fields": [],
+            "fieldName": "customer_remarketingSetting_googleGlobalSiteTag",
+            "id": "customer_remarketingSetting_googleGlobalSiteTag"
+          },
+          {
+            "name": "customer_resourceName",
+            "type": "STRING",
+            "alias": "customer_resourceName",
+            "fields": [],
+            "fieldName": "customer_resourceName",
+            "id": "customer_resourceName"
+          },
+          {
+            "name": "customer_testAccount",
+            "type": "BOOLEAN",
+            "alias": "customer_testAccount",
+            "fields": [],
+            "fieldName": "customer_testAccount",
+            "id": "customer_testAccount"
+          },
+          {
+            "name": "customer_timeZone",
+            "type": "STRING",
+            "alias": "customer_timeZone",
+            "fields": [],
+            "fieldName": "customer_timeZone",
+            "id": "customer_timeZone"
+          },
+          {
+            "name": "customer_trackingUrlTemplate",
+            "type": "STRING",
+            "alias": "customer_trackingUrlTemplate",
+            "fields": [],
+            "fieldName": "customer_trackingUrlTemplate",
+            "id": "customer_trackingUrlTemplate"
+          },
+          {
+            "name": "segments_conversionAction",
+            "type": "STRING",
+            "alias": "segments_conversionAction",
+            "fields": [],
+            "fieldName": "segments_conversionAction",
+            "id": "segments_conversionAction"
+          },
+          {
+            "name": "segments_conversionActionCategory",
+            "type": "STRING",
+            "alias": "segments_conversionActionCategory",
+            "fields": [],
+            "fieldName": "segments_conversionActionCategory",
+            "id": "segments_conversionActionCategory"
+          },
+          {
+            "name": "segments_conversionActionName",
+            "type": "STRING",
+            "alias": "segments_conversionActionName",
+            "fields": [],
+            "fieldName": "segments_conversionActionName",
+            "id": "segments_conversionActionName"
+          },
+          {
+            "name": "segments_conversionAdjustment",
+            "type": "BOOLEAN",
+            "alias": "segments_conversionAdjustment",
+            "fields": [],
+            "fieldName": "segments_conversionAdjustment",
+            "id": "segments_conversionAdjustment"
+          },
+          {
+            "name": "segments_conversionLagBucket",
+            "type": "STRING",
+            "alias": "segments_conversionLagBucket",
+            "fields": [],
+            "fieldName": "segments_conversionLagBucket",
+            "id": "segments_conversionLagBucket"
+          },
+          {
+            "name": "segments_conversionOrAdjustmentLagBucket",
+            "type": "STRING",
+            "alias": "segments_conversionOrAdjustmentLagBucket",
+            "fields": [],
+            "fieldName": "segments_conversionOrAdjustmentLagBucket",
+            "id": "segments_conversionOrAdjustmentLagBucket"
+          },
+          {
+            "name": "segments_externalConversionSource",
+            "type": "STRING",
+            "alias": "segments_externalConversionSource",
+            "fields": [],
+            "fieldName": "segments_externalConversionSource",
+            "id": "segments_externalConversionSource"
+          }
+        ],
+        "sql_dialect": "standard",
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "use_rivery_metadata": false,
+        "number_of_errors_allowed": 0,
+        "allow_jagged_rows": true,
+        "strip_outer_array": true,
+        "skip_loaded_files": false,
+        "header": 1,
+        "target_schema": "{Schema_GoogleAds}",
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "target_database": "<YOUR_TARGET_DATABASE>",
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1643808028416,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "source_name": "asset_book_on_google_asset",
+            "name": "asset_bookOnGoogleAsset",
+            "fields": [],
+            "alias": "asset_bookOnGoogleAsset",
+            "length": 2147483647,
+            "fieldName": "asset_bookOnGoogleAsset",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_callout_asset_ad_schedule_targets",
+            "name": "asset_calloutAsset_adScheduleTargets",
+            "fields": [],
+            "alias": "asset_calloutAsset_adScheduleTargets",
+            "length": 2147483647,
+            "fieldName": "asset_calloutAsset_adScheduleTargets",
+            "mode": "REPEATED",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_callout_asset_callout_text",
+            "name": "asset_calloutAsset_calloutText",
+            "fields": [],
+            "alias": "asset_calloutAsset_calloutText",
+            "length": 2147483647,
+            "fieldName": "asset_calloutAsset_calloutText",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_callout_asset_end_date",
+            "name": "asset_calloutAsset_endDate",
+            "fields": [],
+            "alias": "asset_calloutAsset_endDate",
+            "length": 2147483647,
+            "fieldName": "asset_calloutAsset_endDate",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "DATE"
+          },
+          {
+            "source_name": "asset_callout_asset_start_date",
+            "name": "asset_calloutAsset_startDate",
+            "fields": [],
+            "alias": "asset_calloutAsset_startDate",
+            "length": 2147483647,
+            "fieldName": "asset_calloutAsset_startDate",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "DATE"
+          },
+          {
+            "source_name": "asset_final_mobile_urls",
+            "name": "asset_finalMobileUrls",
+            "fields": [],
+            "alias": "asset_finalMobileUrls",
+            "length": 2147483647,
+            "fieldName": "asset_finalMobileUrls",
+            "mode": "REPEATED",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_final_url_suffix",
+            "name": "asset_finalUrlSuffix",
+            "fields": [],
+            "alias": "asset_finalUrlSuffix",
+            "length": 2147483647,
+            "fieldName": "asset_finalUrlSuffix",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_final_urls",
+            "name": "asset_finalUrls",
+            "fields": [],
+            "alias": "asset_finalUrls",
+            "length": 2147483647,
+            "fieldName": "asset_finalUrls",
+            "mode": "REPEATED",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_id",
+            "name": "asset_id",
+            "fields": [],
+            "alias": "asset_id",
+            "length": 64,
+            "fieldName": "asset_id",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "asset_image_asset_file_size",
+            "name": "asset_imageAsset_fileSize",
+            "fields": [],
+            "alias": "asset_imageAsset_fileSize",
+            "length": 64,
+            "fieldName": "asset_imageAsset_fileSize",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "asset_image_asset_full_size_height_pixels",
+            "name": "asset_imageAsset_fullSize_heightPixels",
+            "fields": [],
+            "alias": "asset_imageAsset_fullSize_heightPixels",
+            "length": 64,
+            "fieldName": "asset_imageAsset_fullSize_heightPixels",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "asset_image_asset_full_size_url",
+            "name": "asset_imageAsset_fullSize_url",
+            "fields": [],
+            "alias": "asset_imageAsset_fullSize_url",
+            "length": 2147483647,
+            "fieldName": "asset_imageAsset_fullSize_url",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_image_asset_full_size_width_pixels",
+            "name": "asset_imageAsset_fullSize_widthPixels",
+            "fields": [],
+            "alias": "asset_imageAsset_fullSize_widthPixels",
+            "length": 64,
+            "fieldName": "asset_imageAsset_fullSize_widthPixels",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "asset_image_asset_mime_type",
+            "name": "asset_imageAsset_mimeType",
+            "fields": [],
+            "alias": "asset_imageAsset_mimeType",
+            "length": 2147483647,
+            "fieldName": "asset_imageAsset_mimeType",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_lead_form_asset_background_image_asset",
+            "name": "asset_leadFormAsset_backgroundImageAsset",
+            "fields": [],
+            "alias": "asset_leadFormAsset_backgroundImageAsset",
+            "length": 2147483647,
+            "fieldName": "asset_leadFormAsset_backgroundImageAsset",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_lead_form_asset_business_name",
+            "name": "asset_leadFormAsset_businessName",
+            "fields": [],
+            "alias": "asset_leadFormAsset_businessName",
+            "length": 2147483647,
+            "fieldName": "asset_leadFormAsset_businessName",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_lead_form_asset_call_to_action_description",
+            "name": "asset_leadFormAsset_callToActionDescription",
+            "fields": [],
+            "alias": "asset_leadFormAsset_callToActionDescription",
+            "length": 2147483647,
+            "fieldName": "asset_leadFormAsset_callToActionDescription",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_lead_form_asset_call_to_action_type",
+            "name": "asset_leadFormAsset_callToActionType",
+            "fields": [],
+            "alias": "asset_leadFormAsset_callToActionType",
+            "length": 2147483647,
+            "fieldName": "asset_leadFormAsset_callToActionType",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_lead_form_asset_custom_disclosure",
+            "name": "asset_leadFormAsset_customDisclosure",
+            "fields": [],
+            "alias": "asset_leadFormAsset_customDisclosure",
+            "length": 2147483647,
+            "fieldName": "asset_leadFormAsset_customDisclosure",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_lead_form_asset_delivery_methods",
+            "name": "asset_leadFormAsset_deliveryMethods",
+            "fields": [],
+            "alias": "asset_leadFormAsset_deliveryMethods",
+            "length": 2147483647,
+            "fieldName": "asset_leadFormAsset_deliveryMethods",
+            "mode": "REPEATED",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_lead_form_asset_description",
+            "name": "asset_leadFormAsset_description",
+            "fields": [],
+            "alias": "asset_leadFormAsset_description",
+            "length": 2147483647,
+            "fieldName": "asset_leadFormAsset_description",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_lead_form_asset_desired_intent",
+            "name": "asset_leadFormAsset_desiredIntent",
+            "fields": [],
+            "alias": "asset_leadFormAsset_desiredIntent",
+            "length": 2147483647,
+            "fieldName": "asset_leadFormAsset_desiredIntent",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_lead_form_asset_fields",
+            "name": "asset_leadFormAsset_fields",
+            "fields": [],
+            "alias": "asset_leadFormAsset_fields",
+            "length": 2147483647,
+            "fieldName": "asset_leadFormAsset_fields",
+            "mode": "REPEATED",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_lead_form_asset_headline",
+            "name": "asset_leadFormAsset_headline",
+            "fields": [],
+            "alias": "asset_leadFormAsset_headline",
+            "length": 2147483647,
+            "fieldName": "asset_leadFormAsset_headline",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_lead_form_asset_post_submit_call_to_action_type",
+            "name": "asset_leadFormAsset_postSubmitCallToActionType",
+            "fields": [],
+            "alias": "asset_leadFormAsset_postSubmitCallToActionType",
+            "length": 2147483647,
+            "fieldName": "asset_leadFormAsset_postSubmitCallToActionType",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_lead_form_asset_post_submit_description",
+            "name": "asset_leadFormAsset_postSubmitDescription",
+            "fields": [],
+            "alias": "asset_leadFormAsset_postSubmitDescription",
+            "length": 2147483647,
+            "fieldName": "asset_leadFormAsset_postSubmitDescription",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_lead_form_asset_post_submit_headline",
+            "name": "asset_leadFormAsset_postSubmitHeadline",
+            "fields": [],
+            "alias": "asset_leadFormAsset_postSubmitHeadline",
+            "length": 2147483647,
+            "fieldName": "asset_leadFormAsset_postSubmitHeadline",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_lead_form_asset_privacy_policy_url",
+            "name": "asset_leadFormAsset_privacyPolicyUrl",
+            "fields": [],
+            "alias": "asset_leadFormAsset_privacyPolicyUrl",
+            "length": 2147483647,
+            "fieldName": "asset_leadFormAsset_privacyPolicyUrl",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_name",
+            "name": "asset_name",
+            "fields": [],
+            "alias": "asset_name",
+            "length": 2147483647,
+            "fieldName": "asset_name",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_policy_summary_approval_status",
+            "name": "asset_policySummary_approvalStatus",
+            "fields": [],
+            "alias": "asset_policySummary_approvalStatus",
+            "length": 2147483647,
+            "fieldName": "asset_policySummary_approvalStatus",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_policy_summary_policy_topic_entries",
+            "name": "asset_policySummary_policyTopicEntries",
+            "fields": [],
+            "alias": "asset_policySummary_policyTopicEntries",
+            "length": 2147483647,
+            "fieldName": "asset_policySummary_policyTopicEntries",
+            "mode": "REPEATED",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_policy_summary_review_status",
+            "name": "asset_policySummary_reviewStatus",
+            "fields": [],
+            "alias": "asset_policySummary_reviewStatus",
+            "length": 2147483647,
+            "fieldName": "asset_policySummary_reviewStatus",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_promotion_asset_ad_schedule_targets",
+            "name": "asset_promotionAsset_adScheduleTargets",
+            "fields": [],
+            "alias": "asset_promotionAsset_adScheduleTargets",
+            "length": 2147483647,
+            "fieldName": "asset_promotionAsset_adScheduleTargets",
+            "mode": "REPEATED",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_promotion_asset_discount_modifier",
+            "name": "asset_promotionAsset_discountModifier",
+            "fields": [],
+            "alias": "asset_promotionAsset_discountModifier",
+            "length": 2147483647,
+            "fieldName": "asset_promotionAsset_discountModifier",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_promotion_asset_end_date",
+            "name": "asset_promotionAsset_endDate",
+            "fields": [],
+            "alias": "asset_promotionAsset_endDate",
+            "length": 2147483647,
+            "fieldName": "asset_promotionAsset_endDate",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "DATE"
+          },
+          {
+            "source_name": "asset_promotion_asset_language_code",
+            "name": "asset_promotionAsset_languageCode",
+            "fields": [],
+            "alias": "asset_promotionAsset_languageCode",
+            "length": 2147483647,
+            "fieldName": "asset_promotionAsset_languageCode",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_promotion_asset_money_amount_off_amount_micros",
+            "name": "asset_promotionAsset_moneyAmountOff_amountMicros",
+            "fields": [],
+            "alias": "asset_promotionAsset_moneyAmountOff_amountMicros",
+            "length": 2147483647,
+            "fieldName": "asset_promotionAsset_moneyAmountOff_amountMicros",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "asset_promotion_asset_money_amount_off_currency_code",
+            "name": "asset_promotionAsset_moneyAmountOff_currencyCode",
+            "fields": [],
+            "alias": "asset_promotionAsset_moneyAmountOff_currencyCode",
+            "length": 2147483647,
+            "fieldName": "asset_promotionAsset_moneyAmountOff_currencyCode",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_promotion_asset_occasion",
+            "name": "asset_promotionAsset_occasion",
+            "fields": [],
+            "alias": "asset_promotionAsset_occasion",
+            "length": 2147483647,
+            "fieldName": "asset_promotionAsset_occasion",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_promotion_asset_orders_over_amount_amount_micros",
+            "name": "asset_promotionAsset_ordersOverAmount_amountMicros",
+            "fields": [],
+            "alias": "asset_promotionAsset_ordersOverAmount_amountMicros",
+            "length": 2147483647,
+            "fieldName": "asset_promotionAsset_ordersOverAmount_amountMicros",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "asset_promotion_asset_orders_over_amount_currency_code",
+            "name": "asset_promotionAsset_ordersOverAmount_currencyCode",
+            "fields": [],
+            "alias": "asset_promotionAsset_ordersOverAmount_currencyCode",
+            "length": 2147483647,
+            "fieldName": "asset_promotionAsset_ordersOverAmount_currencyCode",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_promotion_asset_percent_off",
+            "name": "asset_promotionAsset_percentOff",
+            "fields": [],
+            "alias": "asset_promotionAsset_percentOff",
+            "length": 2147483647,
+            "fieldName": "asset_promotionAsset_percentOff",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "asset_promotion_asset_promotion_code",
+            "name": "asset_promotionAsset_promotionCode",
+            "fields": [],
+            "alias": "asset_promotionAsset_promotionCode",
+            "length": 2147483647,
+            "fieldName": "asset_promotionAsset_promotionCode",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_promotion_asset_promotion_target",
+            "name": "asset_promotionAsset_promotionTarget",
+            "fields": [],
+            "alias": "asset_promotionAsset_promotionTarget",
+            "length": 2147483647,
+            "fieldName": "asset_promotionAsset_promotionTarget",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_promotion_asset_redemption_end_date",
+            "name": "asset_promotionAsset_redemptionEndDate",
+            "fields": [],
+            "alias": "asset_promotionAsset_redemptionEndDate",
+            "length": 2147483647,
+            "fieldName": "asset_promotionAsset_redemptionEndDate",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "DATE"
+          },
+          {
+            "source_name": "asset_promotion_asset_redemption_start_date",
+            "name": "asset_promotionAsset_redemptionStartDate",
+            "fields": [],
+            "alias": "asset_promotionAsset_redemptionStartDate",
+            "length": 2147483647,
+            "fieldName": "asset_promotionAsset_redemptionStartDate",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "DATE"
+          },
+          {
+            "source_name": "asset_promotion_asset_start_date",
+            "name": "asset_promotionAsset_startDate",
+            "fields": [],
+            "alias": "asset_promotionAsset_startDate",
+            "length": 2147483647,
+            "fieldName": "asset_promotionAsset_startDate",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "DATE"
+          },
+          {
+            "source_name": "asset_resource_name",
+            "name": "asset_resourceName",
+            "fields": [],
+            "alias": "asset_resourceName",
+            "length": 2147483647,
+            "fieldName": "asset_resourceName",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_sitelink_asset_ad_schedule_targets",
+            "name": "asset_sitelinkAsset_adScheduleTargets",
+            "fields": [],
+            "alias": "asset_sitelinkAsset_adScheduleTargets",
+            "length": 2147483647,
+            "fieldName": "asset_sitelinkAsset_adScheduleTargets",
+            "mode": "REPEATED",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_sitelink_asset_description1",
+            "name": "asset_sitelinkAsset_description1",
+            "fields": [],
+            "alias": "asset_sitelinkAsset_description1",
+            "length": 2147483647,
+            "fieldName": "asset_sitelinkAsset_description1",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_sitelink_asset_description2",
+            "name": "asset_sitelinkAsset_description2",
+            "fields": [],
+            "alias": "asset_sitelinkAsset_description2",
+            "length": 2147483647,
+            "fieldName": "asset_sitelinkAsset_description2",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_sitelink_asset_end_date",
+            "name": "asset_sitelinkAsset_endDate",
+            "fields": [],
+            "alias": "asset_sitelinkAsset_endDate",
+            "length": 2147483647,
+            "fieldName": "asset_sitelinkAsset_endDate",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "DATE"
+          },
+          {
+            "source_name": "asset_sitelink_asset_link_text",
+            "name": "asset_sitelinkAsset_linkText",
+            "fields": [],
+            "alias": "asset_sitelinkAsset_linkText",
+            "length": 2147483647,
+            "fieldName": "asset_sitelinkAsset_linkText",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_sitelink_asset_start_date",
+            "name": "asset_sitelinkAsset_startDate",
+            "fields": [],
+            "alias": "asset_sitelinkAsset_startDate",
+            "length": 2147483647,
+            "fieldName": "asset_sitelinkAsset_startDate",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "DATE"
+          },
+          {
+            "source_name": "asset_structured_snippet_asset_header",
+            "name": "asset_structuredSnippetAsset_header",
+            "fields": [],
+            "alias": "asset_structuredSnippetAsset_header",
+            "length": 2147483647,
+            "fieldName": "asset_structuredSnippetAsset_header",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_structured_snippet_asset_values",
+            "name": "asset_structuredSnippetAsset_values",
+            "fields": [],
+            "alias": "asset_structuredSnippetAsset_values",
+            "length": 2147483647,
+            "fieldName": "asset_structuredSnippetAsset_values",
+            "mode": "REPEATED",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_text_asset_text",
+            "name": "asset_textAsset_text",
+            "fields": [],
+            "alias": "asset_textAsset_text",
+            "length": 2147483647,
+            "fieldName": "asset_textAsset_text",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_tracking_url_template",
+            "name": "asset_trackingUrlTemplate",
+            "fields": [],
+            "alias": "asset_trackingUrlTemplate",
+            "length": 2147483647,
+            "fieldName": "asset_trackingUrlTemplate",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_type",
+            "name": "asset_type",
+            "fields": [],
+            "alias": "asset_type",
+            "length": 2147483647,
+            "fieldName": "asset_type",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_url_custom_parameters",
+            "name": "asset_urlCustomParameters",
+            "fields": [],
+            "alias": "asset_urlCustomParameters",
+            "length": 2147483647,
+            "fieldName": "asset_urlCustomParameters",
+            "mode": "REPEATED",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_youtube_video_asset_youtube_video_id",
+            "name": "asset_youtubeVideoAsset_youtubeVideoId",
+            "fields": [],
+            "alias": "asset_youtubeVideoAsset_youtubeVideoId",
+            "length": 2147483647,
+            "fieldName": "asset_youtubeVideoAsset_youtubeVideoId",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_youtube_video_asset_youtube_video_title",
+            "name": "asset_youtubeVideoAsset_youtubeVideoTitle",
+            "fields": [],
+            "alias": "asset_youtubeVideoAsset_youtubeVideoTitle",
+            "length": 2147483647,
+            "fieldName": "asset_youtubeVideoAsset_youtubeVideoTitle",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "customer_auto_tagging_enabled",
+            "name": "customer_autoTaggingEnabled",
+            "fields": [],
+            "alias": "customer_autoTaggingEnabled",
+            "length": 1,
+            "fieldName": "customer_autoTaggingEnabled",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "BOOLEAN"
+          },
+          {
+            "source_name": "customer_call_reporting_setting_call_conversion_action",
+            "name": "customer_callReportingSetting_callConversionAction",
+            "fields": [],
+            "alias": "customer_callReportingSetting_callConversionAction",
+            "length": 2147483647,
+            "fieldName": "customer_callReportingSetting_callConversionAction",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "customer_call_reporting_setting_call_conversion_reporting_enabled",
+            "name": "customer_callReportingSetting_callConversionReportingEnabled",
+            "fields": [],
+            "alias": "customer_callReportingSetting_callConversionReportingEnabled",
+            "length": 1,
+            "fieldName": "customer_callReportingSetting_callConversionReportingEnabled",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "BOOLEAN"
+          },
+          {
+            "source_name": "customer_call_reporting_setting_call_reporting_enabled",
+            "name": "customer_callReportingSetting_callReportingEnabled",
+            "fields": [],
+            "alias": "customer_callReportingSetting_callReportingEnabled",
+            "length": 1,
+            "fieldName": "customer_callReportingSetting_callReportingEnabled",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "BOOLEAN"
+          },
+          {
+            "source_name": "customer_conversion_tracking_setting_conversion_tracking_id",
+            "name": "customer_conversionTrackingSetting_conversionTrackingId",
+            "fields": [],
+            "alias": "customer_conversionTrackingSetting_conversionTrackingId",
+            "length": 64,
+            "fieldName": "customer_conversionTrackingSetting_conversionTrackingId",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "customer_conversion_tracking_setting_cross_account_conversion_tracking_id",
+            "name": "customer_conversionTrackingSetting_crossAccountConversionTrackingId",
+            "fields": [],
+            "alias": "customer_conversionTrackingSetting_crossAccountConversionTrackingId",
+            "length": 64,
+            "fieldName": "customer_conversionTrackingSetting_crossAccountConversionTrackingId",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "customer_currency_code",
+            "name": "customer_currencyCode",
+            "fields": [],
+            "alias": "customer_currencyCode",
+            "length": 2147483647,
+            "fieldName": "customer_currencyCode",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "customer_descriptive_name",
+            "name": "customer_descriptiveName",
+            "fields": [],
+            "alias": "customer_descriptiveName",
+            "length": 2147483647,
+            "fieldName": "customer_descriptiveName",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "customer_final_url_suffix",
+            "name": "customer_finalUrlSuffix",
+            "fields": [],
+            "alias": "customer_finalUrlSuffix",
+            "length": 2147483647,
+            "fieldName": "customer_finalUrlSuffix",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "customer_has_partners_badge",
+            "name": "customer_hasPartnersBadge",
+            "fields": [],
+            "alias": "customer_hasPartnersBadge",
+            "length": 1,
+            "fieldName": "customer_hasPartnersBadge",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "BOOLEAN"
+          },
+          {
+            "source_name": "customer_id",
+            "name": "customer_id",
+            "fields": [],
+            "alias": "customer_id",
+            "length": 64,
+            "fieldName": "customer_id",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "customer_manager",
+            "name": "customer_manager",
+            "fields": [],
+            "alias": "customer_manager",
+            "length": 1,
+            "fieldName": "customer_manager",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "BOOLEAN"
+          },
+          {
+            "source_name": "customer_optimization_score",
+            "name": "customer_optimizationScore",
+            "fields": [],
+            "alias": "customer_optimizationScore",
+            "length": 2147483647,
+            "fieldName": "customer_optimizationScore",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "FLOAT"
+          },
+          {
+            "source_name": "customer_optimization_score_weight",
+            "name": "customer_optimizationScoreWeight",
+            "fields": [],
+            "alias": "customer_optimizationScoreWeight",
+            "length": 2147483647,
+            "fieldName": "customer_optimizationScoreWeight",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "FLOAT"
+          },
+          {
+            "source_name": "customer_pay_per_conversion_eligibility_failure_reasons",
+            "name": "customer_payPerConversionEligibilityFailureReasons",
+            "fields": [],
+            "alias": "customer_payPerConversionEligibilityFailureReasons",
+            "length": 2147483647,
+            "fieldName": "customer_payPerConversionEligibilityFailureReasons",
+            "mode": "REPEATED",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "customer_remarketing_setting_google_global_site_tag",
+            "name": "customer_remarketingSetting_googleGlobalSiteTag",
+            "fields": [],
+            "alias": "customer_remarketingSetting_googleGlobalSiteTag",
+            "length": 2147483647,
+            "fieldName": "customer_remarketingSetting_googleGlobalSiteTag",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "customer_resource_name",
+            "name": "customer_resourceName",
+            "fields": [],
+            "alias": "customer_resourceName",
+            "length": 2147483647,
+            "fieldName": "customer_resourceName",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "customer_test_account",
+            "name": "customer_testAccount",
+            "fields": [],
+            "alias": "customer_testAccount",
+            "length": 1,
+            "fieldName": "customer_testAccount",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "BOOLEAN"
+          },
+          {
+            "source_name": "customer_time_zone",
+            "name": "customer_timeZone",
+            "fields": [],
+            "alias": "customer_timeZone",
+            "length": 2147483647,
+            "fieldName": "customer_timeZone",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "customer_tracking_url_template",
+            "name": "customer_trackingUrlTemplate",
+            "fields": [],
+            "alias": "customer_trackingUrlTemplate",
+            "length": 2147483647,
+            "fieldName": "customer_trackingUrlTemplate",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "segments_conversion_action",
+            "name": "segments_conversionAction",
+            "fields": [],
+            "alias": "segments_conversionAction",
+            "length": 2147483647,
+            "fieldName": "segments_conversionAction",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "segments_conversion_action_category",
+            "name": "segments_conversionActionCategory",
+            "fields": [],
+            "alias": "segments_conversionActionCategory",
+            "length": 2147483647,
+            "fieldName": "segments_conversionActionCategory",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "segments_conversion_action_name",
+            "name": "segments_conversionActionName",
+            "fields": [],
+            "alias": "segments_conversionActionName",
+            "length": 2147483647,
+            "fieldName": "segments_conversionActionName",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "segments_conversion_adjustment",
+            "name": "segments_conversionAdjustment",
+            "fields": [],
+            "alias": "segments_conversionAdjustment",
+            "length": 1,
+            "fieldName": "segments_conversionAdjustment",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "BOOLEAN"
+          },
+          {
+            "source_name": "segments_conversion_lag_bucket",
+            "name": "segments_conversionLagBucket",
+            "fields": [],
+            "alias": "segments_conversionLagBucket",
+            "length": 2147483647,
+            "fieldName": "segments_conversionLagBucket",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "segments_conversion_or_adjustment_lag_bucket",
+            "name": "segments_conversionOrAdjustmentLagBucket",
+            "fields": [],
+            "alias": "segments_conversionOrAdjustmentLagBucket",
+            "length": 2147483647,
+            "fieldName": "segments_conversionOrAdjustmentLagBucket",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "segments_external_conversion_source",
+            "name": "segments_externalConversionSource",
+            "fields": [],
+            "alias": "segments_externalConversionSource",
+            "length": 2147483647,
+            "fieldName": "segments_externalConversionSource",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "segments_external_conversion_source",
+            "name": "segments_externalConversionSource",
+            "fields": [],
+            "alias": "segments_externalConversionSource",
+            "length": 2147483647,
+            "fieldName": "segments_externalConversionSource",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          }
+        ],
+        "connection_type": "gcloud"
+      },
+      "dataset_id": "<YOUR_DATASET_ID>",
+      "sql_dialect": "standard",
+      "auto_detect_datatype_changes": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

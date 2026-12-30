@@ -1,0 +1,137 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "legacy_custom_report_sharepoint_excel_s3_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T13:30:28.998000Z",
+    "last_updated_at": "2026-12-29T13:30:28.998000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "sharepoint",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "sharepoint",
+        "extract_method": "all",
+        "filters": [
+          {
+            "file_adjs": {},
+            "file_type": "excel",
+            "fields": [
+              {
+                "source_type": "source",
+                "length": 1024,
+                "type": "INTEGER",
+                "name": "Warehouse",
+                "alias": "warehouse"
+              },
+              {
+                "source_type": "source",
+                "type": "TIMESTAMP",
+                "name": "Date",
+                "alias": "date"
+              },
+              {
+                "source_type": "source",
+                "length": 16,
+                "type": "STRING",
+                "name": "Customer",
+                "alias": "customer"
+              },
+              {
+                "source_type": "source",
+                "type": "FLOAT",
+                "name": "Handling Revenue",
+                "alias": "handling_revenue"
+              },
+              {
+                "source_type": "source",
+                "type": "STRING",
+                "name": "Labor Cost",
+                "alias": "labor_cost"
+              }
+            ],
+            "header_row": 1,
+            "source_column_by": "name",
+            "has_headers": true,
+            "required_tabs": 1
+          }
+        ],
+        "end_date": null,
+        "delimiter": ",",
+        "quote": "\"",
+        "interval_type": "datetime",
+        "folder_link": "<YOUR_FOLDER_LINK>",
+        "file_pattern": "859 Daily Performance Tracker.xlsx",
+        "fz_partition": "d",
+        "source_format": "CSV",
+        "interval_time": "dont_split",
+        "required_mapping_flag": false,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "file_delimiter": "\\r\\n",
+        "fz_batched": true,
+        "is_mapping_in_source": true,
+        "gzipTypeMust": null,
+        "start_date": "2026-12-29 12:02:44.473000",
+        "sync_strategy": "merge_folder"
+      }
+    },
+    "target": {
+      "name": "s3",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": null,
+      "path": "<YOUR_PATH>",
+      "partitioned_kind": "by_day",
+      "fz_loading_mode": "auto-period",
+      "convert_file_type": null,
+      "bucket_name": "<YOUR_BUCKET_NAME>"
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

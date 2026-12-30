@@ -1,0 +1,705 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "Google Ads - Ad Groups Criterion_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:29:51.846000Z",
+    "last_updated_at": "2026-12-29T12:29:51.846000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "google_ads_connection_copied",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "google_ads",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "extract_method": "all",
+        "accounts_manual": true,
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ],
+        "report_field_list": [
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "customer.id",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "campaign.id",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "ad_group.id",
+            "parent": "ad_group"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "ad_group_criterion.criterion_id",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "ad_group_criterion.audience.audience",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "ad_group_criterion.display_name",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "ad_group_criterion.final_urls",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "ad_group_criterion.gender.type",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "ad_group_criterion.income_range.type",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "ad_group_criterion.keyword.match_type",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "ad_group_criterion.keyword.text",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "ad_group_criterion.status",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "ad_group_criterion.type",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "MESSAGE",
+            "name": "ad_group_criterion.webpage.conditions",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "DOUBLE",
+            "name": "ad_group_criterion.webpage.coverage_percentage",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "ad_group_criterion.webpage.criterion_name",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "ad_group_criterion.webpage.sample.sample_urls",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "ad_group_criterion.youtube_channel.channel_id",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "ad_group_criterion.youtube_video.video_id",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "MESSAGE",
+            "name": "ad_group_criterion.url_custom_parameters",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "ad_group_criterion.age_range.type",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "ad_group_criterion.mobile_app_category.mobile_app_category_constant",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "ad_group_criterion.mobile_application.app_id",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "ad_group_criterion.mobile_application.name",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT32",
+            "name": "mobile_app_category_constant.id",
+            "parent": "mobile_app_category_constant"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "mobile_app_category_constant.name",
+            "parent": "mobile_app_category_constant"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "mobile_app_category_constant.resource_name",
+            "parent": "mobile_app_category_constant"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "ad_group_criterion.topic.topic_constant",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "ad_group_criterion.topic.path",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "ad_group_criterion.custom_audience.custom_audience",
+            "parent": "ad_group_criterion"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "ad_group_criterion.placement.url",
+            "parent": "ad_group_criterion"
+          }
+        ],
+        "filters": [],
+        "report": "ad_group_criterion",
+        "accounts": []
+      }
+    },
+    "target": {
+      "name": "databricks",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "alias": "customer_id",
+            "mode": "REQUIRED",
+            "is_key": true,
+            "id": "customer_id",
+            "fields": [],
+            "fieldName": "customer_id"
+          },
+          {
+            "name": "campaign_id",
+            "type": "STRING",
+            "alias": "campaign_id",
+            "mode": "REQUIRED",
+            "is_key": true,
+            "id": "campaign_id",
+            "fields": [],
+            "fieldName": "campaign_id"
+          },
+          {
+            "name": "adGroup_id",
+            "type": "INTEGER",
+            "alias": "adGroup_id",
+            "mode": "REQUIRED",
+            "is_key": true,
+            "id": "adGroup_id",
+            "fields": [],
+            "fieldName": "adGroup_id"
+          },
+          {
+            "name": "adGroupCriterion_resourceName",
+            "type": "STRING",
+            "alias": "adGroupCriterion_resourceName",
+            "mode": "NULLABLE",
+            "id": "adGroupCriterion_resourceName",
+            "fields": [],
+            "fieldName": "adGroupCriterion_resourceName"
+          },
+          {
+            "name": "",
+            "type": "INTEGER",
+            "alias": "adGroupCriterion_criterionId",
+            "mode": "REQUIRED",
+            "length": 256,
+            "is_key": true,
+            "id": "830881",
+            "fieldName": "adGroupCriterion_criterionId"
+          },
+          {
+            "name": "adGroupCriterion_status",
+            "type": "STRING",
+            "alias": "adGroupCriterion_status",
+            "mode": "NULLABLE",
+            "id": "adGroupCriterion_status",
+            "fields": [],
+            "fieldName": "adGroupCriterion_status"
+          },
+          {
+            "name": "adGroupCriterion_type",
+            "type": "STRING",
+            "alias": "adGroupCriterion_type",
+            "mode": "NULLABLE",
+            "id": "adGroupCriterion_type",
+            "fields": [],
+            "fieldName": "adGroupCriterion_type"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "alias": "adGroupCriterion_displayName",
+            "mode": "NULLABLE",
+            "length": 256,
+            "id": "257532",
+            "fieldName": "adGroupCriterion_displayName"
+          },
+          {
+            "name": "adGroupCriterion_keyword_matchType",
+            "type": "STRING",
+            "alias": "adGroupCriterion_keyword_matchType",
+            "mode": "NULLABLE",
+            "id": "adGroupCriterion_keyword_matchType",
+            "fields": [],
+            "fieldName": "adGroupCriterion_keyword_matchType"
+          },
+          {
+            "name": "adGroupCriterion_keyword_text",
+            "type": "STRING",
+            "alias": "adGroupCriterion_keyword_text",
+            "mode": "NULLABLE",
+            "id": "adGroupCriterion_keyword_text",
+            "fields": [],
+            "fieldName": "adGroupCriterion_keyword_text"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "alias": "adGroupCriterion_finalUrls",
+            "mode": "NULLABLE",
+            "length": 256,
+            "id": "415345",
+            "fieldName": "adGroupCriterion_finalUrls"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "alias": "adGroupCriterion_ageRange_type",
+            "mode": "NULLABLE",
+            "length": 256,
+            "id": "834393",
+            "fieldName": "adGroupCriterion_ageRange_type"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "alias": "adGroupCriterion_mobileAppCategory_mobileAppCategoryConstant",
+            "mode": "NULLABLE",
+            "length": 256,
+            "id": "383602",
+            "fieldName": "adGroupCriterion_mobileAppCategory_mobileAppCategoryConstant"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "alias": "adGroupCriterion_mobileApplicaton_appId",
+            "mode": "NULLABLE",
+            "length": 256,
+            "id": "250832",
+            "fieldName": "adGroupCriterion_mobileApplicaton_appId"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "alias": "adGroupCriterion_mobileApplicaton_name",
+            "length": 256,
+            "id": "514886",
+            "fieldName": "adGroupCriterion_mobileApplicaton_name"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "alias": "adGroupCriterion_topic_topicConstant",
+            "mode": "NULLABLE",
+            "length": 256,
+            "id": "355120",
+            "fieldName": "adGroupCriterion_topic_topicConstant"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "alias": "adGroupCriterion_topic_path",
+            "mode": "NULLABLE",
+            "length": 256,
+            "id": "430715",
+            "fieldName": "adGroupCriterion_topic_path"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "alias": "adGroupCriterion_incomeRange_type",
+            "mode": "NULLABLE",
+            "length": 256,
+            "id": "273468",
+            "fieldName": "adGroupCriterion_incomeRange_type"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "alias": "adGroupCriterion_audience_audience",
+            "mode": "NULLABLE",
+            "length": 256,
+            "id": "956423",
+            "fieldName": "adGroupCriterion_audience_audience"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "alias": "adGroupCriterion_customAudience_customAudience",
+            "mode": "NULLABLE",
+            "length": 256,
+            "id": "703727",
+            "fieldName": "adGroupCriterion_customAudience_customAudience"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "alias": "adGroupCriterion_placement_url",
+            "mode": "NULLABLE",
+            "length": 256,
+            "id": "646494",
+            "fieldName": "adGroupCriterion_placement_url"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "alias": "adGroupCriterion_youtubeChannel_channel_id_",
+            "mode": "NULLABLE",
+            "length": 256,
+            "id": "229712",
+            "fieldName": "adGroupCriterion_youtubeChannel_channel_id_"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "alias": "adGroupCriterion_youtubeVideo_video_id",
+            "mode": "NULLABLE",
+            "length": 256,
+            "id": "978593",
+            "fieldName": "adGroupCriterion_youtubeVideo_video_id"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "alias": "adGroupCriterion_gender_type",
+            "mode": "NULLABLE",
+            "length": 256,
+            "id": "021219",
+            "fieldName": "adGroupCriterion_gender_type"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "alias": "_rivery_river_id",
+            "mode": "REQUIRED",
+            "length": 256,
+            "id": "519670",
+            "fieldName": "_rivery_river_id"
+          },
+          {
+            "name": "",
+            "type": "STRING",
+            "alias": "_rivery_run_id",
+            "mode": "REQUIRED",
+            "length": 256,
+            "id": "365417",
+            "fieldName": "_rivery_run_id"
+          },
+          {
+            "name": "",
+            "type": "TIMESTAMP",
+            "alias": "_rivery_last_update",
+            "mode": "REQUIRED",
+            "length": 256,
+            "id": "984951",
+            "fieldName": "_rivery_last_update"
+          }
+        ],
+        "sql_dialect": null,
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "ansi_replace_invalid_values_with_null": false,
+        "use_rivery_metadata": false,
+        "number_of_errors_allowed": 0,
+        "allow_jagged_rows": true,
+        "strip_outer_array": true,
+        "skip_loaded_files": false,
+        "header": 1,
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "sync_schema_back": true,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1749590828852,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "name": "customer_resourceName",
+            "fields": [],
+            "alias": "customer_resourceName",
+            "length": 32,
+            "fieldName": "customer_resourceName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customer_id",
+            "fields": [],
+            "alias": "customer_id",
+            "length": 8589934592,
+            "fieldName": "customer_id",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "campaign_resourceName",
+            "fields": [],
+            "alias": "campaign_resourceName",
+            "length": 64,
+            "fieldName": "campaign_resourceName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "campaign_id",
+            "fields": [],
+            "alias": "campaign_id",
+            "length": 16,
+            "fieldName": "campaign_id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "adGroup_resourceName",
+            "fields": [],
+            "alias": "adGroup_resourceName",
+            "length": 64,
+            "fieldName": "adGroup_resourceName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "adGroup_id",
+            "fields": [],
+            "alias": "adGroup_id",
+            "length": 16,
+            "fieldName": "adGroup_id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "adGroupCriterion_resourceName",
+            "fields": [],
+            "alias": "adGroupCriterion_resourceName",
+            "length": 64,
+            "fieldName": "adGroupCriterion_resourceName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "adGroupCriterion_status",
+            "fields": [],
+            "alias": "adGroupCriterion_status",
+            "length": 8,
+            "fieldName": "adGroupCriterion_status",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "adGroupCriterion_type",
+            "fields": [],
+            "alias": "adGroupCriterion_type",
+            "length": 32,
+            "fieldName": "adGroupCriterion_type",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "adGroupCriterion_keyword_matchType",
+            "fields": [],
+            "alias": "adGroupCriterion_keyword_matchType",
+            "length": 8,
+            "fieldName": "adGroupCriterion_keyword_matchType",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "adGroupCriterion_keyword_text",
+            "fields": [],
+            "alias": "adGroupCriterion_keyword_text",
+            "length": 64,
+            "fieldName": "adGroupCriterion_keyword_text",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "adGroupCriterion_criterionId",
+            "fields": [],
+            "alias": "adGroupCriterion_criterionId",
+            "length": 16,
+            "fieldName": "adGroupCriterion_criterionId",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "adGroupCriterion_displayName",
+            "fields": [],
+            "alias": "adGroupCriterion_displayName",
+            "length": 64,
+            "fieldName": "adGroupCriterion_displayName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customer_descriptiveName",
+            "fields": [],
+            "alias": "customer_descriptiveName",
+            "length": 32,
+            "fieldName": "customer_descriptiveName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          }
+        ],
+        "connection_type": "databricks"
+      },
+      "catalog_name": "<YOUR_CATALOG_NAME>",
+      "schema_name": "<YOUR_SCHEMA_NAME>",
+      "store_in_custom_location": null,
+      "custom_location_type": null,
+      "custom_location_path": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

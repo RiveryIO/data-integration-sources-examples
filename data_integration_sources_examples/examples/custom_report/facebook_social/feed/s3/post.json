@@ -1,0 +1,156 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "legacy_custom_report_fb_social_feed_s3_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "This river is a sample of pulling data from Facebook Rivery public page. You may just connect with your Facebook account, like rivery.io page and run.",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:10:45.584000Z",
+    "last_updated_at": "2026-12-29T12:10:45.584000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "fb_social",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "feed",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "fb_social",
+        "feed_report_tree": [
+          {
+            "type": "feed",
+            "nodes": [
+              {
+                "type": "comments",
+                "nodes": [
+                  {
+                    "type": "reactions",
+                    "checked": false,
+                    "id": "_reactions2",
+                    "fields": []
+                  },
+                  {
+                    "checked": false,
+                    "nodes": [
+                      {
+                        "checked": false,
+                        "type": "reactions",
+                        "id": "reactions3",
+                        "fields": []
+                      }
+                    ],
+                    "type": "comments",
+                    "id": "_comments2",
+                    "fields": []
+                  }
+                ],
+                "checked": true,
+                "id": "comments1",
+                "fields": [
+                  "from",
+                  "message",
+                  "user_likes"
+                ]
+              },
+              {
+                "checked": true,
+                "type": "reactions",
+                "id": "_reactions0",
+                "fields": [
+                  "username",
+                  "type"
+                ]
+              }
+            ],
+            "checked": true,
+            "id": "_feed",
+            "fields": [
+              "id",
+              "created_time",
+              "from"
+            ]
+          }
+        ],
+        "quote": "\"",
+        "time_resolution": "daily",
+        "required_mapping_flag": false,
+        "delimiter": ",",
+        "fz_partition": "d",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "utc_offset": 0,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "video_fields": [
+          "id"
+        ],
+        "pages_fields": [
+          "id",
+          "name",
+          "category",
+          "website"
+        ],
+        "fz_batched": true,
+        "time_period": "week_to_date",
+        "pages": [
+          "<PAGES — leave pages empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular pages(s).>"
+        ],
+        "posts_fields": [
+          "id",
+          "name"
+        ]
+      }
+    },
+    "target": {
+      "name": "s3",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": null,
+      "path": "<YOUR_PATH>",
+      "partitioned_kind": "by_day",
+      "fz_loading_mode": "auto-period",
+      "convert_file_type": null,
+      "bucket_name": "<YOUR_BUCKET_NAME>"
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

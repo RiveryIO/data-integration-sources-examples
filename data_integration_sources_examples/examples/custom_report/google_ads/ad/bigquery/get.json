@@ -1,0 +1,288 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "Google Call Only Ad Phone Numbers_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-30T08:19:53.818000Z",
+    "last_updated_at": "2026-12-30T08:19:53.818000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "google_ads_connection_copied",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "google_ads",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "report_field_list": [
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "ad.id",
+            "parent": "ad"
+          }
+        ],
+        "accounts_manual": true,
+        "required_mapping_flag": false,
+        "extract_method": "all",
+        "is_custom_query": false,
+        "filters": [
+          {
+            "operator": "=",
+            "field": {
+              "name": "ad.type",
+              "filterable": true,
+              "is_repeated": false,
+              "values": [
+                "APP_AD",
+                "APP_ENGAGEMENT_AD",
+                "APP_PRE_REGISTRATION_AD",
+                "CALL_AD",
+                "DEMAND_GEN_CAROUSEL_AD",
+                "DEMAND_GEN_MULTI_ASSET_AD",
+                "DEMAND_GEN_PRODUCT_AD",
+                "DEMAND_GEN_VIDEO_RESPONSIVE_AD",
+                "DYNAMIC_HTML5_AD",
+                "EXPANDED_DYNAMIC_SEARCH_AD",
+                "EXPANDED_TEXT_AD",
+                "HOTEL_AD",
+                "HTML5_UPLOAD_AD",
+                "IMAGE_AD",
+                "IN_FEED_VIDEO_AD",
+                "LEGACY_APP_INSTALL_AD",
+                "LEGACY_RESPONSIVE_DISPLAY_AD",
+                "LOCAL_AD",
+                "RESPONSIVE_DISPLAY_AD",
+                "RESPONSIVE_SEARCH_AD",
+                "SHOPPING_COMPARISON_LISTING_AD",
+                "SHOPPING_PRODUCT_AD",
+                "SHOPPING_SMART_AD",
+                "SMART_CAMPAIGN_AD",
+                "TEXT_AD",
+                "TRAVEL_AD",
+                "UNKNOWN",
+                "UNSPECIFIED",
+                "VIDEO_AD",
+                "VIDEO_BUMPER_AD",
+                "VIDEO_NON_SKIPPABLE_IN_STREAM_AD",
+                "VIDEO_OUTSTREAM_AD",
+                "VIDEO_RESPONSIVE_AD",
+                "VIDEO_TRUEVIEW_IN_STREAM_AD"
+              ],
+              "operator_type": "ENUM",
+              "type": "ENUM",
+              "format_type": "list"
+            },
+            "value": "CALL_AD"
+          }
+        ],
+        "report": "ad",
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ]
+      }
+    },
+    "target": {
+      "name": "bigquery",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "ad_resourceName",
+            "type": "STRING",
+            "alias": "ad_resourceName",
+            "mode": "NULLABLE",
+            "id": "ad_resourceName",
+            "fieldName": "ad_resourceName",
+            "fields": []
+          },
+          {
+            "name": "ad_id",
+            "type": "STRING",
+            "alias": "ad_id",
+            "mode": "NULLABLE",
+            "id": "ad_id",
+            "fieldName": "ad_id",
+            "fields": []
+          },
+          {
+            "name": "ad_callAd_phoneNumber",
+            "type": "STRING",
+            "alias": "ad_callAd_phoneNumber",
+            "mode": "NULLABLE",
+            "id": "ad_callAd_phoneNumber",
+            "fieldName": "ad_callAd_phoneNumber",
+            "fields": []
+          },
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "alias": "customer_id",
+            "mode": "NULLABLE",
+            "id": "customer_id",
+            "fieldName": "customer_id",
+            "fields": []
+          },
+          {
+            "name": "customer_descriptiveName",
+            "type": "STRING",
+            "alias": "customer_descriptiveName",
+            "mode": "NULLABLE",
+            "id": "customer_descriptiveName",
+            "fieldName": "customer_descriptiveName",
+            "fields": []
+          }
+        ],
+        "sql_dialect": "standard",
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "use_rivery_metadata": false,
+        "number_of_errors_allowed": 0,
+        "allow_jagged_rows": true,
+        "sync_schema_back": false,
+        "compression": false,
+        "ignore_unknown_values": true,
+        "quote": "\"",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "csvTypeMust": "json",
+        "header": 1,
+        "delimiter": ",",
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "mapping_order": [],
+        "source_mapping": [
+          {
+            "name": "ad_resourceName",
+            "fields": [],
+            "alias": "ad_resourceName",
+            "length": 64,
+            "fieldName": "ad_resourceName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "ad_id",
+            "fields": [],
+            "alias": "ad_id",
+            "length": 16,
+            "fieldName": "ad_id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "ad_callAd_phoneNumber",
+            "fields": [],
+            "alias": "ad_callAd_phoneNumber",
+            "length": 16,
+            "fieldName": "ad_callAd_phoneNumber",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customer_id",
+            "fields": [],
+            "alias": "customer_id",
+            "length": 4294967296,
+            "fieldName": "customer_id",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "customer_descriptiveName",
+            "fields": [],
+            "alias": "customer_descriptiveName",
+            "length": 64,
+            "fieldName": "customer_descriptiveName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          }
+        ],
+        "start_date": 1744637493307,
+        "connection_type": "gcloud"
+      },
+      "dataset_id": "<YOUR_DATASET_ID>",
+      "sql_dialect": "standard",
+      "auto_detect_datatype_changes": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

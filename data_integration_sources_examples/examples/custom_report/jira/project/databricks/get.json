@@ -1,0 +1,340 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "JIRA to DBX_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:28:49.653000Z",
+    "last_updated_at": "2026-12-29T12:28:49.653000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "jira",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "predefined_report",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "jira",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "extract_method": "all",
+        "interval_time": "dont_split",
+        "keep_raw_customfields": false,
+        "utc_offset": 0,
+        "report": "project",
+        "time_period": "",
+        "is_fields_description_content_string": false
+      }
+    },
+    "target": {
+      "name": "databricks",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "",
+            "type": "STRING",
+            "fieldName": "",
+            "id": 0
+          }
+        ],
+        "sql_dialect": null,
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": "<YOUR_TARGET_PREFIX>",
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "merge",
+      "merge_method": "merge",
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "ansi_replace_invalid_values_with_null": false,
+        "use_rivery_metadata": false,
+        "number_of_errors_allowed": 0,
+        "allow_jagged_rows": true,
+        "compression": false,
+        "ignore_unknown_values": true,
+        "quote": "\"",
+        "delimiter": ",",
+        "csvTypeMust": "json",
+        "header": 1,
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "mapping_order": [],
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "connection_type": "databricks"
+      },
+      "catalog_name": "<YOUR_CATALOG_NAME>",
+      "schema_name": "<YOUR_SCHEMA_NAME>",
+      "store_in_custom_location": null,
+      "custom_location_type": null,
+      "custom_location_path": null
+    },
+    "schemas": [
+      {
+        "name": "no_schema",
+        "tables": [
+          {
+            "run_type_and_datasource": "predefined_report",
+            "details": {
+              "is_selected": true,
+              "target_table": "jira_project_type",
+              "extract_method": "all",
+              "table_name": "predefined_project_type",
+              "interval_time": "dont_split",
+              "last_days": 3,
+              "max_batch_time": 1784536652859,
+              "start_date": "2023-09-09 00:00:00",
+              "time_period": "date_range",
+              "table_status": "tracked"
+            }
+          },
+          {
+            "run_type_and_datasource": "predefined_report",
+            "details": {
+              "is_selected": true,
+              "target_table": "jira_project",
+              "extract_method": "all",
+              "table_name": "predefined_project",
+              "table_status": "tracked",
+              "max_batch_time": 1784536653431,
+              "interval_time": "dont_split",
+              "last_days": 3,
+              "time_period": "date_range",
+              "start_date": "2023-09-09 00:00:00"
+            }
+          },
+          {
+            "run_type_and_datasource": "predefined_report",
+            "details": {
+              "is_selected": true,
+              "target_table": "jira_work_logs",
+              "extract_method": "increment",
+              "table_name": "predefined_work_logs",
+              "interval_chunk_options": {},
+              "interval_type": "datetime",
+              "interval_time": "dont_split",
+              "last_days": 3,
+              "interval_by": "updated",
+              "max_batch_time": 1784536773189,
+              "start_date": "2026-07-20 08:37:19.052000",
+              "time_period": "date_range",
+              "table_status": "tracked"
+            }
+          },
+          {
+            "run_type_and_datasource": "predefined_report",
+            "details": {
+              "is_selected": true,
+              "target_table": "jira_project_category",
+              "extract_method": "all",
+              "table_name": "predefined_project_category",
+              "interval_time": "dont_split",
+              "last_days": 3,
+              "max_batch_time": 1784536651980,
+              "start_date": "2023-09-09 00:00:00",
+              "time_period": "date_range",
+              "table_status": "tracked"
+            }
+          },
+          {
+            "run_type_and_datasource": "predefined_report",
+            "details": {
+              "is_selected": true,
+              "target_table": "jira_project_role",
+              "extract_method": "all",
+              "table_name": "predefined_project_role",
+              "interval_time": "dont_split",
+              "last_days": 3,
+              "max_batch_time": 1784536687178,
+              "start_date": "2023-09-09 00:00:00",
+              "time_period": "date_range",
+              "table_status": "tracked"
+            }
+          },
+          {
+            "run_type_and_datasource": "predefined_report",
+            "details": {
+              "is_selected": true,
+              "target_table": "jira_issue",
+              "extract_method": "increment",
+              "table_name": "predefined_issue",
+              "table_status": "tracked",
+              "merge_method": "switch_tables",
+              "interval_time": "dont_split",
+              "update_report": true,
+              "last_days": 3,
+              "interval_by": "fields_updated",
+              "interval_size": 3,
+              "start_date": "2026-06-17 19:01:30.501000",
+              "columns": {},
+              "utc_offset": 0,
+              "datasource_id": "jira",
+              "report": "issue",
+              "time_period": "date_range",
+              "expand": [
+                "changelog",
+                "transitions"
+              ],
+              "max_batch_time": 1781722948937,
+              "interval_chunk_options": {
+                "disable_daily": false,
+                "disable_minutes": true,
+                "disable_yearly": true,
+                "disable_monthly": false,
+                "disable_weekly": false,
+                "disable_hourly": true
+              },
+              "interval_type": "datetime",
+              "keep_raw_customfields": true
+            }
+          },
+          {
+            "run_type_and_datasource": "predefined_report",
+            "details": {
+              "is_selected": true,
+              "target_table": "jira_issue_fields",
+              "extract_method": "all",
+              "table_name": "predefined_issue_fields",
+              "interval_time": "dont_split",
+              "last_days": 3,
+              "max_batch_time": 1784536650821,
+              "start_date": "2023-09-09 00:00:00",
+              "time_period": "date_range",
+              "table_status": "tracked"
+            }
+          },
+          {
+            "run_type_and_datasource": "predefined_report",
+            "details": {
+              "is_selected": true,
+              "target_table": "jira_resolution",
+              "extract_method": "all",
+              "table_name": "predefined_resolution",
+              "interval_time": "dont_split",
+              "last_days": 3,
+              "max_batch_time": 1784536653289,
+              "start_date": "2023-09-09 00:00:00",
+              "time_period": "date_range",
+              "table_status": "tracked"
+            }
+          },
+          {
+            "run_type_and_datasource": "predefined_report",
+            "details": {
+              "is_selected": true,
+              "target_table": "jira_sprint",
+              "extract_method": "all",
+              "table_name": "predefined_sprint",
+              "interval_time": "dont_split",
+              "last_days": 3,
+              "max_batch_time": 1784536692960,
+              "start_date": "2023-09-09 00:00:00",
+              "time_period": "date_range",
+              "table_status": "tracked"
+            }
+          },
+          {
+            "run_type_and_datasource": "predefined_report",
+            "details": {
+              "is_selected": true,
+              "target_table": "jira_group",
+              "extract_method": "all",
+              "table_name": "predefined_group",
+              "interval_time": "dont_split",
+              "last_days": 3,
+              "max_batch_time": 1784536649800,
+              "start_date": "2023-09-09 00:00:00",
+              "time_period": "date_range",
+              "table_status": "tracked"
+            }
+          },
+          {
+            "run_type_and_datasource": "predefined_report",
+            "details": {
+              "is_selected": true,
+              "target_table": "jira_user",
+              "extract_method": "all",
+              "table_name": "predefined_user",
+              "table_status": "tracked",
+              "max_batch_time": 1784536660316,
+              "interval_time": "dont_split",
+              "last_days": 3,
+              "time_period": "date_range",
+              "start_date": "2023-09-09 00:00:00"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "settings": {
+    "run_timeout_seconds": 3600,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 3600
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

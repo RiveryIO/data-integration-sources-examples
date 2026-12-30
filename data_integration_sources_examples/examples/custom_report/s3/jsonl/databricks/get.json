@@ -1,0 +1,1606 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "bronze-mixpanel-historic_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:29:10.099000Z",
+    "last_updated_at": "2026-12-29T12:29:10.099000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "s3",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "aws",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "file_pattern": "*.json.gz",
+        "temp_folder_to_run": "prod-data-mixpanel/mixpanel-events/2047440/mp_master_event/{yyyy}/{mm}/{dd}/",
+        "interval_time": "dont_split",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "start_date": "2022-01-27 16:53:43.653000",
+        "load_last_folder": false,
+        "extract_method": "incremental_template",
+        "required_mapping_flag": false,
+        "copied_files": "remain_original",
+        "interval_type": "datetime",
+        "bucket": "<YOUR_BUCKET>",
+        "file_path": "<YOUR_FILE_PATH>",
+        "filters": [
+          {
+            "file_adjs": {},
+            "file_type": "json",
+            "header_row": 1,
+            "fields": [],
+            "csv_details": {
+              "quotechar": "\"",
+              "delimiter": ","
+            },
+            "required_tabs": 1,
+            "is_compressed": false,
+            "has_headers": true
+          }
+        ]
+      }
+    },
+    "target": {
+      "name": "databricks",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": [
+          "mp_insert_id"
+        ],
+        "mapping": [
+          {
+            "name": "mortgage_rent",
+            "type": "STRING",
+            "alias": "mortgage_rent",
+            "mode": "NULLABLE",
+            "id": "mortgage_rent",
+            "fields": [],
+            "fieldName": "mortgage_rent"
+          },
+          {
+            "name": "clicked_on",
+            "type": "STRING",
+            "alias": "clicked_on",
+            "mode": "NULLABLE",
+            "id": "clicked_on",
+            "fields": [],
+            "fieldName": "clicked_on"
+          },
+          {
+            "name": "page_title",
+            "type": "STRING",
+            "alias": "page_title",
+            "mode": "NULLABLE",
+            "id": "page_title",
+            "fields": [],
+            "fieldName": "page_title"
+          },
+          {
+            "name": "family",
+            "type": "STRING",
+            "alias": "family",
+            "mode": "NULLABLE",
+            "id": "family",
+            "fields": [],
+            "fieldName": "family"
+          },
+          {
+            "name": "unsecured_loans",
+            "type": "STRING",
+            "alias": "unsecured_loans",
+            "mode": "NULLABLE",
+            "id": "unsecured_loans",
+            "fields": [],
+            "fieldName": "unsecured_loans"
+          },
+          {
+            "name": "mp_screen_height",
+            "type": "INTEGER",
+            "alias": "mp_screen_height",
+            "mode": "NULLABLE",
+            "id": "mp_screen_height",
+            "fields": [],
+            "fieldName": "mp_screen_height"
+          },
+          {
+            "name": "utm_content",
+            "type": "STRING",
+            "alias": "utm_content",
+            "mode": "NULLABLE",
+            "id": "utm_content",
+            "fields": [],
+            "fieldName": "utm_content"
+          },
+          {
+            "name": "loan_term_numeric",
+            "type": "INTEGER",
+            "alias": "loan_term_numeric",
+            "mode": "NULLABLE",
+            "id": "loan_term_numeric",
+            "fields": [],
+            "fieldName": "loan_term_numeric"
+          },
+          {
+            "name": "mobile_edited",
+            "type": "STRING",
+            "alias": "mobile_edited",
+            "mode": "NULLABLE",
+            "id": "mobile_edited",
+            "fields": [],
+            "fieldName": "mobile_edited"
+          },
+          {
+            "name": "campaign_id",
+            "type": "INTEGER",
+            "alias": "campaign_id",
+            "mode": "NULLABLE",
+            "id": "campaign_id",
+            "fields": [],
+            "fieldName": "campaign_id"
+          },
+          {
+            "name": "set_up",
+            "type": "STRING",
+            "alias": "set_up",
+            "mode": "NULLABLE",
+            "id": "set_up",
+            "fields": [],
+            "fieldName": "set_up"
+          },
+          {
+            "name": "invalid_field",
+            "type": "STRING",
+            "alias": "invalid_field",
+            "mode": "NULLABLE",
+            "id": "invalid_field",
+            "fields": [],
+            "fieldName": "invalid_field"
+          },
+          {
+            "name": "mp_device_id",
+            "type": "STRING",
+            "alias": "mp_device_id",
+            "mode": "NULLABLE",
+            "id": "mp_device_id",
+            "fields": [],
+            "fieldName": "mp_device_id"
+          },
+          {
+            "name": "referral_screen",
+            "type": "STRING",
+            "alias": "referral_screen",
+            "mode": "NULLABLE",
+            "id": "referral_screen",
+            "fields": [],
+            "fieldName": "referral_screen"
+          },
+          {
+            "name": "lender_name",
+            "type": "STRING",
+            "alias": "lender_name",
+            "mode": "NULLABLE",
+            "id": "lender_name",
+            "fields": [],
+            "fieldName": "lender_name"
+          },
+          {
+            "name": "mp_initial_referrer",
+            "type": "STRING",
+            "alias": "mp_initial_referrer",
+            "mode": "NULLABLE",
+            "id": "mp_initial_referrer",
+            "fields": [],
+            "fieldName": "mp_initial_referrer"
+          },
+          {
+            "name": "mp_browser",
+            "type": "STRING",
+            "alias": "mp_browser",
+            "mode": "NULLABLE",
+            "id": "mp_browser",
+            "fields": [],
+            "fieldName": "mp_browser"
+          },
+          {
+            "name": "sent_to",
+            "type": "STRING",
+            "alias": "sent_to",
+            "mode": "NULLABLE",
+            "id": "sent_to",
+            "fields": [],
+            "fieldName": "sent_to"
+          },
+          {
+            "name": "mp_referring_domain",
+            "type": "STRING",
+            "alias": "mp_referring_domain",
+            "mode": "NULLABLE",
+            "id": "mp_referring_domain",
+            "fields": [],
+            "fieldName": "mp_referring_domain"
+          },
+          {
+            "name": "utm_campaign",
+            "type": "STRING",
+            "alias": "utm_campaign",
+            "mode": "NULLABLE",
+            "id": "utm_campaign",
+            "fields": [],
+            "fieldName": "utm_campaign"
+          },
+          {
+            "name": "loan_type",
+            "type": "STRING",
+            "alias": "loan_type",
+            "mode": "NULLABLE",
+            "id": "loan_type",
+            "fields": [],
+            "fieldName": "loan_type"
+          },
+          {
+            "name": "goal",
+            "type": "STRING",
+            "alias": "goal",
+            "mode": "NULLABLE",
+            "id": "goal",
+            "fields": [],
+            "fieldName": "goal"
+          },
+          {
+            "name": "display",
+            "type": "STRING",
+            "alias": "display",
+            "mode": "NULLABLE",
+            "id": "display",
+            "fields": [],
+            "fieldName": "display"
+          },
+          {
+            "name": "loan_repayments",
+            "type": "STRING",
+            "alias": "loan_repayments",
+            "mode": "NULLABLE",
+            "id": "loan_repayments",
+            "fields": [],
+            "fieldName": "loan_repayments"
+          },
+          {
+            "name": "mp_initial_referring_domain",
+            "type": "STRING",
+            "alias": "mp_initial_referring_domain",
+            "mode": "NULLABLE",
+            "id": "mp_initial_referring_domain",
+            "fields": [],
+            "fieldName": "mp_initial_referring_domain"
+          },
+          {
+            "name": "mp_current_url",
+            "type": "STRING",
+            "alias": "mp_current_url",
+            "mode": "NULLABLE",
+            "id": "mp_current_url",
+            "fields": [],
+            "fieldName": "mp_current_url"
+          },
+          {
+            "name": "field",
+            "type": "STRING",
+            "alias": "field",
+            "mode": "NULLABLE",
+            "id": "field",
+            "fields": [],
+            "fieldName": "field"
+          },
+          {
+            "name": "other",
+            "type": "STRING",
+            "alias": "other",
+            "mode": "NULLABLE",
+            "id": "other",
+            "fields": [],
+            "fieldName": "other"
+          },
+          {
+            "name": "utm_medium",
+            "type": "STRING",
+            "alias": "utm_medium",
+            "mode": "NULLABLE",
+            "id": "utm_medium",
+            "fields": [],
+            "fieldName": "utm_medium"
+          },
+          {
+            "name": "mp_os",
+            "type": "STRING",
+            "alias": "mp_os",
+            "mode": "NULLABLE",
+            "id": "mp_os",
+            "fields": [],
+            "fieldName": "mp_os"
+          },
+          {
+            "name": "mp_region",
+            "type": "STRING",
+            "alias": "mp_region",
+            "mode": "NULLABLE",
+            "id": "mp_region",
+            "fields": [],
+            "fieldName": "mp_region"
+          },
+          {
+            "name": "delivery_id",
+            "type": "STRING",
+            "alias": "delivery_id",
+            "mode": "NULLABLE",
+            "id": "delivery_id",
+            "fields": [],
+            "fieldName": "delivery_id"
+          },
+          {
+            "name": "type",
+            "type": "STRING",
+            "alias": "type",
+            "mode": "NULLABLE",
+            "id": "type",
+            "fields": [],
+            "fieldName": "type"
+          },
+          {
+            "name": "message_id",
+            "type": "INTEGER",
+            "alias": "message_id",
+            "mode": "NULLABLE",
+            "id": "message_id",
+            "fields": [],
+            "fieldName": "message_id"
+          },
+          {
+            "name": "apr",
+            "type": "FLOAT",
+            "alias": "apr",
+            "mode": "NULLABLE",
+            "id": "apr",
+            "fields": [],
+            "fieldName": "apr"
+          },
+          {
+            "name": "mp_lib_version",
+            "type": "STRING",
+            "alias": "mp_lib_version",
+            "mode": "NULLABLE",
+            "id": "mp_lib_version",
+            "fields": [],
+            "fieldName": "mp_lib_version"
+          },
+          {
+            "name": "product",
+            "type": "STRING",
+            "alias": "product",
+            "mode": "NULLABLE",
+            "id": "product",
+            "fields": [],
+            "fieldName": "product"
+          },
+          {
+            "name": "mp_insert_id",
+            "type": "STRING",
+            "alias": "mp_insert_id",
+            "mode": "REQUIRED",
+            "is_key": true,
+            "id": "mp_insert_id",
+            "fields": [],
+            "fieldName": "mp_insert_id"
+          },
+          {
+            "name": "monthly_repayment",
+            "type": "FLOAT",
+            "alias": "monthly_repayment",
+            "mode": "NULLABLE",
+            "id": "monthly_repayment",
+            "fields": [],
+            "fieldName": "monthly_repayment"
+          },
+          {
+            "name": "message_name",
+            "type": "STRING",
+            "alias": "message_name",
+            "mode": "NULLABLE",
+            "id": "message_name",
+            "fields": [],
+            "fieldName": "message_name"
+          },
+          {
+            "name": "loan_purpose",
+            "type": "STRING",
+            "alias": "loan_purpose",
+            "mode": "NULLABLE",
+            "id": "loan_purpose",
+            "fields": [],
+            "fieldName": "loan_purpose"
+          },
+          {
+            "name": "mp_user_id",
+            "type": "STRING",
+            "alias": "mp_user_id",
+            "mode": "NULLABLE",
+            "id": "mp_user_id",
+            "fields": [],
+            "fieldName": "mp_user_id"
+          },
+          {
+            "name": "food",
+            "type": "STRING",
+            "alias": "food",
+            "mode": "NULLABLE",
+            "id": "food",
+            "fields": [],
+            "fieldName": "food"
+          },
+          {
+            "name": "screen",
+            "type": "STRING",
+            "alias": "screen",
+            "mode": "NULLABLE",
+            "id": "screen",
+            "fields": [],
+            "fieldName": "screen"
+          },
+          {
+            "name": "next_report",
+            "type": "STRING",
+            "alias": "next_report",
+            "mode": "NULLABLE",
+            "id": "next_report",
+            "fields": [],
+            "fieldName": "next_report"
+          },
+          {
+            "name": "utilities",
+            "type": "STRING",
+            "alias": "utilities",
+            "mode": "NULLABLE",
+            "id": "utilities",
+            "fields": [],
+            "fieldName": "utilities"
+          },
+          {
+            "name": "utm_source",
+            "type": "STRING",
+            "alias": "utm_source",
+            "mode": "NULLABLE",
+            "id": "utm_source",
+            "fields": [],
+            "fieldName": "utm_source"
+          },
+          {
+            "name": "loan_amount_string",
+            "type": "STRING",
+            "alias": "loan_amount_string",
+            "mode": "NULLABLE",
+            "id": "loan_amount_string",
+            "fields": [],
+            "fieldName": "loan_amount_string"
+          },
+          {
+            "name": "guarantor_loans",
+            "type": "STRING",
+            "alias": "guarantor_loans",
+            "mode": "NULLABLE",
+            "id": "guarantor_loans",
+            "fields": [],
+            "fieldName": "guarantor_loans"
+          },
+          {
+            "name": "loan_amount",
+            "type": "INTEGER",
+            "alias": "loan_amount",
+            "mode": "NULLABLE",
+            "id": "loan_amount",
+            "fields": [],
+            "fieldName": "loan_amount"
+          },
+          {
+            "name": "distinct_id",
+            "type": "STRING",
+            "alias": "distinct_id",
+            "mode": "NULLABLE",
+            "id": "distinct_id",
+            "fields": [],
+            "fieldName": "distinct_id"
+          },
+          {
+            "name": "email_edited",
+            "type": "STRING",
+            "alias": "email_edited",
+            "mode": "NULLABLE",
+            "id": "email_edited",
+            "fields": [],
+            "fieldName": "email_edited"
+          },
+          {
+            "name": "mp_processing_time_ms",
+            "type": "INTEGER",
+            "alias": "mp_processing_time_ms",
+            "mode": "NULLABLE",
+            "id": "mp_processing_time_ms",
+            "fields": [],
+            "fieldName": "mp_processing_time_ms"
+          },
+          {
+            "name": "short_term_debt",
+            "type": "STRING",
+            "alias": "short_term_debt",
+            "mode": "NULLABLE",
+            "id": "short_term_debt",
+            "fields": [],
+            "fieldName": "short_term_debt"
+          },
+          {
+            "name": "title_edited",
+            "type": "STRING",
+            "alias": "title_edited",
+            "mode": "NULLABLE",
+            "id": "title_edited",
+            "fields": [],
+            "fieldName": "title_edited"
+          },
+          {
+            "name": "mp_country_code",
+            "type": "STRING",
+            "alias": "mp_country_code",
+            "mode": "NULLABLE",
+            "id": "mp_country_code",
+            "fields": [],
+            "fieldName": "mp_country_code"
+          },
+          {
+            "name": "mp_browser_version",
+            "type": "FLOAT",
+            "alias": "mp_browser_version",
+            "mode": "NULLABLE",
+            "id": "mp_browser_version",
+            "fields": [],
+            "fieldName": "mp_browser_version"
+          },
+          {
+            "name": "best_apr",
+            "type": "STRING",
+            "alias": "best_apr",
+            "mode": "NULLABLE",
+            "id": "best_apr",
+            "fields": [],
+            "fieldName": "best_apr"
+          },
+          {
+            "name": "mp_city",
+            "type": "STRING",
+            "alias": "mp_city",
+            "mode": "NULLABLE",
+            "id": "mp_city",
+            "fields": [],
+            "fieldName": "mp_city"
+          },
+          {
+            "name": "mp_lib",
+            "type": "STRING",
+            "alias": "mp_lib",
+            "mode": "NULLABLE",
+            "id": "mp_lib",
+            "fields": [],
+            "fieldName": "mp_lib"
+          },
+          {
+            "name": "total_monthly_expenditure",
+            "type": "STRING",
+            "alias": "total_monthly_expenditure",
+            "mode": "NULLABLE",
+            "id": "total_monthly_expenditure",
+            "fields": [],
+            "fieldName": "total_monthly_expenditure"
+          },
+          {
+            "name": "url",
+            "type": "STRING",
+            "alias": "url",
+            "mode": "NULLABLE",
+            "id": "url",
+            "fields": [],
+            "fieldName": "url"
+          },
+          {
+            "name": "mp_referrer",
+            "type": "STRING",
+            "alias": "mp_referrer",
+            "mode": "NULLABLE",
+            "id": "mp_referrer",
+            "fields": [],
+            "fieldName": "mp_referrer"
+          },
+          {
+            "name": "shortterm_loans",
+            "type": "STRING",
+            "alias": "shortterm_loans",
+            "mode": "NULLABLE",
+            "id": "shortterm_loans",
+            "fields": [],
+            "fieldName": "shortterm_loans"
+          },
+          {
+            "name": "mp_event_name",
+            "type": "STRING",
+            "alias": "mp_event_name",
+            "mode": "NULLABLE",
+            "id": "mp_event_name",
+            "fields": [],
+            "fieldName": "mp_event_name"
+          },
+          {
+            "name": "field_updated",
+            "type": "STRING",
+            "alias": "field_updated",
+            "mode": "NULLABLE",
+            "id": "field_updated",
+            "fields": [],
+            "fieldName": "field_updated"
+          },
+          {
+            "name": "method",
+            "type": "STRING",
+            "alias": "method",
+            "mode": "NULLABLE",
+            "id": "method",
+            "fields": [],
+            "fieldName": "method"
+          },
+          {
+            "name": "page_path",
+            "type": "STRING",
+            "alias": "page_path",
+            "mode": "NULLABLE",
+            "id": "page_path",
+            "fields": [],
+            "fieldName": "page_path"
+          },
+          {
+            "name": "credit_score",
+            "type": "STRING",
+            "alias": "credit_score",
+            "mode": "NULLABLE",
+            "id": "credit_score",
+            "fields": [],
+            "fieldName": "credit_score"
+          },
+          {
+            "name": "mp_device",
+            "type": "STRING",
+            "alias": "mp_device",
+            "mode": "NULLABLE",
+            "id": "mp_device",
+            "fields": [],
+            "fieldName": "mp_device"
+          },
+          {
+            "name": "time",
+            "type": "INTEGER",
+            "alias": "time",
+            "mode": "NULLABLE",
+            "id": "time",
+            "fields": [],
+            "fieldName": "time"
+          },
+          {
+            "name": "travel_cost",
+            "type": "STRING",
+            "alias": "travel_cost",
+            "mode": "NULLABLE",
+            "id": "travel_cost",
+            "fields": [],
+            "fieldName": "travel_cost"
+          },
+          {
+            "name": "training_status",
+            "type": "STRING",
+            "alias": "training_status",
+            "mode": "NULLABLE",
+            "id": "training_status",
+            "fields": [],
+            "fieldName": "training_status"
+          },
+          {
+            "name": "sign_out_method",
+            "type": "STRING",
+            "alias": "sign_out_method",
+            "mode": "NULLABLE",
+            "id": "sign_out_method",
+            "fields": [],
+            "fieldName": "sign_out_method"
+          },
+          {
+            "name": "password_edited",
+            "type": "STRING",
+            "alias": "password_edited",
+            "mode": "NULLABLE",
+            "id": "password_edited",
+            "fields": [],
+            "fieldName": "password_edited"
+          },
+          {
+            "name": "mp_screen_width",
+            "type": "INTEGER",
+            "alias": "mp_screen_width",
+            "mode": "NULLABLE",
+            "id": "mp_screen_width",
+            "fields": [],
+            "fieldName": "mp_screen_width"
+          },
+          {
+            "name": "message_type",
+            "type": "STRING",
+            "alias": "message_type",
+            "mode": "NULLABLE",
+            "id": "message_type",
+            "fields": [],
+            "fieldName": "message_type"
+          },
+          {
+            "name": "offers_avaialable",
+            "type": "STRING",
+            "alias": "offers_avaialable",
+            "mode": "NULLABLE",
+            "id": "offers_avaialable",
+            "fields": [],
+            "fieldName": "offers_avaialable"
+          },
+          {
+            "name": "loan_term",
+            "type": "STRING",
+            "alias": "loan_term",
+            "mode": "NULLABLE",
+            "id": "loan_term",
+            "fields": [],
+            "fieldName": "loan_term"
+          },
+          {
+            "name": "mp_search_engine",
+            "type": "STRING",
+            "alias": "mp_search_engine",
+            "mode": "NULLABLE",
+            "id": "mp_search_engine",
+            "fields": [],
+            "fieldName": "mp_search_engine"
+          }
+        ],
+        "sql_dialect": null,
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": true,
+      "order_expression": "mp_insert_id",
+      "loading_method": "merge",
+      "merge_method": "merge",
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "ansi_replace_invalid_values_with_null": false,
+        "use_rivery_metadata": false,
+        "number_of_errors_allowed": 0,
+        "allow_jagged_rows": true,
+        "strip_outer_array": true,
+        "skip_loaded_files": false,
+        "header": 1,
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": true,
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1643302467950,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "name": "mortgage_rent",
+            "fields": [],
+            "alias": "mortgage_rent",
+            "length": 4,
+            "fieldName": "mortgage_rent",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "clicked_on",
+            "fields": [],
+            "alias": "clicked_on",
+            "length": 8,
+            "fieldName": "clicked_on",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "page_title",
+            "fields": [],
+            "alias": "page_title",
+            "length": 64,
+            "fieldName": "page_title",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "family",
+            "fields": [],
+            "alias": "family",
+            "length": 32,
+            "fieldName": "family",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "unsecured_loans",
+            "fields": [],
+            "alias": "unsecured_loans",
+            "length": 1,
+            "fieldName": "unsecured_loans",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_screen_height",
+            "fields": [],
+            "alias": "mp_screen_height",
+            "length": 2048,
+            "fieldName": "mp_screen_height",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "utm_content",
+            "fields": [],
+            "alias": "utm_content",
+            "length": 4,
+            "fieldName": "utm_content",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "loan_term_numeric",
+            "fields": [],
+            "alias": "loan_term_numeric",
+            "length": 32,
+            "fieldName": "loan_term_numeric",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "mobile_edited",
+            "fields": [],
+            "alias": "mobile_edited",
+            "length": 16,
+            "fieldName": "mobile_edited",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "campaign_id",
+            "fields": [],
+            "alias": "campaign_id",
+            "length": 8388608,
+            "fieldName": "campaign_id",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "set_up",
+            "fields": [],
+            "alias": "set_up",
+            "length": 8,
+            "fieldName": "set_up",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "invalid_field",
+            "fields": [],
+            "alias": "invalid_field",
+            "length": 32,
+            "fieldName": "invalid_field",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_device_id",
+            "fields": [],
+            "alias": "mp_device_id",
+            "length": 64,
+            "fieldName": "mp_device_id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "referral_screen",
+            "fields": [],
+            "alias": "referral_screen",
+            "length": 32,
+            "fieldName": "referral_screen",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "lender_name",
+            "fields": [],
+            "alias": "lender_name",
+            "length": 8,
+            "fieldName": "lender_name",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_initial_referrer",
+            "fields": [],
+            "alias": "mp_initial_referrer",
+            "length": 64,
+            "fieldName": "mp_initial_referrer",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_browser",
+            "fields": [],
+            "alias": "mp_browser",
+            "length": 16,
+            "fieldName": "mp_browser",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "sent_to",
+            "fields": [],
+            "alias": "sent_to",
+            "length": 32,
+            "fieldName": "sent_to",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_referring_domain",
+            "fields": [],
+            "alias": "mp_referring_domain",
+            "length": 32,
+            "fieldName": "mp_referring_domain",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "utm_campaign",
+            "fields": [],
+            "alias": "utm_campaign",
+            "length": 32,
+            "fieldName": "utm_campaign",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "loan_type",
+            "fields": [],
+            "alias": "loan_type",
+            "length": 8,
+            "fieldName": "loan_type",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "goal",
+            "fields": [],
+            "alias": "goal",
+            "length": 32,
+            "fieldName": "goal",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "display",
+            "fields": [],
+            "alias": "display",
+            "length": 4,
+            "fieldName": "display",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "loan_repayments",
+            "fields": [],
+            "alias": "loan_repayments",
+            "length": 1,
+            "fieldName": "loan_repayments",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_initial_referring_domain",
+            "fields": [],
+            "alias": "mp_initial_referring_domain",
+            "length": 32,
+            "fieldName": "mp_initial_referring_domain",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_current_url",
+            "fields": [],
+            "alias": "mp_current_url",
+            "length": 256,
+            "fieldName": "mp_current_url",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "field",
+            "fields": [],
+            "alias": "field",
+            "length": 32,
+            "fieldName": "field",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "other",
+            "fields": [],
+            "alias": "other",
+            "length": 1,
+            "fieldName": "other",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "utm_medium",
+            "fields": [],
+            "alias": "utm_medium",
+            "length": 16,
+            "fieldName": "utm_medium",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_os",
+            "fields": [],
+            "alias": "mp_os",
+            "length": 8,
+            "fieldName": "mp_os",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_region",
+            "fields": [],
+            "alias": "mp_region",
+            "length": 16,
+            "fieldName": "mp_region",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "delivery_id",
+            "fields": [],
+            "alias": "delivery_id",
+            "length": 16,
+            "fieldName": "delivery_id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "type",
+            "fields": [],
+            "alias": "type",
+            "length": 8,
+            "fieldName": "type",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "message_id",
+            "fields": [],
+            "alias": "message_id",
+            "length": 1048576,
+            "fieldName": "message_id",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "apr",
+            "fields": [],
+            "alias": "apr",
+            "length": 8,
+            "fieldName": "apr",
+            "mode": "NULLABLE",
+            "type": "FLOAT"
+          },
+          {
+            "name": "mp_lib_version",
+            "fields": [],
+            "alias": "mp_lib_version",
+            "length": 8,
+            "fieldName": "mp_lib_version",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "product",
+            "fields": [],
+            "alias": "product",
+            "length": 16,
+            "fieldName": "product",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_insert_id",
+            "fields": [],
+            "alias": "mp_insert_id",
+            "length": 16,
+            "fieldName": "mp_insert_id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "monthly_repayment",
+            "fields": [],
+            "alias": "monthly_repayment",
+            "length": 8,
+            "fieldName": "monthly_repayment",
+            "mode": "NULLABLE",
+            "type": "FLOAT"
+          },
+          {
+            "name": "message_name",
+            "fields": [],
+            "alias": "message_name",
+            "length": 32,
+            "fieldName": "message_name",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "loan_purpose",
+            "fields": [],
+            "alias": "loan_purpose",
+            "length": 32,
+            "fieldName": "loan_purpose",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_user_id",
+            "fields": [],
+            "alias": "mp_user_id",
+            "length": 8,
+            "fieldName": "mp_user_id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "food",
+            "fields": [],
+            "alias": "food",
+            "length": 1,
+            "fieldName": "food",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "screen",
+            "fields": [],
+            "alias": "screen",
+            "length": 32,
+            "fieldName": "screen",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "next_report",
+            "fields": [],
+            "alias": "next_report",
+            "length": 8,
+            "fieldName": "next_report",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "utilities",
+            "fields": [],
+            "alias": "utilities",
+            "length": 1,
+            "fieldName": "utilities",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "utm_source",
+            "fields": [],
+            "alias": "utm_source",
+            "length": 16,
+            "fieldName": "utm_source",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "loan_amount_string",
+            "fields": [],
+            "alias": "loan_amount_string",
+            "length": 8,
+            "fieldName": "loan_amount_string",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "guarantor_loans",
+            "fields": [],
+            "alias": "guarantor_loans",
+            "length": 1,
+            "fieldName": "guarantor_loans",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "loan_amount",
+            "fields": [],
+            "alias": "loan_amount",
+            "length": 2048,
+            "fieldName": "loan_amount",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "distinct_id",
+            "fields": [],
+            "alias": "distinct_id",
+            "length": 64,
+            "fieldName": "distinct_id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "email_edited",
+            "fields": [],
+            "alias": "email_edited",
+            "length": 32,
+            "fieldName": "email_edited",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_processing_time_ms",
+            "fields": [],
+            "alias": "mp_processing_time_ms",
+            "length": 2199023255552,
+            "fieldName": "mp_processing_time_ms",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "short_term_debt",
+            "fields": [],
+            "alias": "short_term_debt",
+            "length": 8,
+            "fieldName": "short_term_debt",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "title_edited",
+            "fields": [],
+            "alias": "title_edited",
+            "length": 2,
+            "fieldName": "title_edited",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_country_code",
+            "fields": [],
+            "alias": "mp_country_code",
+            "length": 2,
+            "fieldName": "mp_country_code",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_browser_version",
+            "fields": [],
+            "alias": "mp_browser_version",
+            "length": 1024,
+            "fieldName": "mp_browser_version",
+            "mode": "NULLABLE",
+            "type": "FLOAT"
+          },
+          {
+            "name": "best_apr",
+            "fields": [],
+            "alias": "best_apr",
+            "length": 8,
+            "fieldName": "best_apr",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_city",
+            "fields": [],
+            "alias": "mp_city",
+            "length": 16,
+            "fieldName": "mp_city",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_lib",
+            "fields": [],
+            "alias": "mp_lib",
+            "length": 4,
+            "fieldName": "mp_lib",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "total_monthly_expenditure",
+            "fields": [],
+            "alias": "total_monthly_expenditure",
+            "length": 4,
+            "fieldName": "total_monthly_expenditure",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "url",
+            "fields": [],
+            "alias": "url",
+            "length": 128,
+            "fieldName": "url",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_referrer",
+            "fields": [],
+            "alias": "mp_referrer",
+            "length": 256,
+            "fieldName": "mp_referrer",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "shortterm_loans",
+            "fields": [],
+            "alias": "shortterm_loans",
+            "length": 1,
+            "fieldName": "shortterm_loans",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_event_name",
+            "fields": [],
+            "alias": "mp_event_name",
+            "length": 32,
+            "fieldName": "mp_event_name",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "field_updated",
+            "fields": [],
+            "alias": "field_updated",
+            "length": 8,
+            "fieldName": "field_updated",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "method",
+            "fields": [],
+            "alias": "method",
+            "length": 8,
+            "fieldName": "method",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "page_path",
+            "fields": [],
+            "alias": "page_path",
+            "length": 128,
+            "fieldName": "page_path",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "credit_score",
+            "fields": [],
+            "alias": "credit_score",
+            "length": 4,
+            "fieldName": "credit_score",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_device",
+            "fields": [],
+            "alias": "mp_device",
+            "length": 8,
+            "fieldName": "mp_device",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "time",
+            "fields": [],
+            "alias": "time",
+            "length": 2147483648,
+            "fieldName": "time",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "travel_cost",
+            "fields": [],
+            "alias": "travel_cost",
+            "length": 1,
+            "fieldName": "travel_cost",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "training_status",
+            "fields": [],
+            "alias": "training_status",
+            "length": 16,
+            "fieldName": "training_status",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "sign_out_method",
+            "fields": [],
+            "alias": "sign_out_method",
+            "length": 16,
+            "fieldName": "sign_out_method",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "password_edited",
+            "fields": [],
+            "alias": "password_edited",
+            "length": 8,
+            "fieldName": "password_edited",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_screen_width",
+            "fields": [],
+            "alias": "mp_screen_width",
+            "length": 2048,
+            "fieldName": "mp_screen_width",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "message_type",
+            "fields": [],
+            "alias": "message_type",
+            "length": 8,
+            "fieldName": "message_type",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "offers_avaialable",
+            "fields": [],
+            "alias": "offers_avaialable",
+            "length": 1,
+            "fieldName": "offers_avaialable",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "loan_term",
+            "fields": [],
+            "alias": "loan_term",
+            "length": 2,
+            "fieldName": "loan_term",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "mp_search_engine",
+            "fields": [],
+            "alias": "mp_search_engine",
+            "length": 8,
+            "fieldName": "mp_search_engine",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          }
+        ],
+        "connection_type": "databricks"
+      },
+      "catalog_name": "<YOUR_CATALOG_NAME>",
+      "schema_name": "<YOUR_SCHEMA_NAME>",
+      "store_in_custom_location": null,
+      "custom_location_type": null,
+      "custom_location_path": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": 43200,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

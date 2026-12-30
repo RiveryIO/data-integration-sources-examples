@@ -1,0 +1,487 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "Test-Anderson-FBOnlyPageInsights-GBQ_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2022-04-18T18:16:15.297000Z",
+    "last_updated_at": "2026-12-30T08:12:57.639000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "fb_social",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "pages",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "fb_social",
+        "feed_report_tree": [
+          {
+            "checked": true,
+            "nodes": [
+              {
+                "checked": true,
+                "nodes": [
+                  {
+                    "checked": true,
+                    "type": "reactions",
+                    "id": "_reactions2",
+                    "fields": []
+                  },
+                  {
+                    "type": "comments",
+                    "nodes": [
+                      {
+                        "type": "reactions",
+                        "checked": true,
+                        "id": "reactions3",
+                        "fields": []
+                      }
+                    ],
+                    "checked": true,
+                    "id": "_comments2",
+                    "fields": []
+                  }
+                ],
+                "type": "comments",
+                "id": "comments1",
+                "fields": []
+              },
+              {
+                "type": "reactions",
+                "checked": true,
+                "id": "_reactions0",
+                "fields": []
+              }
+            ],
+            "type": "feed",
+            "id": "_feed",
+            "fields": []
+          }
+        ],
+        "end_date": null,
+        "quote": "\"",
+        "video_fields": [
+          "id"
+        ],
+        "required_mapping_flag": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_partition": "d",
+        "delimiter": ",",
+        "utc_offset": 0,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "time_resolution": "daily",
+        "pages_fields": [
+          "id",
+          "name",
+          "followers_count",
+          "bio",
+          "category",
+          "description",
+          "emails",
+          "engagement",
+          "fan_count",
+          "members",
+          "website",
+          "username",
+          "instagram_business_account",
+          "new_like_count"
+        ],
+        "fz_batched": true,
+        "time_period": "date_range",
+        "gzipTypeMust": null,
+        "posts_fields": [
+          "id",
+          "attachments"
+        ],
+        "start_date": "2022-04-18 18:17:16.348000"
+      }
+    },
+    "target": {
+      "name": "bigquery",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "id",
+            "type": "STRING",
+            "alias": "id",
+            "mode": "NULLABLE",
+            "fieldName": "id",
+            "fields": [],
+            "id": "id"
+          },
+          {
+            "name": "name",
+            "type": "STRING",
+            "alias": "name",
+            "mode": "NULLABLE",
+            "fieldName": "name",
+            "fields": [],
+            "id": "name"
+          },
+          {
+            "name": "followers_count",
+            "type": "INTEGER",
+            "alias": "followers_count",
+            "mode": "NULLABLE",
+            "fieldName": "followers_count",
+            "fields": [],
+            "id": "followers_count"
+          },
+          {
+            "name": "category",
+            "type": "STRING",
+            "alias": "category",
+            "mode": "NULLABLE",
+            "fieldName": "category",
+            "fields": [],
+            "id": "category"
+          },
+          {
+            "name": "emails",
+            "type": "STRING",
+            "alias": "emails",
+            "mode": "REPEATED",
+            "fieldName": "emails",
+            "fields": [],
+            "id": "emails"
+          },
+          {
+            "name": "engagement",
+            "type": "RECORD",
+            "alias": null,
+            "mode": "NULLABLE",
+            "fieldName": "engagement",
+            "fields": [
+              {
+                "name": "count",
+                "fields": [],
+                "alias": "count",
+                "length": 16384,
+                "fieldName": "count",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "social_sentence",
+                "fields": [],
+                "alias": "social_sentence",
+                "length": 64,
+                "fieldName": "social_sentence",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "id": "engagement"
+          },
+          {
+            "name": "fan_count",
+            "type": "INTEGER",
+            "alias": "fan_count",
+            "mode": "NULLABLE",
+            "fieldName": "fan_count",
+            "fields": [],
+            "id": "fan_count"
+          },
+          {
+            "name": "website",
+            "type": "STRING",
+            "alias": "website",
+            "mode": "NULLABLE",
+            "fieldName": "website",
+            "fields": [],
+            "id": "website"
+          },
+          {
+            "name": "username",
+            "type": "STRING",
+            "alias": "username",
+            "mode": "NULLABLE",
+            "fieldName": "username",
+            "fields": [],
+            "id": "username"
+          },
+          {
+            "name": "instagram_business_account",
+            "type": "RECORD",
+            "alias": null,
+            "mode": "NULLABLE",
+            "fieldName": "instagram_business_account",
+            "fields": [
+              {
+                "name": "id",
+                "fields": [],
+                "alias": "id",
+                "length": 32,
+                "fieldName": "id",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "id": "instagram_business_account"
+          },
+          {
+            "name": "new_like_count",
+            "type": "INTEGER",
+            "alias": "new_like_count",
+            "mode": "NULLABLE",
+            "fieldName": "new_like_count",
+            "fields": [],
+            "id": "new_like_count"
+          },
+          {
+            "name": "bio",
+            "type": "STRING",
+            "alias": "bio",
+            "mode": "NULLABLE",
+            "fieldName": "bio",
+            "fields": [],
+            "id": "bio"
+          },
+          {
+            "name": "description",
+            "type": "STRING",
+            "alias": "description",
+            "mode": "NULLABLE",
+            "fieldName": "description",
+            "fields": [],
+            "id": "description"
+          }
+        ],
+        "sql_dialect": "standard",
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "source_mapping": [
+          {
+            "name": "id",
+            "fields": [],
+            "alias": "id",
+            "length": 16,
+            "fieldName": "id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "name",
+            "fields": [],
+            "alias": "name",
+            "length": 32,
+            "fieldName": "name",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "followers_count",
+            "fields": [],
+            "alias": "followers_count",
+            "length": 16384,
+            "fieldName": "followers_count",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "category",
+            "fields": [],
+            "alias": "category",
+            "length": 32,
+            "fieldName": "category",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "emails",
+            "fields": [],
+            "alias": "emails",
+            "length": 64,
+            "fieldName": "emails",
+            "mode": "REPEATED",
+            "type": "STRING"
+          },
+          {
+            "name": "engagement",
+            "fields": [
+              {
+                "name": "count",
+                "fields": [],
+                "alias": "count",
+                "length": 16384,
+                "fieldName": "count",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "social_sentence",
+                "fields": [],
+                "alias": "social_sentence",
+                "length": 64,
+                "fieldName": "social_sentence",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "alias": "engagement",
+            "fieldName": "engagement",
+            "mode": "NULLABLE",
+            "type": "RECORD"
+          },
+          {
+            "name": "fan_count",
+            "fields": [],
+            "alias": "fan_count",
+            "length": 16384,
+            "fieldName": "fan_count",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "website",
+            "fields": [],
+            "alias": "website",
+            "length": 64,
+            "fieldName": "website",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "username",
+            "fields": [],
+            "alias": "username",
+            "length": 32,
+            "fieldName": "username",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "instagram_business_account",
+            "fields": [
+              {
+                "name": "id",
+                "fields": [],
+                "alias": "id",
+                "length": 32,
+                "fieldName": "id",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "alias": "instagram_business_account",
+            "fieldName": "instagram_business_account",
+            "mode": "NULLABLE",
+            "type": "RECORD"
+          },
+          {
+            "name": "new_like_count",
+            "fields": [],
+            "alias": "new_like_count",
+            "length": 16384,
+            "fieldName": "new_like_count",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "bio",
+            "fields": [],
+            "alias": "bio",
+            "length": 128,
+            "fieldName": "bio",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "description",
+            "fields": [],
+            "alias": "description",
+            "length": 1024,
+            "fieldName": "description",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          }
+        ],
+        "compression": false,
+        "ignore_unknown_values": true,
+        "quote": "\"",
+        "header": 1,
+        "delimiter": ",",
+        "csvTypeMust": "json",
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "mapping_order": [],
+        "start_date": 1650305847475
+      },
+      "dataset_id": "<YOUR_DATASET_ID>",
+      "sql_dialect": "standard",
+      "auto_detect_datatype_changes": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

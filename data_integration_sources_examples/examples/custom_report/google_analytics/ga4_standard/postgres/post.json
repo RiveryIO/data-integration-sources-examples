@@ -1,0 +1,211 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "kind": "main_river",
+  "metadata": {
+    "created_at": "2026-10-06T12:30:31.100000Z",
+    "created_by": "Example User",
+    "current_version_id": "<VERSION_ID>",
+    "description": "",
+    "is_deleted": false,
+    "last_activated": null,
+    "last_disabled": null,
+    "last_updated_at": "2026-10-06T12:30:31.100000Z",
+    "last_updated_by": "Example User",
+    "river_status": "active",
+    "suspended": null
+  },
+  "name": "Noam-legacy_custom_report_ganalytics_ga4_standard_postgres_mcp_v2",
+  "properties": {
+    "properties_type": "source_to_target",
+    "schemas": [],
+    "source": {
+      "additional_settings": {
+        "account_type": "accounts_ids",
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ],
+        "cohort_size": "day",
+        "connection_type": "ganalytics",
+        "delimiter": ",",
+        "end_date": "2026-09-08 00:00:00",
+        "fz_batched": true,
+        "fz_partition": "d",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "ga4_advanced_filters": 1,
+        "ga4_manual": true,
+        "gzipTypeMust": null,
+        "interval_time": "dont_split",
+        "metrics": [
+          "active1DayUsers"
+        ],
+        "profile_type": "profiles_ids",
+        "profiles_from_api": true,
+        "properties_ids": [],
+        "properties_type": "properties_ids",
+        "quote": "\"",
+        "report": "ga4_standard",
+        "required_mapping_flag": false,
+        "source_format": "CSV",
+        "start_date": "2026-09-01 00:00:00",
+        "time_period": "date_range",
+        "time_period_cohort": "last_7_days",
+        "utc_offset": 0
+      },
+      "cdc_settings": null,
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "name": "google_analytics",
+      "run_type": "regular"
+    },
+    "target": {
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "allow_quoted_new_line": true,
+        "analyze_tables": true,
+        "compression": false,
+        "delimiter": ",",
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "has_headers": true,
+        "header": 1,
+        "ignore_unknown_values": true,
+        "mapping_order": [],
+        "max_bad_records": 0,
+        "quote": "\"",
+        "recreate_keys": false,
+        "source_format": "CSV",
+        "source_mapping": [
+          {
+            "fieldName": "ga4_account_id",
+            "fields": [],
+            "length": 134217728,
+            "name": "ga4_account_id",
+            "type": "INTEGER"
+          },
+          {
+            "fieldName": "ga4_account_name",
+            "fields": [],
+            "length": 8,
+            "name": "ga4_account_name",
+            "type": "VARCHAR"
+          },
+          {
+            "fieldName": "ga4_property_id",
+            "fields": [],
+            "length": 536870912,
+            "name": "ga4_property_id",
+            "type": "INTEGER"
+          },
+          {
+            "fieldName": "ga4_property_name",
+            "fields": [],
+            "length": 16,
+            "name": "ga4_property_name",
+            "type": "VARCHAR"
+          },
+          {
+            "fieldName": "active1DayUsers",
+            "fields": [],
+            "length": 4096,
+            "name": "active1DayUsers",
+            "type": "INTEGER"
+          }
+        ],
+        "sync_schema_back": true
+      },
+      "analyze_table": true,
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "file_path_destination": null,
+      "file_zone_settings": null,
+      "is_ordered_merge_key": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "name": "postgres_rds",
+      "order_expression": null,
+      "schema_name": "<YOUR_SCHEMA_NAME>",
+      "single_table_settings": {
+        "distribution_method": null,
+        "escape_character": null,
+        "mapping": [
+          {
+            "fieldName": "ga4_account_id",
+            "fields": [],
+            "id": "ga4_account_id",
+            "name": "ga4_account_id",
+            "type": "INTEGER"
+          },
+          {
+            "fieldName": "ga4_account_name",
+            "fields": [],
+            "id": "ga4_account_name",
+            "name": "ga4_account_name",
+            "type": "VARCHAR"
+          },
+          {
+            "fieldName": "ga4_property_id",
+            "fields": [],
+            "id": "ga4_property_id",
+            "name": "ga4_property_id",
+            "type": "INTEGER"
+          },
+          {
+            "fieldName": "ga4_property_name",
+            "fields": [],
+            "id": "ga4_property_name",
+            "name": "ga4_property_name",
+            "type": "VARCHAR"
+          },
+          {
+            "fieldName": "active1DayUsers",
+            "fields": [],
+            "id": "active1DayUsers",
+            "name": "active1DayUsers",
+            "type": "INTEGER"
+          }
+        ],
+        "match_keys": null,
+        "partition_granularity": null,
+        "partition_type": null,
+        "split_data": null,
+        "split_interval": null,
+        "split_tables": "no",
+        "sql_dialect": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": "0 0/1 1/1 * *",
+      "is_enabled": false
+    }
+  ],
+  "settings": {
+    "notification": {
+      "failure": {
+        "email": "{DEFAULT_EMAIL_GROUP}",
+        "execution_time_limit_seconds": null,
+        "is_enabled": false
+      },
+      "run_threshold": {
+        "email": "{DEFAULT_EMAIL_GROUP}",
+        "execution_time_limit_seconds": 0,
+        "is_enabled": false
+      },
+      "warning": {
+        "email": "{DEFAULT_EMAIL_GROUP}",
+        "execution_time_limit_seconds": null,
+        "is_enabled": false
+      }
+    },
+    "run_timeout_seconds": null,
+    "schedule_retry_config": null
+  },
+  "type": "source_to_target"
+}

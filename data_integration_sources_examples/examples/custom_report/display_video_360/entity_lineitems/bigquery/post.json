@@ -1,0 +1,1250 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "DV360_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2024-05-15T02:46:02.107000Z",
+    "last_updated_at": "2026-12-30T08:14:49.369000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "display_video_360",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "entity",
+      "cdc_settings": null,
+      "additional_settings": {
+        "partners_type": "auto",
+        "utc_offset": 0,
+        "filters": [],
+        "advertisers": [
+          {
+            "id": "<YOUR_ID>",
+            "name": "<YOUR_NAME>"
+          }
+        ],
+        "connection_type": "dv360",
+        "partners": [
+          {
+            "id": "<YOUR_ID>",
+            "name": "<YOUR_NAME>"
+          }
+        ],
+        "interval_time": "dont_split",
+        "fz_partition": "d",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "interval_size": 1,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "gzipTypeMust": null,
+        "type": "FLOODLIGHT",
+        "quote": "\"",
+        "required_mapping_flag": false,
+        "fz_batched": true,
+        "report": "lineitems",
+        "time_period": "date_range",
+        "delimiter": ",",
+        "filter_partner": [
+          {
+            "id": "<DV360_PARTNER_ID — provide the partner ID from your DV360 account>",
+            "name": "<DV360_PARTNER_NAME — provide the partner display name>"
+          }
+        ]
+      }
+    },
+    "target": {
+      "name": "bigquery",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "name",
+            "type": "STRING",
+            "alias": "name",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "name",
+            "fieldName": "name"
+          },
+          {
+            "name": "advertiserId",
+            "type": "STRING",
+            "alias": "advertiserId",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "advertiserId",
+            "fieldName": "advertiserId"
+          },
+          {
+            "name": "campaignId",
+            "type": "STRING",
+            "alias": "campaignId",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "campaignId",
+            "fieldName": "campaignId"
+          },
+          {
+            "name": "insertionOrderId",
+            "type": "STRING",
+            "alias": "insertionOrderId",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "insertionOrderId",
+            "fieldName": "insertionOrderId"
+          },
+          {
+            "name": "lineItemId",
+            "type": "STRING",
+            "alias": "lineItemId",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "lineItemId",
+            "fieldName": "lineItemId"
+          },
+          {
+            "name": "displayName",
+            "type": "STRING",
+            "alias": "displayName",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "displayName",
+            "fieldName": "displayName"
+          },
+          {
+            "name": "lineItemType",
+            "type": "STRING",
+            "alias": "lineItemType",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "lineItemType",
+            "fieldName": "lineItemType"
+          },
+          {
+            "name": "entityStatus",
+            "type": "STRING",
+            "alias": "entityStatus",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "entityStatus",
+            "fieldName": "entityStatus"
+          },
+          {
+            "name": "updateTime",
+            "type": "STRING",
+            "alias": "updateTime",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "updateTime",
+            "fieldName": "updateTime"
+          },
+          {
+            "name": "partnerCosts",
+            "type": "RECORD",
+            "alias": "partnerCosts",
+            "mode": "REPEATED",
+            "fields": [
+              {
+                "name": "costType",
+                "fields": [],
+                "alias": "costType",
+                "fieldName": "costType",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "feeType",
+                "fields": [],
+                "alias": "feeType",
+                "fieldName": "feeType",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "feePercentageMillis",
+                "fields": [],
+                "alias": "feePercentageMillis",
+                "fieldName": "feePercentageMillis",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "invoiceType",
+                "fields": [],
+                "alias": "invoiceType",
+                "fieldName": "invoiceType",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "id": "partnerCosts",
+            "fieldName": "partnerCosts"
+          },
+          {
+            "name": "flight",
+            "type": "RECORD",
+            "alias": null,
+            "mode": "NULLABLE",
+            "fields": [
+              {
+                "name": "flightDateType",
+                "fields": [],
+                "alias": "flightDateType",
+                "fieldName": "flightDateType",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "dateRange",
+                "fields": [
+                  {
+                    "name": "startDate",
+                    "fields": [
+                      {
+                        "name": "year",
+                        "fields": [],
+                        "alias": "year",
+                        "fieldName": "year",
+                        "mode": "NULLABLE",
+                        "type": "INTEGER"
+                      },
+                      {
+                        "name": "month",
+                        "fields": [],
+                        "alias": "month",
+                        "fieldName": "month",
+                        "mode": "NULLABLE",
+                        "type": "INTEGER"
+                      },
+                      {
+                        "name": "day",
+                        "fields": [],
+                        "alias": "day",
+                        "fieldName": "day",
+                        "mode": "NULLABLE",
+                        "type": "INTEGER"
+                      }
+                    ],
+                    "alias": "startDate",
+                    "fieldName": "startDate",
+                    "mode": "NULLABLE",
+                    "type": "RECORD"
+                  },
+                  {
+                    "name": "endDate",
+                    "fields": [
+                      {
+                        "name": "year",
+                        "fields": [],
+                        "alias": "year",
+                        "fieldName": "year",
+                        "mode": "NULLABLE",
+                        "type": "INTEGER"
+                      },
+                      {
+                        "name": "month",
+                        "fields": [],
+                        "alias": "month",
+                        "fieldName": "month",
+                        "mode": "NULLABLE",
+                        "type": "INTEGER"
+                      },
+                      {
+                        "name": "day",
+                        "fields": [],
+                        "alias": "day",
+                        "fieldName": "day",
+                        "mode": "NULLABLE",
+                        "type": "INTEGER"
+                      }
+                    ],
+                    "alias": "endDate",
+                    "fieldName": "endDate",
+                    "mode": "NULLABLE",
+                    "type": "RECORD"
+                  }
+                ],
+                "alias": "dateRange",
+                "fieldName": "dateRange",
+                "mode": "NULLABLE",
+                "type": "RECORD"
+              }
+            ],
+            "id": "flight",
+            "fieldName": "flight"
+          },
+          {
+            "name": "budget",
+            "type": "RECORD",
+            "alias": null,
+            "mode": "NULLABLE",
+            "fields": [
+              {
+                "name": "budgetAllocationType",
+                "fields": [],
+                "alias": "budgetAllocationType",
+                "fieldName": "budgetAllocationType",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "budgetUnit",
+                "fields": [],
+                "alias": "budgetUnit",
+                "fieldName": "budgetUnit",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "maxAmount",
+                "fields": [],
+                "alias": "maxAmount",
+                "fieldName": "maxAmount",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "id": "budget",
+            "fieldName": "budget"
+          },
+          {
+            "name": "pacing",
+            "type": "RECORD",
+            "alias": null,
+            "mode": "NULLABLE",
+            "fields": [
+              {
+                "name": "pacingPeriod",
+                "fields": [],
+                "alias": "pacingPeriod",
+                "fieldName": "pacingPeriod",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "pacingType",
+                "fields": [],
+                "alias": "pacingType",
+                "fieldName": "pacingType",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "dailyMaxMicros",
+                "fields": [],
+                "alias": "dailyMaxMicros",
+                "fieldName": "dailyMaxMicros",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "id": "pacing",
+            "fieldName": "pacing"
+          },
+          {
+            "name": "frequencyCap",
+            "type": "RECORD",
+            "alias": null,
+            "mode": "NULLABLE",
+            "fields": [
+              {
+                "name": "timeUnit",
+                "fields": [],
+                "alias": "timeUnit",
+                "fieldName": "timeUnit",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "timeUnitCount",
+                "fields": [],
+                "alias": "timeUnitCount",
+                "fieldName": "timeUnitCount",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "maxImpressions",
+                "fields": [],
+                "alias": "maxImpressions",
+                "fieldName": "maxImpressions",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "unlimited",
+                "fields": [],
+                "alias": "unlimited",
+                "fieldName": "unlimited",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              }
+            ],
+            "id": "frequencyCap",
+            "fieldName": "frequencyCap"
+          },
+          {
+            "name": "partnerRevenueModel",
+            "type": "RECORD",
+            "alias": null,
+            "mode": "NULLABLE",
+            "fields": [
+              {
+                "name": "markupType",
+                "fields": [],
+                "alias": "markupType",
+                "fieldName": "markupType",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "id": "partnerRevenueModel",
+            "fieldName": "partnerRevenueModel"
+          },
+          {
+            "name": "conversionCounting",
+            "type": "RECORD",
+            "alias": null,
+            "mode": "NULLABLE",
+            "fields": [
+              {
+                "name": "postViewCountPercentageMillis",
+                "fields": [],
+                "alias": "postViewCountPercentageMillis",
+                "fieldName": "postViewCountPercentageMillis",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "floodlightActivityConfigs",
+                "fields": [
+                  {
+                    "name": "floodlightActivityId",
+                    "fields": [],
+                    "alias": "floodlightActivityId",
+                    "fieldName": "floodlightActivityId",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "postClickLookbackWindowDays",
+                    "fields": [],
+                    "alias": "postClickLookbackWindowDays",
+                    "fieldName": "postClickLookbackWindowDays",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "postViewLookbackWindowDays",
+                    "fields": [],
+                    "alias": "postViewLookbackWindowDays",
+                    "fieldName": "postViewLookbackWindowDays",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  }
+                ],
+                "alias": "floodlightActivityConfigs",
+                "fieldName": "floodlightActivityConfigs",
+                "mode": "REPEATED",
+                "type": "RECORD"
+              }
+            ],
+            "id": "conversionCounting",
+            "fieldName": "conversionCounting"
+          },
+          {
+            "name": "bidStrategy",
+            "type": "RECORD",
+            "alias": null,
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "bidStrategy",
+            "fieldName": "bidStrategy"
+          },
+          {
+            "name": "integrationDetails",
+            "type": "RECORD",
+            "alias": null,
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "integrationDetails",
+            "fieldName": "integrationDetails"
+          },
+          {
+            "name": "warningMessages",
+            "type": "STRING",
+            "alias": "warningMessages",
+            "mode": "REPEATED",
+            "fields": [],
+            "id": "warningMessages",
+            "fieldName": "warningMessages"
+          },
+          {
+            "name": "reservationType",
+            "type": "STRING",
+            "alias": "reservationType",
+            "mode": "NULLABLE",
+            "fields": [],
+            "id": "reservationType",
+            "fieldName": "reservationType"
+          },
+          {
+            "name": "youtubeAndPartnersSettings",
+            "type": "RECORD",
+            "alias": "youtubeAndPartnersSettings",
+            "mode": "NULLABLE",
+            "fields": [
+              {
+                "name": "biddingStrategy",
+                "fields": [
+                  {
+                    "name": "type",
+                    "fields": [],
+                    "alias": "type",
+                    "fieldName": "type",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  }
+                ],
+                "alias": "biddingStrategy",
+                "fieldName": "biddingStrategy",
+                "mode": "NULLABLE",
+                "type": "RECORD"
+              },
+              {
+                "name": "viewFrequencyCap",
+                "fields": [
+                  {
+                    "name": "timeUnit",
+                    "fields": [],
+                    "alias": "timeUnit",
+                    "fieldName": "timeUnit",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "timeUnitCount",
+                    "fields": [],
+                    "alias": "timeUnitCount",
+                    "fieldName": "timeUnitCount",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "maxViews",
+                    "fields": [],
+                    "alias": "maxViews",
+                    "fieldName": "maxViews",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "unlimited",
+                    "fields": [],
+                    "alias": "unlimited",
+                    "fieldName": "unlimited",
+                    "mode": "NULLABLE",
+                    "type": "BOOLEAN"
+                  }
+                ],
+                "alias": "viewFrequencyCap",
+                "fieldName": "viewFrequencyCap",
+                "mode": "NULLABLE",
+                "type": "RECORD"
+              },
+              {
+                "name": "thirdPartyMeasurementSettings",
+                "fields": [],
+                "alias": "thirdPartyMeasurementSettings",
+                "fieldName": "thirdPartyMeasurementSettings",
+                "mode": "NULLABLE",
+                "type": "RECORD"
+              },
+              {
+                "name": "inventorySourceSettings",
+                "fields": [
+                  {
+                    "name": "includeYoutubeVideos",
+                    "fields": [],
+                    "alias": "includeYoutubeVideos",
+                    "fieldName": "includeYoutubeVideos",
+                    "mode": "NULLABLE",
+                    "type": "BOOLEAN"
+                  },
+                  {
+                    "name": "includeYoutubeVideoPartners",
+                    "fields": [],
+                    "alias": "includeYoutubeVideoPartners",
+                    "fieldName": "includeYoutubeVideoPartners",
+                    "mode": "NULLABLE",
+                    "type": "BOOLEAN"
+                  },
+                  {
+                    "name": "includeGoogleTv",
+                    "fields": [],
+                    "alias": "includeGoogleTv",
+                    "fieldName": "includeGoogleTv",
+                    "mode": "NULLABLE",
+                    "type": "BOOLEAN"
+                  }
+                ],
+                "alias": "inventorySourceSettings",
+                "fieldName": "inventorySourceSettings",
+                "mode": "NULLABLE",
+                "type": "RECORD"
+              },
+              {
+                "name": "contentCategory",
+                "fields": [],
+                "alias": "contentCategory",
+                "fieldName": "contentCategory",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "effectiveContentCategory",
+                "fields": [],
+                "alias": "effectiveContentCategory",
+                "fieldName": "effectiveContentCategory",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "id": "youtubeAndPartnersSettings",
+            "fieldName": "youtubeAndPartnersSettings"
+          }
+        ],
+        "sql_dialect": "standard",
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "header": 1,
+        "csv_reports": [
+          "sdf",
+          "new",
+          "existing"
+        ],
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "json_reports": [
+          "lineitems"
+        ],
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "name": "name",
+            "fields": [],
+            "alias": "name",
+            "fieldName": "name",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "advertiserId",
+            "fields": [],
+            "alias": "advertiserId",
+            "fieldName": "advertiserId",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "campaignId",
+            "fields": [],
+            "alias": "campaignId",
+            "fieldName": "campaignId",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "insertionOrderId",
+            "fields": [],
+            "alias": "insertionOrderId",
+            "fieldName": "insertionOrderId",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "lineItemId",
+            "fields": [],
+            "alias": "lineItemId",
+            "fieldName": "lineItemId",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "displayName",
+            "fields": [],
+            "alias": "displayName",
+            "fieldName": "displayName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "lineItemType",
+            "fields": [],
+            "alias": "lineItemType",
+            "fieldName": "lineItemType",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "entityStatus",
+            "fields": [],
+            "alias": "entityStatus",
+            "fieldName": "entityStatus",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "updateTime",
+            "fields": [],
+            "alias": "updateTime",
+            "fieldName": "updateTime",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "partnerCosts",
+            "fields": [
+              {
+                "name": "costType",
+                "fields": [],
+                "alias": "costType",
+                "fieldName": "costType",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "feeType",
+                "fields": [],
+                "alias": "feeType",
+                "fieldName": "feeType",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "feePercentageMillis",
+                "fields": [],
+                "alias": "feePercentageMillis",
+                "fieldName": "feePercentageMillis",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "invoiceType",
+                "fields": [],
+                "alias": "invoiceType",
+                "fieldName": "invoiceType",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "alias": "partnerCosts",
+            "fieldName": "partnerCosts",
+            "mode": "REPEATED",
+            "type": "RECORD"
+          },
+          {
+            "name": "flight",
+            "fields": [
+              {
+                "name": "flightDateType",
+                "fields": [],
+                "alias": "flightDateType",
+                "fieldName": "flightDateType",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "dateRange",
+                "fields": [
+                  {
+                    "name": "startDate",
+                    "fields": [
+                      {
+                        "name": "year",
+                        "fields": [],
+                        "alias": "year",
+                        "fieldName": "year",
+                        "mode": "NULLABLE",
+                        "type": "INTEGER"
+                      },
+                      {
+                        "name": "month",
+                        "fields": [],
+                        "alias": "month",
+                        "fieldName": "month",
+                        "mode": "NULLABLE",
+                        "type": "INTEGER"
+                      },
+                      {
+                        "name": "day",
+                        "fields": [],
+                        "alias": "day",
+                        "fieldName": "day",
+                        "mode": "NULLABLE",
+                        "type": "INTEGER"
+                      }
+                    ],
+                    "alias": "startDate",
+                    "fieldName": "startDate",
+                    "mode": "NULLABLE",
+                    "type": "RECORD"
+                  },
+                  {
+                    "name": "endDate",
+                    "fields": [
+                      {
+                        "name": "year",
+                        "fields": [],
+                        "alias": "year",
+                        "fieldName": "year",
+                        "mode": "NULLABLE",
+                        "type": "INTEGER"
+                      },
+                      {
+                        "name": "month",
+                        "fields": [],
+                        "alias": "month",
+                        "fieldName": "month",
+                        "mode": "NULLABLE",
+                        "type": "INTEGER"
+                      },
+                      {
+                        "name": "day",
+                        "fields": [],
+                        "alias": "day",
+                        "fieldName": "day",
+                        "mode": "NULLABLE",
+                        "type": "INTEGER"
+                      }
+                    ],
+                    "alias": "endDate",
+                    "fieldName": "endDate",
+                    "mode": "NULLABLE",
+                    "type": "RECORD"
+                  }
+                ],
+                "alias": "dateRange",
+                "fieldName": "dateRange",
+                "mode": "NULLABLE",
+                "type": "RECORD"
+              }
+            ],
+            "alias": "flight",
+            "fieldName": "flight",
+            "mode": "NULLABLE",
+            "type": "RECORD"
+          },
+          {
+            "name": "budget",
+            "fields": [
+              {
+                "name": "budgetAllocationType",
+                "fields": [],
+                "alias": "budgetAllocationType",
+                "fieldName": "budgetAllocationType",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "budgetUnit",
+                "fields": [],
+                "alias": "budgetUnit",
+                "fieldName": "budgetUnit",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "maxAmount",
+                "fields": [],
+                "alias": "maxAmount",
+                "fieldName": "maxAmount",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "alias": "budget",
+            "fieldName": "budget",
+            "mode": "NULLABLE",
+            "type": "RECORD"
+          },
+          {
+            "name": "pacing",
+            "fields": [
+              {
+                "name": "pacingPeriod",
+                "fields": [],
+                "alias": "pacingPeriod",
+                "fieldName": "pacingPeriod",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "pacingType",
+                "fields": [],
+                "alias": "pacingType",
+                "fieldName": "pacingType",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "dailyMaxMicros",
+                "fields": [],
+                "alias": "dailyMaxMicros",
+                "fieldName": "dailyMaxMicros",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "alias": "pacing",
+            "fieldName": "pacing",
+            "mode": "NULLABLE",
+            "type": "RECORD"
+          },
+          {
+            "name": "frequencyCap",
+            "fields": [
+              {
+                "name": "timeUnit",
+                "fields": [],
+                "alias": "timeUnit",
+                "fieldName": "timeUnit",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "timeUnitCount",
+                "fields": [],
+                "alias": "timeUnitCount",
+                "fieldName": "timeUnitCount",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "maxImpressions",
+                "fields": [],
+                "alias": "maxImpressions",
+                "fieldName": "maxImpressions",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "unlimited",
+                "fields": [],
+                "alias": "unlimited",
+                "fieldName": "unlimited",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              }
+            ],
+            "alias": "frequencyCap",
+            "fieldName": "frequencyCap",
+            "mode": "NULLABLE",
+            "type": "RECORD"
+          },
+          {
+            "name": "partnerRevenueModel",
+            "fields": [
+              {
+                "name": "markupType",
+                "fields": [],
+                "alias": "markupType",
+                "fieldName": "markupType",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "alias": "partnerRevenueModel",
+            "fieldName": "partnerRevenueModel",
+            "mode": "NULLABLE",
+            "type": "RECORD"
+          },
+          {
+            "name": "conversionCounting",
+            "fields": [
+              {
+                "name": "postViewCountPercentageMillis",
+                "fields": [],
+                "alias": "postViewCountPercentageMillis",
+                "fieldName": "postViewCountPercentageMillis",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "floodlightActivityConfigs",
+                "fields": [
+                  {
+                    "name": "floodlightActivityId",
+                    "fields": [],
+                    "alias": "floodlightActivityId",
+                    "fieldName": "floodlightActivityId",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "postClickLookbackWindowDays",
+                    "fields": [],
+                    "alias": "postClickLookbackWindowDays",
+                    "fieldName": "postClickLookbackWindowDays",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "postViewLookbackWindowDays",
+                    "fields": [],
+                    "alias": "postViewLookbackWindowDays",
+                    "fieldName": "postViewLookbackWindowDays",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  }
+                ],
+                "alias": "floodlightActivityConfigs",
+                "fieldName": "floodlightActivityConfigs",
+                "mode": "REPEATED",
+                "type": "RECORD"
+              }
+            ],
+            "alias": "conversionCounting",
+            "fieldName": "conversionCounting",
+            "mode": "NULLABLE",
+            "type": "RECORD"
+          },
+          {
+            "name": "bidStrategy",
+            "fields": [],
+            "alias": "bidStrategy",
+            "fieldName": "bidStrategy",
+            "mode": "NULLABLE",
+            "type": "RECORD"
+          },
+          {
+            "name": "integrationDetails",
+            "fields": [],
+            "alias": "integrationDetails",
+            "fieldName": "integrationDetails",
+            "mode": "NULLABLE",
+            "type": "RECORD"
+          },
+          {
+            "name": "warningMessages",
+            "fields": [],
+            "alias": "warningMessages",
+            "fieldName": "warningMessages",
+            "mode": "REPEATED",
+            "type": "STRING"
+          },
+          {
+            "name": "reservationType",
+            "fields": [],
+            "alias": "reservationType",
+            "fieldName": "reservationType",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "youtubeAndPartnersSettings",
+            "fields": [
+              {
+                "name": "biddingStrategy",
+                "fields": [
+                  {
+                    "name": "type",
+                    "fields": [],
+                    "alias": "type",
+                    "fieldName": "type",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  }
+                ],
+                "alias": "biddingStrategy",
+                "fieldName": "biddingStrategy",
+                "mode": "NULLABLE",
+                "type": "RECORD"
+              },
+              {
+                "name": "viewFrequencyCap",
+                "fields": [
+                  {
+                    "name": "timeUnit",
+                    "fields": [],
+                    "alias": "timeUnit",
+                    "fieldName": "timeUnit",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "timeUnitCount",
+                    "fields": [],
+                    "alias": "timeUnitCount",
+                    "fieldName": "timeUnitCount",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "maxViews",
+                    "fields": [],
+                    "alias": "maxViews",
+                    "fieldName": "maxViews",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "unlimited",
+                    "fields": [],
+                    "alias": "unlimited",
+                    "fieldName": "unlimited",
+                    "mode": "NULLABLE",
+                    "type": "BOOLEAN"
+                  }
+                ],
+                "alias": "viewFrequencyCap",
+                "fieldName": "viewFrequencyCap",
+                "mode": "NULLABLE",
+                "type": "RECORD"
+              },
+              {
+                "name": "thirdPartyMeasurementSettings",
+                "fields": [],
+                "alias": "thirdPartyMeasurementSettings",
+                "fieldName": "thirdPartyMeasurementSettings",
+                "mode": "NULLABLE",
+                "type": "RECORD"
+              },
+              {
+                "name": "inventorySourceSettings",
+                "fields": [
+                  {
+                    "name": "includeYoutubeVideos",
+                    "fields": [],
+                    "alias": "includeYoutubeVideos",
+                    "fieldName": "includeYoutubeVideos",
+                    "mode": "NULLABLE",
+                    "type": "BOOLEAN"
+                  },
+                  {
+                    "name": "includeYoutubeVideoPartners",
+                    "fields": [],
+                    "alias": "includeYoutubeVideoPartners",
+                    "fieldName": "includeYoutubeVideoPartners",
+                    "mode": "NULLABLE",
+                    "type": "BOOLEAN"
+                  },
+                  {
+                    "name": "includeGoogleTv",
+                    "fields": [],
+                    "alias": "includeGoogleTv",
+                    "fieldName": "includeGoogleTv",
+                    "mode": "NULLABLE",
+                    "type": "BOOLEAN"
+                  }
+                ],
+                "alias": "inventorySourceSettings",
+                "fieldName": "inventorySourceSettings",
+                "mode": "NULLABLE",
+                "type": "RECORD"
+              },
+              {
+                "name": "contentCategory",
+                "fields": [],
+                "alias": "contentCategory",
+                "fieldName": "contentCategory",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "effectiveContentCategory",
+                "fields": [],
+                "alias": "effectiveContentCategory",
+                "fieldName": "effectiveContentCategory",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "alias": "youtubeAndPartnersSettings",
+            "fieldName": "youtubeAndPartnersSettings",
+            "mode": "NULLABLE",
+            "type": "RECORD"
+          }
+        ],
+        "start_date": 1715741286884
+      },
+      "dataset_id": "<YOUR_DATASET_ID>",
+      "sql_dialect": "standard",
+      "auto_detect_datatype_changes": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

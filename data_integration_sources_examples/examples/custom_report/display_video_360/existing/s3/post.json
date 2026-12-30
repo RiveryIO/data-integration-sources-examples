@@ -1,0 +1,122 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "kind": "main_river",
+  "metadata": {
+    "created_at": "2026-10-06T12:01:11.442000Z",
+    "created_by": "Example User",
+    "current_version_id": "<VERSION_ID>",
+    "description": "",
+    "is_deleted": false,
+    "last_activated": null,
+    "last_disabled": null,
+    "last_updated_at": "2026-10-06T12:01:11.442000Z",
+    "last_updated_by": "Example User",
+    "river_status": "active",
+    "suspended": null
+  },
+  "name": "legacy_custom_report_dv360_existing_s3_mcp_v2",
+  "properties": {
+    "properties_type": "source_to_target",
+    "schemas": [],
+    "source": {
+      "additional_settings": {
+        "connection_type": "dv360",
+        "delimiter": ",",
+        "end_date": null,
+        "filter_partner": [
+          {
+            "id": "<YOUR_DV360_PARTNER_ID — provide the partner ID from your DV360 account>",
+            "name": "<YOUR_DV360_PARTNER_NAME — provide the partner display name>"
+          }
+        ],
+        "filters": [],
+        "fz_batched": true,
+        "fz_partition": "d",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "group_by": [
+          "FILTER_ADVERTISER",
+          "FILTER_ADVERTISER_NAME",
+          "FILTER_INSERTION_ORDER",
+          "FILTER_INSERTION_ORDER_STATUS",
+          "FILTER_LINE_ITEM",
+          "FILTER_LINE_ITEM_NAME",
+          "FILTER_LINE_ITEM_STATUS",
+          "FILTER_LINE_ITEM_TYPE",
+          "FILTER_LINE_ITEM_START_DATE",
+          "FILTER_LINE_ITEM_END_DATE",
+          "FILTER_LINE_ITEM_BUDGET",
+          "FILTER_PARTNER"
+        ],
+        "gzipTypeMust": null,
+        "interval_size": 1,
+        "interval_time": "dont_split",
+        "keep_query": false,
+        "last_days": null,
+        "metrics": [
+          "METRIC_IMPRESSIONS"
+        ],
+        "partners_type": "auto",
+        "query": {
+          "id": "<YOUR_ID>",
+          "name": "<YOUR_NAME>"
+        },
+        "quote": "\"",
+        "required_mapping_flag": false,
+        "source_format": "CSV",
+        "start_date": "2026-04-16 07:08:02.445000",
+        "time_period": "date_range",
+        "title": "all_partner",
+        "type": "STANDARD",
+        "utc_offset": 0
+      },
+      "cdc_settings": null,
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "name": "display_video_360",
+      "run_type": "existing"
+    },
+    "target": {
+      "bucket_name": "<YOUR_BUCKET_NAME>",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "convert_file_type": null,
+      "fz_loading_mode": "auto-period",
+      "name": "s3",
+      "partitioned_kind": "by_day",
+      "path": "<YOUR_PATH>",
+      "single_table_settings": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": "0 0/1 1/1 * *",
+      "is_enabled": false
+    }
+  ],
+  "settings": {
+    "notification": {
+      "failure": {
+        "email": "{DEFAULT_EMAIL_GROUP}",
+        "execution_time_limit_seconds": null,
+        "is_enabled": false
+      },
+      "run_threshold": {
+        "email": "{DEFAULT_EMAIL_GROUP}",
+        "execution_time_limit_seconds": 0,
+        "is_enabled": false
+      },
+      "warning": {
+        "email": "{DEFAULT_EMAIL_GROUP}",
+        "execution_time_limit_seconds": null,
+        "is_enabled": false
+      }
+    },
+    "run_timeout_seconds": null,
+    "schedule_retry_config": null
+  },
+  "type": "source_to_target"
+}

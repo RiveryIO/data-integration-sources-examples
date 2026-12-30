@@ -1,0 +1,403 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "Facebook Ads - [Adset Dimension]_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2023-08-13T12:58:09.472000Z",
+    "last_updated_at": "2026-12-29T12:23:33.728000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "facebook_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "ad_account_type": "ad_accounts_ids",
+        "is_ignore_exceptions": false,
+        "utc_offset": 0,
+        "ad_accounts_ac": [
+          "<AD_ACCOUNTS_AC — leave ad_accounts_ac empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular ad_accounts_ac(s).>"
+        ],
+        "connection_type": "fb",
+        "interval_time": "daily",
+        "fz_partition": "d",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "auto_complete": false,
+        "gzipTypeMust": null,
+        "start_date": null,
+        "report_columns": [
+          "id",
+          "campaign_id",
+          "account_id",
+          "name",
+          "start_time",
+          "end_time",
+          "bid_strategy",
+          "daily_budget",
+          "budget_remaining",
+          "status",
+          "adlabels",
+          "effective_status",
+          "created_time",
+          "destination_type"
+        ],
+        "extract_method": "all",
+        "data_level": "ad_account",
+        "end_date": null,
+        "quote": "\"",
+        "required_mapping_flag": false,
+        "campaigns_type": "campaigns_ids",
+        "fz_batched": true,
+        "time_resolution": "daily",
+        "report": "adsets",
+        "time_period": "date_range",
+        "unified_attribution_setting_level": "",
+        "ads_type": "ads_ids",
+        "undefined": "daily",
+        "adsets_type": "adsets_ids",
+        "delimiter": ",",
+        "keep_deleted_records": false,
+        "ad_accounts_ids": [
+          "<AD_ACCOUNTS_IDS — leave ad_accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular ad_accounts_ids(s).>"
+        ]
+      }
+    },
+    "target": {
+      "name": "postgres_rds",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "_destination_type",
+            "type": "VARCHAR",
+            "alias": "_destination_type",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "_destination_type",
+            "id": "_destination_type"
+          },
+          {
+            "name": "_status",
+            "type": "VARCHAR",
+            "alias": "_status",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "_status",
+            "id": "_status"
+          },
+          {
+            "name": "_start_time",
+            "type": "TIMESTAMP",
+            "alias": "_start_time",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "_start_time",
+            "id": "_start_time"
+          },
+          {
+            "name": "_account_id",
+            "type": "BIGINT",
+            "alias": "_account_id",
+            "mode": "NULLABLE",
+            "is_key": true,
+            "fields": [],
+            "fieldName": "_account_id",
+            "id": "_account_id"
+          },
+          {
+            "name": "_campaign_id",
+            "type": "BIGINT",
+            "alias": "_campaign_id",
+            "mode": "NULLABLE",
+            "is_key": true,
+            "fields": [],
+            "fieldName": "_campaign_id",
+            "id": "_campaign_id"
+          },
+          {
+            "name": "_budget_remaining",
+            "type": "VARCHAR",
+            "alias": "_budget_remaining",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "_budget_remaining",
+            "id": "_budget_remaining"
+          },
+          {
+            "name": "_effective_status",
+            "type": "VARCHAR",
+            "alias": "_effective_status",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "_effective_status",
+            "id": "_effective_status"
+          },
+          {
+            "name": "_created_time",
+            "type": "TIMESTAMP",
+            "alias": "_created_time",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "_created_time",
+            "id": "_created_time"
+          },
+          {
+            "name": "_adset_id",
+            "type": "BIGINT",
+            "alias": "_adset_id",
+            "mode": "NULLABLE",
+            "is_key": true,
+            "fields": [],
+            "fieldName": "_adset_id",
+            "id": "_adset_id"
+          },
+          {
+            "name": "_adset_name",
+            "type": "VARCHAR",
+            "alias": "_adset_name",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "_adset_name",
+            "id": "_adset_name"
+          },
+          {
+            "name": "_daily_budget",
+            "type": "VARCHAR",
+            "alias": "_daily_budget",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "_daily_budget",
+            "id": "_daily_budget"
+          },
+          {
+            "name": "_bid_strategy",
+            "type": "VARCHAR",
+            "alias": "_bid_strategy",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "_bid_strategy",
+            "id": "_bid_strategy"
+          },
+          {
+            "name": "_end_time",
+            "type": "TIMESTAMP",
+            "alias": "_end_time",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "_end_time",
+            "id": "_end_time"
+          }
+        ],
+        "sql_dialect": null,
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "merge",
+      "merge_method": "delete_insert",
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "allow_quoted_new_line": true,
+        "header": 1,
+        "max_bad_records": 0,
+        "recreate_keys": false,
+        "compression": false,
+        "analyze_tables": true,
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1719203837378,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "name": "_destination_type",
+            "fields": [],
+            "alias": "_destination_type",
+            "length": 16,
+            "fieldName": "_destination_type",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "_status",
+            "fields": [],
+            "alias": "_status",
+            "length": 8,
+            "fieldName": "_status",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "_start_time",
+            "fields": [],
+            "alias": "_start_time",
+            "length": 32,
+            "fieldName": "_start_time",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "_account_id",
+            "fields": [],
+            "alias": "_account_id",
+            "length": 16,
+            "fieldName": "_account_id",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "_campaign_id",
+            "fields": [],
+            "alias": "_campaign_id",
+            "length": 32,
+            "fieldName": "_campaign_id",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "_budget_remaining",
+            "fields": [],
+            "alias": "_budget_remaining",
+            "length": 8,
+            "fieldName": "_budget_remaining",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "_effective_status",
+            "fields": [],
+            "alias": "_effective_status",
+            "length": 16,
+            "fieldName": "_effective_status",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "_created_time",
+            "fields": [],
+            "alias": "_created_time",
+            "length": 32,
+            "fieldName": "_created_time",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "_adset_id",
+            "fields": [],
+            "alias": "_adset_id",
+            "length": 32,
+            "fieldName": "_adset_id",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "_adset_name",
+            "fields": [],
+            "alias": "_adset_name",
+            "length": 64,
+            "fieldName": "_adset_name",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "_daily_budget",
+            "fields": [],
+            "alias": "_daily_budget",
+            "length": 8,
+            "fieldName": "_daily_budget",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "_bid_strategy",
+            "fields": [],
+            "alias": "_bid_strategy",
+            "length": 32,
+            "fieldName": "_bid_strategy",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "_end_time",
+            "fields": [],
+            "alias": "_end_time",
+            "length": 32,
+            "fieldName": "_end_time",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          }
+        ]
+      },
+      "schema_name": "<YOUR_SCHEMA_NAME>",
+      "analyze_table": true
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

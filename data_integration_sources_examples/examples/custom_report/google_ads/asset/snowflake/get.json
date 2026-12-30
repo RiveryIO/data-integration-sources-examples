@@ -1,0 +1,365 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "google_ads_v2_asset_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:29:33.849000Z",
+    "last_updated_at": "2026-12-29T12:29:33.849000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "google_ads_connection_copied",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "google_ads",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "report_field_list": [
+          {
+            "category": "ATTRIBUTE",
+            "selectableWith": [],
+            "type": "INT64",
+            "name": "asset.id",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "asset.image_asset.full_size.height_pixels",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "asset.image_asset.full_size.width_pixels",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.image_asset.full_size.url",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.name",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset.text_asset.text",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "asset.type",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "customer.id",
+            "parent": "customer"
+          }
+        ],
+        "accounts_manual": true,
+        "required_mapping_flag": false,
+        "extract_method": "all",
+        "filters": [],
+        "report": "asset",
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ]
+      }
+    },
+    "target": {
+      "name": "snowflake",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "snowflake_target_connection_copied",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "asset_id",
+            "type": "INTEGER",
+            "alias": "asset_id",
+            "is_key": true,
+            "fieldName": "asset_id",
+            "fields": [],
+            "id": "asset_id"
+          },
+          {
+            "name": "asset_imageAsset_fullSize_heightPixels",
+            "type": "INTEGER",
+            "alias": "asset_imageAsset_fullSize_heightPixels",
+            "fieldName": "asset_imageAsset_fullSize_heightPixels",
+            "fields": [],
+            "id": "asset_imageAsset_fullSize_heightPixels"
+          },
+          {
+            "name": "asset_imageAsset_fullSize_url",
+            "type": "STRING",
+            "alias": "asset_imageAsset_fullSize_url",
+            "fieldName": "asset_imageAsset_fullSize_url",
+            "fields": [],
+            "id": "asset_imageAsset_fullSize_url"
+          },
+          {
+            "name": "asset_imageAsset_fullSize_widthPixels",
+            "type": "INTEGER",
+            "alias": "asset_imageAsset_fullSize_widthPixels",
+            "fieldName": "asset_imageAsset_fullSize_widthPixels",
+            "fields": [],
+            "id": "asset_imageAsset_fullSize_widthPixels"
+          },
+          {
+            "name": "asset_name",
+            "type": "STRING",
+            "alias": "asset_name",
+            "fieldName": "asset_name",
+            "fields": [],
+            "id": "asset_name"
+          },
+          {
+            "name": "asset_textAsset_text",
+            "type": "STRING",
+            "alias": "asset_textAsset_text",
+            "fieldName": "asset_textAsset_text",
+            "fields": [],
+            "id": "asset_textAsset_text"
+          },
+          {
+            "name": "asset_type",
+            "type": "STRING",
+            "alias": "asset_type",
+            "fieldName": "asset_type",
+            "fields": [],
+            "id": "asset_type"
+          },
+          {
+            "name": "customer_descriptiveName",
+            "type": "STRING",
+            "alias": "customer_descriptiveName",
+            "fieldName": "customer_descriptiveName",
+            "fields": [],
+            "id": "customer_descriptiveName"
+          },
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "alias": "customer_id",
+            "is_key": true,
+            "fieldName": "customer_id",
+            "fields": [],
+            "id": "customer_id"
+          }
+        ],
+        "sql_dialect": null,
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "use_rivery_metadata": false,
+        "number_of_errors_allowed": 0,
+        "allow_jagged_rows": true,
+        "strip_outer_array": true,
+        "skip_loaded_files": false,
+        "header": 1,
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1582578412636,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "source_name": "asset_id",
+            "name": "asset_id",
+            "fields": [],
+            "alias": "asset_id",
+            "length": 64,
+            "fieldName": "asset_id",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "asset_image_asset_full_size_height_pixels",
+            "name": "asset_imageAsset_fullSize_heightPixels",
+            "fields": [],
+            "alias": "asset_imageAsset_fullSize_heightPixels",
+            "length": 64,
+            "fieldName": "asset_imageAsset_fullSize_heightPixels",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "asset_image_asset_full_size_url",
+            "name": "asset_imageAsset_fullSize_url",
+            "fields": [],
+            "alias": "asset_imageAsset_fullSize_url",
+            "length": 2147483647,
+            "fieldName": "asset_imageAsset_fullSize_url",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_image_asset_full_size_width_pixels",
+            "name": "asset_imageAsset_fullSize_widthPixels",
+            "fields": [],
+            "alias": "asset_imageAsset_fullSize_widthPixels",
+            "length": 64,
+            "fieldName": "asset_imageAsset_fullSize_widthPixels",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "asset_name",
+            "name": "asset_name",
+            "fields": [],
+            "alias": "asset_name",
+            "length": 2147483647,
+            "fieldName": "asset_name",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_text_asset_text",
+            "name": "asset_textAsset_text",
+            "fields": [],
+            "alias": "asset_textAsset_text",
+            "length": 2147483647,
+            "fieldName": "asset_textAsset_text",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "asset_type",
+            "name": "asset_type",
+            "fields": [],
+            "alias": "asset_type",
+            "length": 2147483647,
+            "fieldName": "asset_type",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "customer_descriptive_name",
+            "name": "customer_descriptiveName",
+            "fields": [],
+            "alias": "customer_descriptiveName",
+            "length": 2147483647,
+            "fieldName": "customer_descriptiveName",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "customer_id",
+            "name": "customer_id",
+            "fields": [],
+            "alias": "customer_id",
+            "length": 64,
+            "fieldName": "customer_id",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          }
+        ],
+        "connection_type": "snowflake"
+      },
+      "database_name": "<YOUR_DATABASE_NAME>",
+      "schema_name": "<YOUR_SCHEMA_NAME>"
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

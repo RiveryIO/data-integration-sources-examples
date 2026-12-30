@@ -1,0 +1,1417 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "ods_google_ads_ad_bbae_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-30T08:19:57.645000Z",
+    "last_updated_at": "2026-12-30T08:19:57.645000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "google_ads_connection_copied",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "google_ads",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "accounts": [],
+        "filters": [],
+        "interval_time": "daily",
+        "last_days": 30,
+        "interval_size": 1,
+        "start_date": "2022-01-19 19:50:39.302000",
+        "utc_offset": 0,
+        "extract_method": "increment",
+        "accounts_manual": true,
+        "required_mapping_flag": false,
+        "report": "ad_group_ad",
+        "time_period": "date_range",
+        "report_field_list": [
+          {
+            "category": "SEGMENT",
+            "parent": "segments",
+            "type": "DATE",
+            "name": "segments.date",
+            "selectableWith": [
+              "ad_group",
+              "ad_group_ad",
+              "ad_group_ad_asset_view",
+              "ad_group_audience_view",
+              "ad_schedule_view",
+              "age_range_view",
+              "bidding_strategy",
+              "campaign",
+              "campaign_audience_view",
+              "campaign_budget",
+              "click_view",
+              "customer",
+              "detail_placement_view",
+              "display_keyword_view",
+              "distance_view",
+              "dynamic_search_ads_search_term_view",
+              "expanded_landing_page_view",
+              "extension_feed_item",
+              "feed_item",
+              "feed_placeholder_view",
+              "gender_view",
+              "geographic_view",
+              "group_placement_view",
+              "hotel_group_view",
+              "hotel_performance_view",
+              "income_range_view",
+              "keyword_view",
+              "landing_page_view",
+              "location_view",
+              "managed_placement_view",
+              "metrics.absolute_top_impression_percentage",
+              "metrics.active_view_cpm",
+              "metrics.active_view_ctr",
+              "metrics.active_view_impressions",
+              "metrics.active_view_measurability",
+              "metrics.active_view_measurable_cost_micros",
+              "metrics.active_view_measurable_impressions",
+              "metrics.active_view_viewability",
+              "metrics.all_conversions",
+              "metrics.all_conversions_from_click_to_call",
+              "metrics.all_conversions_from_directions",
+              "metrics.all_conversions_from_interactions_rate",
+              "metrics.all_conversions_from_interactions_value_per_interaction",
+              "metrics.all_conversions_from_menu",
+              "metrics.all_conversions_from_order",
+              "metrics.all_conversions_from_other_engagement",
+              "metrics.all_conversions_from_store_visit",
+              "metrics.all_conversions_from_store_website",
+              "metrics.all_conversions_value",
+              "metrics.all_conversions_value_per_cost",
+              "metrics.average_cost",
+              "metrics.average_cpc",
+              "metrics.average_cpe",
+              "metrics.average_cpm",
+              "metrics.average_cpv",
+              "metrics.average_page_views",
+              "metrics.average_time_on_site",
+              "metrics.benchmark_average_max_cpc",
+              "metrics.benchmark_ctr",
+              "metrics.bounce_rate",
+              "metrics.clicks",
+              "metrics.combined_clicks",
+              "metrics.combined_clicks_per_query",
+              "metrics.combined_queries",
+              "metrics.content_budget_lost_impression_share",
+              "metrics.content_impression_share",
+              "metrics.content_rank_lost_impression_share",
+              "metrics.conversions",
+              "metrics.conversions_from_interactions_rate",
+              "metrics.conversions_from_interactions_value_per_interaction",
+              "metrics.conversions_value",
+              "metrics.conversions_value_per_cost",
+              "metrics.cost_micros",
+              "metrics.cost_per_all_conversions",
+              "metrics.cost_per_conversion",
+              "metrics.cost_per_current_model_attributed_conversion",
+              "metrics.cross_device_conversions",
+              "metrics.ctr",
+              "metrics.current_model_attributed_conversions",
+              "metrics.current_model_attributed_conversions_from_interactions_rate",
+              "metrics.current_model_attributed_conversions_from_interactions_value_per_interaction",
+              "metrics.current_model_attributed_conversions_value",
+              "metrics.current_model_attributed_conversions_value_per_cost",
+              "metrics.engagement_rate",
+              "metrics.engagements",
+              "metrics.gmail_forwards",
+              "metrics.gmail_saves",
+              "metrics.gmail_secondary_clicks",
+              "metrics.historical_creative_quality_score",
+              "metrics.historical_landing_page_quality_score",
+              "metrics.historical_quality_score",
+              "metrics.historical_search_predicted_ctr",
+              "metrics.hotel_average_lead_value_micros",
+              "metrics.hotel_eligible_impressions",
+              "metrics.hotel_price_difference_percentage",
+              "metrics.impressions",
+              "metrics.interaction_event_types",
+              "metrics.interaction_rate",
+              "metrics.interactions",
+              "metrics.invalid_click_rate",
+              "metrics.invalid_clicks",
+              "metrics.message_chat_rate",
+              "metrics.message_chats",
+              "metrics.message_impressions",
+              "metrics.mobile_friendly_clicks_percentage",
+              "metrics.organic_clicks",
+              "metrics.organic_clicks_per_query",
+              "metrics.organic_impressions",
+              "metrics.organic_impressions_per_query",
+              "metrics.organic_queries",
+              "metrics.percent_new_visitors",
+              "metrics.phone_calls",
+              "metrics.phone_impressions",
+              "metrics.phone_through_rate",
+              "metrics.relative_ctr",
+              "metrics.search_absolute_top_impression_share",
+              "metrics.search_budget_lost_absolute_top_impression_share",
+              "metrics.search_budget_lost_impression_share",
+              "metrics.search_budget_lost_top_impression_share",
+              "metrics.search_click_share",
+              "metrics.search_exact_match_impression_share",
+              "metrics.search_impression_share",
+              "metrics.search_rank_lost_absolute_top_impression_share",
+              "metrics.search_rank_lost_impression_share",
+              "metrics.search_rank_lost_top_impression_share",
+              "metrics.search_top_impression_share",
+              "metrics.speed_score",
+              "metrics.top_impression_percentage",
+              "metrics.valid_accelerated_mobile_pages_clicks_percentage",
+              "metrics.value_per_all_conversions",
+              "metrics.value_per_conversion",
+              "metrics.value_per_current_model_attributed_conversion",
+              "metrics.video_quartile_100_rate",
+              "metrics.video_quartile_25_rate",
+              "metrics.video_quartile_50_rate",
+              "metrics.video_quartile_75_rate",
+              "metrics.video_view_rate",
+              "metrics.video_views",
+              "metrics.view_through_conversions",
+              "paid_organic_search_term_view",
+              "parental_status_view",
+              "product_group_view",
+              "search_term_view",
+              "segments.ad_network_type",
+              "segments.click_type",
+              "segments.conversion_action",
+              "segments.conversion_action_category",
+              "segments.conversion_action_name",
+              "segments.conversion_adjustment",
+              "segments.conversion_attribution_event_type",
+              "segments.conversion_lag_bucket",
+              "segments.conversion_or_adjustment_lag_bucket",
+              "segments.day_of_week",
+              "segments.device",
+              "segments.external_conversion_source",
+              "segments.geo_target_airport",
+              "segments.geo_target_canton",
+              "segments.geo_target_city",
+              "segments.geo_target_country",
+              "segments.geo_target_county",
+              "segments.geo_target_district",
+              "segments.geo_target_metro",
+              "segments.geo_target_most_specific_location",
+              "segments.geo_target_postal_code",
+              "segments.geo_target_province",
+              "segments.geo_target_region",
+              "segments.geo_target_state",
+              "segments.hotel_booking_window_days",
+              "segments.hotel_center_id",
+              "segments.hotel_check_in_date",
+              "segments.hotel_check_in_day_of_week",
+              "segments.hotel_city",
+              "segments.hotel_class",
+              "segments.hotel_country",
+              "segments.hotel_date_selection_type",
+              "segments.hotel_length_of_stay",
+              "segments.hotel_price_bucket",
+              "segments.hotel_rate_rule_id",
+              "segments.hotel_rate_type",
+              "segments.hotel_state",
+              "segments.hour",
+              "segments.interaction_on_this_extension",
+              "segments.keyword.ad_group_criterion",
+              "segments.keyword.info.match_type",
+              "segments.keyword.info.text",
+              "segments.month",
+              "segments.month_of_year",
+              "segments.partner_hotel_id",
+              "segments.placeholder_type",
+              "segments.product_aggregator_id",
+              "segments.product_bidding_category_level1",
+              "segments.product_bidding_category_level2",
+              "segments.product_bidding_category_level3",
+              "segments.product_bidding_category_level4",
+              "segments.product_bidding_category_level5",
+              "segments.product_brand",
+              "segments.product_channel",
+              "segments.product_channel_exclusivity",
+              "segments.product_condition",
+              "segments.product_country",
+              "segments.product_custom_attribute0",
+              "segments.product_custom_attribute1",
+              "segments.product_custom_attribute2",
+              "segments.product_custom_attribute3",
+              "segments.product_custom_attribute4",
+              "segments.product_item_id",
+              "segments.product_language",
+              "segments.product_merchant_id",
+              "segments.product_store_id",
+              "segments.product_title",
+              "segments.product_type_l1",
+              "segments.product_type_l2",
+              "segments.product_type_l3",
+              "segments.product_type_l4",
+              "segments.product_type_l5",
+              "segments.quarter",
+              "segments.search_engine_results_page_type",
+              "segments.search_term_match_type",
+              "segments.slot",
+              "segments.webpage",
+              "segments.week",
+              "segments.year",
+              "shopping_performance_view",
+              "topic_view",
+              "user_location_view",
+              "video"
+            ]
+          },
+          {
+            "category": "SEGMENT",
+            "type": "ENUM",
+            "name": "segments.ad_network_type",
+            "parent": "segments"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "ad_group_ad.ad.type",
+            "parent": "ad_group_ad"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "ad_group_ad.status",
+            "parent": "ad_group_ad"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "ad_group_ad.ad.id",
+            "parent": "ad_group_ad"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "ad_group_ad.ad.name",
+            "parent": "ad_group_ad"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "ad_group.id",
+            "parent": "ad_group"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "ad_group.resource_name",
+            "parent": "ad_group"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "ad_group_ad.resource_name",
+            "parent": "ad_group_ad"
+          },
+          {
+            "category": "METRIC",
+            "type": "INT64",
+            "name": "metrics.cost_micros",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "INT64",
+            "name": "metrics.impressions",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "INT64",
+            "name": "metrics.clicks",
+            "parent": "metrics"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "campaign.advertising_channel_type",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "campaign.advertising_channel_sub_type",
+            "parent": "campaign"
+          },
+          {
+            "category": "METRIC",
+            "type": "INT64",
+            "name": "metrics.video_trueview_views",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "INT64",
+            "name": "metrics.gmail_secondary_clicks",
+            "parent": "metrics"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "customer.currency_code",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "customer.descriptive_name",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "customer.time_zone",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "campaign.id",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "campaign.name",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "campaign.status",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "ad_group.name",
+            "parent": "ad_group"
+          },
+          {
+            "category": "METRIC",
+            "type": "DOUBLE",
+            "name": "metrics.conversions",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "DOUBLE",
+            "name": "metrics.all_conversions",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "DOUBLE",
+            "name": "metrics.all_conversions_value",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "INT64",
+            "name": "metrics.view_through_conversions",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "DOUBLE",
+            "name": "metrics.video_quartile_p25_rate",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "DOUBLE",
+            "name": "metrics.video_quartile_p50_rate",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "DOUBLE",
+            "name": "metrics.video_quartile_p75_rate",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "DOUBLE",
+            "name": "metrics.video_quartile_p100_rate",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "DOUBLE",
+            "name": "metrics.current_model_attributed_conversions_value",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "INT64",
+            "name": "metrics.interactions",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "INT64",
+            "name": "metrics.active_view_impressions",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "INT64",
+            "name": "metrics.active_view_measurable_impressions",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "DOUBLE",
+            "name": "metrics.top_impression_percentage",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "DOUBLE",
+            "name": "metrics.engagement_rate",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "INT64",
+            "name": "metrics.engagements",
+            "parent": "metrics"
+          }
+        ],
+        "increment_field": "segments.date",
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ]
+      }
+    },
+    "target": {
+      "name": "bigquery",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "adGroupAd_ad_id",
+            "type": "INTEGER",
+            "alias": "adGroupAd_ad_id",
+            "is_key": true,
+            "fields": [],
+            "id": "adGroupAd_ad_id",
+            "fieldName": "adGroupAd_ad_id"
+          },
+          {
+            "name": "adGroupAd_ad_name",
+            "type": "STRING",
+            "alias": "adGroupAd_ad_name",
+            "fields": [],
+            "id": "adGroupAd_ad_name",
+            "fieldName": "adGroupAd_ad_name"
+          },
+          {
+            "name": "adGroupAd_ad_type",
+            "type": "STRING",
+            "alias": "adGroupAd_ad_type",
+            "fields": [],
+            "id": "adGroupAd_ad_type",
+            "fieldName": "adGroupAd_ad_type"
+          },
+          {
+            "name": "adGroupAd_resourceName",
+            "type": "STRING",
+            "alias": "adGroupAd_resourceName",
+            "fields": [],
+            "id": "adGroupAd_resourceName",
+            "fieldName": "adGroupAd_resourceName"
+          },
+          {
+            "name": "adGroupAd_status",
+            "type": "STRING",
+            "alias": "adGroupAd_status",
+            "fields": [],
+            "id": "adGroupAd_status",
+            "fieldName": "adGroupAd_status"
+          },
+          {
+            "name": "adGroup_id",
+            "type": "INTEGER",
+            "alias": "adGroup_id",
+            "fields": [],
+            "id": "adGroup_id",
+            "fieldName": "adGroup_id"
+          },
+          {
+            "name": "adGroup_resourceName",
+            "type": "STRING",
+            "alias": "adGroup_resourceName",
+            "fields": [],
+            "id": "adGroup_resourceName",
+            "fieldName": "adGroup_resourceName"
+          },
+          {
+            "name": "campaign_advertisingChannelSubType",
+            "type": "STRING",
+            "alias": "campaign_advertisingChannelSubType",
+            "fields": [],
+            "id": "campaign_advertisingChannelSubType",
+            "fieldName": "campaign_advertisingChannelSubType"
+          },
+          {
+            "name": "campaign_advertisingChannelType",
+            "type": "STRING",
+            "alias": "campaign_advertisingChannelType",
+            "fields": [],
+            "id": "campaign_advertisingChannelType",
+            "fieldName": "campaign_advertisingChannelType"
+          },
+          {
+            "name": "customer_descriptiveName",
+            "type": "STRING",
+            "alias": "customer_descriptiveName",
+            "fields": [],
+            "id": "customer_descriptiveName",
+            "fieldName": "customer_descriptiveName"
+          },
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "alias": "customer_id",
+            "fields": [],
+            "id": "customer_id",
+            "fieldName": "customer_id"
+          },
+          {
+            "name": "metrics_averagePageViews",
+            "type": "FLOAT",
+            "alias": "metrics_averagePageViews",
+            "fields": [],
+            "id": "metrics_averagePageViews",
+            "fieldName": "metrics_averagePageViews"
+          },
+          {
+            "name": "metrics_clicks",
+            "type": "INTEGER",
+            "alias": "metrics_clicks",
+            "fields": [],
+            "id": "metrics_clicks",
+            "fieldName": "metrics_clicks"
+          },
+          {
+            "name": "metrics_costMicros",
+            "type": "INTEGER",
+            "alias": "metrics_costMicros",
+            "fields": [],
+            "id": "metrics_costMicros",
+            "fieldName": "metrics_costMicros"
+          },
+          {
+            "name": "metrics_gmailSecondaryClicks",
+            "type": "INTEGER",
+            "alias": "metrics_gmailSecondaryClicks",
+            "fields": [],
+            "id": "metrics_gmailSecondaryClicks",
+            "fieldName": "metrics_gmailSecondaryClicks"
+          },
+          {
+            "name": "metrics_impressions",
+            "type": "INTEGER",
+            "alias": "metrics_impressions",
+            "fields": [],
+            "id": "metrics_impressions",
+            "fieldName": "metrics_impressions"
+          },
+          {
+            "name": "metrics_videoViews",
+            "type": "INTEGER",
+            "alias": "metrics_videoViews",
+            "fields": [],
+            "id": "metrics_videoViews",
+            "fieldName": "metrics_videoViews"
+          },
+          {
+            "name": "segments_adNetworkType",
+            "type": "STRING",
+            "alias": "segments_adNetworkType",
+            "fields": [],
+            "id": "segments_adNetworkType",
+            "fieldName": "segments_adNetworkType"
+          },
+          {
+            "name": "segments_date",
+            "type": "DATE",
+            "alias": "segments_date",
+            "is_key": true,
+            "fields": [],
+            "id": "segments_date",
+            "fieldName": "segments_date"
+          },
+          {
+            "name": "segments_keyword_adGroupCriterion",
+            "type": "STRING",
+            "alias": "segments_keyword_adGroupCriterion",
+            "expression": "''",
+            "fields": [],
+            "id": "segments_keyword_adGroupCriterion",
+            "fieldName": ""
+          },
+          {
+            "name": "segments_keyword_info_matchType",
+            "type": "STRING",
+            "alias": "segments_keyword_info_matchType",
+            "expression": "''",
+            "fields": [],
+            "id": "segments_keyword_info_matchType",
+            "fieldName": ""
+          },
+          {
+            "name": "segments_keyword_info_text",
+            "type": "STRING",
+            "alias": "segments_keyword_info_text",
+            "expression": "''",
+            "fields": [],
+            "id": "segments_keyword_info_text",
+            "fieldName": ""
+          },
+          {
+            "name": "adGroup_name",
+            "type": "STRING",
+            "alias": "adGroup_name",
+            "fields": [],
+            "id": "adGroup_name",
+            "fieldName": "adGroup_name"
+          },
+          {
+            "name": "campaign_id",
+            "type": "INTEGER",
+            "alias": "campaign_id",
+            "fields": [],
+            "id": "campaign_id",
+            "fieldName": "campaign_id"
+          },
+          {
+            "name": "campaign_name",
+            "type": "STRING",
+            "alias": "campaign_name",
+            "fields": [],
+            "id": "campaign_name",
+            "fieldName": "campaign_name"
+          },
+          {
+            "name": "campaign_status",
+            "type": "STRING",
+            "alias": "campaign_status",
+            "fields": [],
+            "id": "campaign_status",
+            "fieldName": "campaign_status"
+          },
+          {
+            "name": "customer_currencyCode",
+            "type": "STRING",
+            "alias": "customer_currencyCode",
+            "fields": [],
+            "id": "customer_currencyCode",
+            "fieldName": "customer_currencyCode"
+          },
+          {
+            "name": "customer_timeZone",
+            "type": "STRING",
+            "alias": "customer_timeZone",
+            "fields": [],
+            "id": "customer_timeZone",
+            "fieldName": "customer_timeZone"
+          },
+          {
+            "name": "metrics_activeViewImpressions",
+            "type": "INTEGER",
+            "alias": "metrics_activeViewImpressions",
+            "fields": [],
+            "id": "metrics_activeViewImpressions",
+            "fieldName": "metrics_activeViewImpressions"
+          },
+          {
+            "name": "metrics_activeViewMeasurableImpressions",
+            "type": "INTEGER",
+            "alias": "metrics_activeViewMeasurableImpressions",
+            "fields": [],
+            "id": "metrics_activeViewMeasurableImpressions",
+            "fieldName": "metrics_activeViewMeasurableImpressions"
+          },
+          {
+            "name": "metrics_allConversions",
+            "type": "FLOAT",
+            "alias": "metrics_allConversions",
+            "fields": [],
+            "id": "metrics_allConversions",
+            "fieldName": "metrics_allConversions"
+          },
+          {
+            "name": "metrics_allConversionsValue",
+            "type": "FLOAT",
+            "alias": "metrics_allConversionsValue",
+            "fields": [],
+            "id": "metrics_allConversionsValue",
+            "fieldName": "metrics_allConversionsValue"
+          },
+          {
+            "name": "metrics_conversions",
+            "type": "FLOAT",
+            "alias": "metrics_conversions",
+            "fields": [],
+            "id": "metrics_conversions",
+            "fieldName": "metrics_conversions"
+          },
+          {
+            "name": "metrics_currentModelAttributedConversionsValue",
+            "type": "FLOAT",
+            "alias": "metrics_currentModelAttributedConversionsValue",
+            "fields": [],
+            "id": "metrics_currentModelAttributedConversionsValue",
+            "fieldName": "metrics_currentModelAttributedConversionsValue"
+          },
+          {
+            "name": "metrics_engagementRate",
+            "type": "FLOAT",
+            "alias": "metrics_engagementRate",
+            "fields": [],
+            "id": "metrics_engagementRate",
+            "fieldName": "metrics_engagementRate"
+          },
+          {
+            "name": "metrics_engagements",
+            "type": "INTEGER",
+            "alias": "metrics_engagements",
+            "fields": [],
+            "id": "metrics_engagements",
+            "fieldName": "metrics_engagements"
+          },
+          {
+            "name": "metrics_interactions",
+            "type": "INTEGER",
+            "alias": "metrics_interactions",
+            "fields": [],
+            "id": "metrics_interactions",
+            "fieldName": "metrics_interactions"
+          },
+          {
+            "name": "metrics_topImpressionPercentage",
+            "type": "FLOAT",
+            "alias": "metrics_topImpressionPercentage",
+            "fields": [],
+            "id": "metrics_topImpressionPercentage",
+            "fieldName": "metrics_topImpressionPercentage"
+          },
+          {
+            "name": "metrics_videoQuartileP100Rate",
+            "type": "FLOAT",
+            "alias": "metrics_videoQuartileP100Rate",
+            "fields": [],
+            "id": "metrics_videoQuartileP100Rate",
+            "fieldName": "metrics_videoQuartileP100Rate"
+          },
+          {
+            "name": "metrics_videoQuartileP25Rate",
+            "type": "FLOAT",
+            "alias": "metrics_videoQuartileP25Rate",
+            "fields": [],
+            "id": "metrics_videoQuartileP25Rate",
+            "fieldName": "metrics_videoQuartileP25Rate"
+          },
+          {
+            "name": "metrics_videoQuartileP50Rate",
+            "type": "FLOAT",
+            "alias": "metrics_videoQuartileP50Rate",
+            "fields": [],
+            "id": "metrics_videoQuartileP50Rate",
+            "fieldName": "metrics_videoQuartileP50Rate"
+          },
+          {
+            "name": "metrics_videoQuartileP75Rate",
+            "type": "FLOAT",
+            "alias": "metrics_videoQuartileP75Rate",
+            "fields": [],
+            "id": "metrics_videoQuartileP75Rate",
+            "fieldName": "metrics_videoQuartileP75Rate"
+          },
+          {
+            "name": "metrics_viewThroughConversions",
+            "type": "INTEGER",
+            "alias": "metrics_viewThroughConversions",
+            "fields": [],
+            "id": "metrics_viewThroughConversions",
+            "fieldName": "metrics_viewThroughConversions"
+          }
+        ],
+        "sql_dialect": "legacy",
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "use_rivery_metadata": false,
+        "number_of_errors_allowed": 0,
+        "allow_jagged_rows": true,
+        "header": 1,
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1642621922969,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "source_name": "ad_group_ad_ad_id",
+            "name": "adGroupAd_ad_id",
+            "fields": [],
+            "alias": "adGroupAd_ad_id",
+            "length": 64,
+            "fieldName": "adGroupAd_ad_id",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "ad_group_ad_ad_name",
+            "name": "adGroupAd_ad_name",
+            "fields": [],
+            "alias": "adGroupAd_ad_name",
+            "length": 2147483647,
+            "fieldName": "adGroupAd_ad_name",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "ad_group_ad_ad_type",
+            "name": "adGroupAd_ad_type",
+            "fields": [],
+            "alias": "adGroupAd_ad_type",
+            "length": 2147483647,
+            "fieldName": "adGroupAd_ad_type",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "ad_group_ad_resource_name",
+            "name": "adGroupAd_resourceName",
+            "fields": [],
+            "alias": "adGroupAd_resourceName",
+            "length": 2147483647,
+            "fieldName": "adGroupAd_resourceName",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "ad_group_ad_status",
+            "name": "adGroupAd_status",
+            "fields": [],
+            "alias": "adGroupAd_status",
+            "length": 2147483647,
+            "fieldName": "adGroupAd_status",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "ad_group_id",
+            "name": "adGroup_id",
+            "fields": [],
+            "alias": "adGroup_id",
+            "length": 64,
+            "fieldName": "adGroup_id",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "ad_group_name",
+            "name": "adGroup_name",
+            "fields": [],
+            "alias": "adGroup_name",
+            "length": 2147483647,
+            "fieldName": "adGroup_name",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "ad_group_resource_name",
+            "name": "adGroup_resourceName",
+            "fields": [],
+            "alias": "adGroup_resourceName",
+            "length": 2147483647,
+            "fieldName": "adGroup_resourceName",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "campaign_advertising_channel_sub_type",
+            "name": "campaign_advertisingChannelSubType",
+            "fields": [],
+            "alias": "campaign_advertisingChannelSubType",
+            "length": 2147483647,
+            "fieldName": "campaign_advertisingChannelSubType",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "campaign_advertising_channel_type",
+            "name": "campaign_advertisingChannelType",
+            "fields": [],
+            "alias": "campaign_advertisingChannelType",
+            "length": 2147483647,
+            "fieldName": "campaign_advertisingChannelType",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "campaign_id",
+            "name": "campaign_id",
+            "fields": [],
+            "alias": "campaign_id",
+            "length": 64,
+            "fieldName": "campaign_id",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "campaign_name",
+            "name": "campaign_name",
+            "fields": [],
+            "alias": "campaign_name",
+            "length": 2147483647,
+            "fieldName": "campaign_name",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "campaign_status",
+            "name": "campaign_status",
+            "fields": [],
+            "alias": "campaign_status",
+            "length": 2147483647,
+            "fieldName": "campaign_status",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "customer_currency_code",
+            "name": "customer_currencyCode",
+            "fields": [],
+            "alias": "customer_currencyCode",
+            "length": 2147483647,
+            "fieldName": "customer_currencyCode",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "customer_descriptive_name",
+            "name": "customer_descriptiveName",
+            "fields": [],
+            "alias": "customer_descriptiveName",
+            "length": 2147483647,
+            "fieldName": "customer_descriptiveName",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "customer_id",
+            "name": "customer_id",
+            "fields": [],
+            "alias": "customer_id",
+            "length": 64,
+            "fieldName": "customer_id",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "customer_time_zone",
+            "name": "customer_timeZone",
+            "fields": [],
+            "alias": "customer_timeZone",
+            "length": 2147483647,
+            "fieldName": "customer_timeZone",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "metrics_active_view_impressions",
+            "name": "metrics_activeViewImpressions",
+            "fields": [],
+            "alias": "metrics_activeViewImpressions",
+            "length": 64,
+            "fieldName": "metrics_activeViewImpressions",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "metrics_active_view_measurable_impressions",
+            "name": "metrics_activeViewMeasurableImpressions",
+            "fields": [],
+            "alias": "metrics_activeViewMeasurableImpressions",
+            "length": 64,
+            "fieldName": "metrics_activeViewMeasurableImpressions",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "metrics_all_conversions",
+            "name": "metrics_allConversions",
+            "fields": [],
+            "alias": "metrics_allConversions",
+            "length": 2147483647,
+            "fieldName": "metrics_allConversions",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "FLOAT"
+          },
+          {
+            "source_name": "metrics_all_conversions_value",
+            "name": "metrics_allConversionsValue",
+            "fields": [],
+            "alias": "metrics_allConversionsValue",
+            "length": 2147483647,
+            "fieldName": "metrics_allConversionsValue",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "FLOAT"
+          },
+          {
+            "source_name": "metrics_clicks",
+            "name": "metrics_clicks",
+            "fields": [],
+            "alias": "metrics_clicks",
+            "length": 64,
+            "fieldName": "metrics_clicks",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "metrics_conversions",
+            "name": "metrics_conversions",
+            "fields": [],
+            "alias": "metrics_conversions",
+            "length": 2147483647,
+            "fieldName": "metrics_conversions",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "FLOAT"
+          },
+          {
+            "source_name": "metrics_cost_micros",
+            "name": "metrics_costMicros",
+            "fields": [],
+            "alias": "metrics_costMicros",
+            "length": 64,
+            "fieldName": "metrics_costMicros",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "metrics_current_model_attributed_conversions_value",
+            "name": "metrics_currentModelAttributedConversionsValue",
+            "fields": [],
+            "alias": "metrics_currentModelAttributedConversionsValue",
+            "length": 2147483647,
+            "fieldName": "metrics_currentModelAttributedConversionsValue",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "FLOAT"
+          },
+          {
+            "source_name": "metrics_engagement_rate",
+            "name": "metrics_engagementRate",
+            "fields": [],
+            "alias": "metrics_engagementRate",
+            "length": 2147483647,
+            "fieldName": "metrics_engagementRate",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "FLOAT"
+          },
+          {
+            "source_name": "metrics_engagements",
+            "name": "metrics_engagements",
+            "fields": [],
+            "alias": "metrics_engagements",
+            "length": 64,
+            "fieldName": "metrics_engagements",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "metrics_gmail_secondary_clicks",
+            "name": "metrics_gmailSecondaryClicks",
+            "fields": [],
+            "alias": "metrics_gmailSecondaryClicks",
+            "length": 64,
+            "fieldName": "metrics_gmailSecondaryClicks",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "metrics_impressions",
+            "name": "metrics_impressions",
+            "fields": [],
+            "alias": "metrics_impressions",
+            "length": 64,
+            "fieldName": "metrics_impressions",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "metrics_interactions",
+            "name": "metrics_interactions",
+            "fields": [],
+            "alias": "metrics_interactions",
+            "length": 64,
+            "fieldName": "metrics_interactions",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "metrics_top_impression_percentage",
+            "name": "metrics_topImpressionPercentage",
+            "fields": [],
+            "alias": "metrics_topImpressionPercentage",
+            "length": 2147483647,
+            "fieldName": "metrics_topImpressionPercentage",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "FLOAT"
+          },
+          {
+            "source_name": "metrics_video_quartile_p100_rate",
+            "name": "metrics_videoQuartileP100Rate",
+            "fields": [],
+            "alias": "metrics_videoQuartileP100Rate",
+            "length": 2147483647,
+            "fieldName": "metrics_videoQuartileP100Rate",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "FLOAT"
+          },
+          {
+            "source_name": "metrics_video_quartile_p25_rate",
+            "name": "metrics_videoQuartileP25Rate",
+            "fields": [],
+            "alias": "metrics_videoQuartileP25Rate",
+            "length": 2147483647,
+            "fieldName": "metrics_videoQuartileP25Rate",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "FLOAT"
+          },
+          {
+            "source_name": "metrics_video_quartile_p50_rate",
+            "name": "metrics_videoQuartileP50Rate",
+            "fields": [],
+            "alias": "metrics_videoQuartileP50Rate",
+            "length": 2147483647,
+            "fieldName": "metrics_videoQuartileP50Rate",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "FLOAT"
+          },
+          {
+            "source_name": "metrics_video_quartile_p75_rate",
+            "name": "metrics_videoQuartileP75Rate",
+            "fields": [],
+            "alias": "metrics_videoQuartileP75Rate",
+            "length": 2147483647,
+            "fieldName": "metrics_videoQuartileP75Rate",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "FLOAT"
+          },
+          {
+            "source_name": "metrics_video_views",
+            "name": "metrics_videoViews",
+            "fields": [],
+            "alias": "metrics_videoViews",
+            "length": 64,
+            "fieldName": "metrics_videoViews",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "metrics_view_through_conversions",
+            "name": "metrics_viewThroughConversions",
+            "fields": [],
+            "alias": "metrics_viewThroughConversions",
+            "length": 64,
+            "fieldName": "metrics_viewThroughConversions",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "segments_ad_network_type",
+            "name": "segments_adNetworkType",
+            "fields": [],
+            "alias": "segments_adNetworkType",
+            "length": 2147483647,
+            "fieldName": "segments_adNetworkType",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "segments_date",
+            "name": "segments_date",
+            "fields": [],
+            "alias": "segments_date",
+            "length": 2147483647,
+            "fieldName": "segments_date",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "DATE"
+          },
+          {
+            "source_name": "segments_keyword_ad_group_criterion",
+            "name": "segments_keyword_adGroupCriterion",
+            "fields": [],
+            "alias": "segments_keyword_adGroupCriterion",
+            "length": 2147483647,
+            "fieldName": "segments_keyword_adGroupCriterion",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "segments_keyword_info_match_type",
+            "name": "segments_keyword_info_matchType",
+            "fields": [],
+            "alias": "segments_keyword_info_matchType",
+            "length": 2147483647,
+            "fieldName": "segments_keyword_info_matchType",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "segments_keyword_info_text",
+            "name": "segments_keyword_info_text",
+            "fields": [],
+            "alias": "segments_keyword_info_text",
+            "length": 2147483647,
+            "fieldName": "segments_keyword_info_text",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          }
+        ],
+        "connection_type": "gcloud"
+      },
+      "dataset_id": "<YOUR_DATASET_ID>",
+      "sql_dialect": "legacy",
+      "auto_detect_datatype_changes": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

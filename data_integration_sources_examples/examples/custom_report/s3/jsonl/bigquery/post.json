@@ -1,0 +1,852 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "Untitled River 2023-02-06 15:15_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2023-02-06T20:25:41.221000Z",
+    "last_updated_at": "2026-12-30T08:14:05.467000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "s3",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "aws",
+        "extract_method": "all",
+        "quote": "\"",
+        "interval_type": "datetime",
+        "required_mapping_flag": false,
+        "file_pattern": "<YOUR_FILE_PATTERN>",
+        "fz_partition": "d",
+        "delimiter": ",",
+        "interval_time": "dont_split",
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "copied_files": "remain_original",
+        "bucket": "<YOUR_BUCKET>",
+        "gzipTypeMust": null,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "end_date": null,
+        "start_date": "2023-02-06 20:25:56.021000",
+        "filters": [
+          {
+            "file_adjs": {},
+            "file_type": "json",
+            "header_row": 1,
+            "fields": [],
+            "csv_details": {
+              "quotechar": "\"",
+              "delimiter": ","
+            },
+            "required_tabs": 1,
+            "is_compressed": false,
+            "has_headers": true
+          }
+        ]
+      }
+    },
+    "target": {
+      "name": "bigquery",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "__rivery_ts_ms",
+            "type": "INTEGER",
+            "alias": "__rivery_ts_ms",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "__rivery_ts_ms",
+            "id": "__rivery_ts_ms"
+          },
+          {
+            "name": "event_type",
+            "type": "STRING",
+            "alias": "event_type",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "event_type",
+            "id": "event_type"
+          },
+          {
+            "name": "__rivery_uuid",
+            "type": "STRING",
+            "alias": "__rivery_uuid",
+            "mode": "NULLABLE",
+            "is_key": true,
+            "fields": [],
+            "fieldName": "__rivery_uuid",
+            "id": "__rivery_uuid"
+          },
+          {
+            "name": "object",
+            "type": "STRING",
+            "alias": "object",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "object",
+            "id": "object"
+          },
+          {
+            "name": "occurred_at",
+            "type": "INTEGER",
+            "alias": "occurred_at",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "occurred_at",
+            "id": "occurred_at"
+          },
+          {
+            "name": "content",
+            "type": "RECORD",
+            "alias": null,
+            "mode": "NULLABLE",
+            "fields": [
+              {
+                "name": "customer",
+                "fields": [
+                  {
+                    "name": "deleted",
+                    "fields": [],
+                    "alias": "deleted",
+                    "length": 8,
+                    "fieldName": "deleted",
+                    "mode": "NULLABLE",
+                    "type": "BOOLEAN"
+                  },
+                  {
+                    "name": "allow_direct_debit",
+                    "fields": [],
+                    "alias": "allow_direct_debit",
+                    "length": 8,
+                    "fieldName": "allow_direct_debit",
+                    "mode": "NULLABLE",
+                    "type": "BOOLEAN"
+                  },
+                  {
+                    "name": "created_at",
+                    "fields": [],
+                    "alias": "created_at",
+                    "length": 2147483648,
+                    "fieldName": "created_at",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "card_status",
+                    "fields": [],
+                    "alias": "card_status",
+                    "length": 8,
+                    "fieldName": "card_status",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "updated_at",
+                    "fields": [],
+                    "alias": "updated_at",
+                    "length": 2147483648,
+                    "fieldName": "updated_at",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "auto_collection",
+                    "fields": [],
+                    "alias": "auto_collection",
+                    "length": 2,
+                    "fieldName": "auto_collection",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "excess_payments",
+                    "fields": [],
+                    "alias": "excess_payments",
+                    "length": 8,
+                    "fieldName": "excess_payments",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "taxability",
+                    "fields": [],
+                    "alias": "taxability",
+                    "length": 8,
+                    "fieldName": "taxability",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "resource_version",
+                    "fields": [],
+                    "alias": "resource_version",
+                    "length": 2199023255552,
+                    "fieldName": "resource_version",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "id",
+                    "fields": [],
+                    "alias": "id",
+                    "length": 32,
+                    "fieldName": "id",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "unbilled_charges",
+                    "fields": [],
+                    "alias": "unbilled_charges",
+                    "length": 8,
+                    "fieldName": "unbilled_charges",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  }
+                ],
+                "alias": null,
+                "fieldName": "customer",
+                "mode": "NULLABLE",
+                "type": "RECORD"
+              },
+              {
+                "name": "subscription",
+                "fields": [
+                  {
+                    "name": "billing_period",
+                    "fields": [],
+                    "alias": "billing_period",
+                    "length": 1,
+                    "fieldName": "billing_period",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "trial_start",
+                    "fields": [],
+                    "alias": "trial_start",
+                    "length": 2147483648,
+                    "fieldName": "trial_start",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "customer_id",
+                    "fields": [],
+                    "alias": "customer_id",
+                    "length": 32,
+                    "fieldName": "customer_id",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "deleted",
+                    "fields": [],
+                    "alias": "deleted",
+                    "length": 8,
+                    "fieldName": "deleted",
+                    "mode": "NULLABLE",
+                    "type": "BOOLEAN"
+                  },
+                  {
+                    "name": "created_at",
+                    "fields": [],
+                    "alias": "created_at",
+                    "length": 2147483648,
+                    "fieldName": "created_at",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "object",
+                    "fields": [],
+                    "alias": "object",
+                    "length": 16,
+                    "fieldName": "object",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "updated_at",
+                    "fields": [],
+                    "alias": "updated_at",
+                    "length": 2147483648,
+                    "fieldName": "updated_at",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "billing_period_unit",
+                    "fields": [],
+                    "alias": "billing_period_unit",
+                    "length": 8,
+                    "fieldName": "billing_period_unit",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "next_billing_at",
+                    "fields": [],
+                    "alias": "next_billing_at",
+                    "length": 2147483648,
+                    "fieldName": "next_billing_at",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "trial_end",
+                    "fields": [],
+                    "alias": "trial_end",
+                    "length": 2147483648,
+                    "fieldName": "trial_end",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "has_scheduled_changes",
+                    "fields": [],
+                    "alias": "has_scheduled_changes",
+                    "length": 8,
+                    "fieldName": "has_scheduled_changes",
+                    "mode": "NULLABLE",
+                    "type": "BOOLEAN"
+                  },
+                  {
+                    "name": "id",
+                    "fields": [],
+                    "alias": "id",
+                    "length": 32,
+                    "fieldName": "id",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "currency_code",
+                    "fields": [],
+                    "alias": "currency_code",
+                    "length": 4,
+                    "fieldName": "currency_code",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "due_invoices_count",
+                    "fields": [],
+                    "alias": "due_invoices_count",
+                    "length": 8,
+                    "fieldName": "due_invoices_count",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  }
+                ],
+                "alias": null,
+                "fieldName": "subscription",
+                "mode": "NULLABLE",
+                "type": "RECORD"
+              }
+            ],
+            "fieldName": "content",
+            "id": "content"
+          },
+          {
+            "name": "source",
+            "type": "STRING",
+            "alias": "source",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "source",
+            "id": "source"
+          },
+          {
+            "name": "webhook_status",
+            "type": "STRING",
+            "alias": "webhook_status",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "webhook_status",
+            "id": "webhook_status"
+          },
+          {
+            "name": "__rivery_timestamp",
+            "type": "STRING",
+            "alias": "__rivery_timestamp",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "__rivery_timestamp",
+            "id": "__rivery_timestamp"
+          },
+          {
+            "name": "user",
+            "type": "STRING",
+            "alias": "user",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "user",
+            "id": "user"
+          },
+          {
+            "name": "id",
+            "type": "STRING",
+            "alias": "id",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "id",
+            "id": "id"
+          },
+          {
+            "name": "api_version",
+            "type": "STRING",
+            "alias": "api_version",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "api_version",
+            "id": "api_version"
+          }
+        ],
+        "sql_dialect": "standard",
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "merge",
+      "merge_method": "merge",
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "sync_schema_back": false,
+        "compression": false,
+        "ignore_unknown_values": true,
+        "quote": "\"",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "csvTypeMust": "json",
+        "header": 1,
+        "delimiter": ",",
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "mapping_order": [],
+        "source_mapping": [
+          {
+            "name": "__rivery_ts_ms",
+            "fields": [],
+            "alias": "__rivery_ts_ms",
+            "length": 2199023255552,
+            "fieldName": "__rivery_ts_ms",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "event_type",
+            "fields": [],
+            "alias": "event_type",
+            "length": 32,
+            "fieldName": "event_type",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "__rivery_uuid",
+            "fields": [],
+            "alias": "__rivery_uuid",
+            "length": 64,
+            "fieldName": "__rivery_uuid",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "object",
+            "fields": [],
+            "alias": "object",
+            "length": 8,
+            "fieldName": "object",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "occurred_at",
+            "fields": [],
+            "alias": "occurred_at",
+            "length": 2147483648,
+            "fieldName": "occurred_at",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "content",
+            "fields": [
+              {
+                "name": "customer",
+                "fields": [
+                  {
+                    "name": "deleted",
+                    "fields": [],
+                    "alias": "deleted",
+                    "length": 8,
+                    "fieldName": "deleted",
+                    "mode": "NULLABLE",
+                    "type": "BOOLEAN"
+                  },
+                  {
+                    "name": "allow_direct_debit",
+                    "fields": [],
+                    "alias": "allow_direct_debit",
+                    "length": 8,
+                    "fieldName": "allow_direct_debit",
+                    "mode": "NULLABLE",
+                    "type": "BOOLEAN"
+                  },
+                  {
+                    "name": "created_at",
+                    "fields": [],
+                    "alias": "created_at",
+                    "length": 2147483648,
+                    "fieldName": "created_at",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "card_status",
+                    "fields": [],
+                    "alias": "card_status",
+                    "length": 8,
+                    "fieldName": "card_status",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "updated_at",
+                    "fields": [],
+                    "alias": "updated_at",
+                    "length": 2147483648,
+                    "fieldName": "updated_at",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "auto_collection",
+                    "fields": [],
+                    "alias": "auto_collection",
+                    "length": 2,
+                    "fieldName": "auto_collection",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "excess_payments",
+                    "fields": [],
+                    "alias": "excess_payments",
+                    "length": 8,
+                    "fieldName": "excess_payments",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "taxability",
+                    "fields": [],
+                    "alias": "taxability",
+                    "length": 8,
+                    "fieldName": "taxability",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "resource_version",
+                    "fields": [],
+                    "alias": "resource_version",
+                    "length": 2199023255552,
+                    "fieldName": "resource_version",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "id",
+                    "fields": [],
+                    "alias": "id",
+                    "length": 32,
+                    "fieldName": "id",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "unbilled_charges",
+                    "fields": [],
+                    "alias": "unbilled_charges",
+                    "length": 8,
+                    "fieldName": "unbilled_charges",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  }
+                ],
+                "alias": null,
+                "fieldName": "customer",
+                "mode": "NULLABLE",
+                "type": "RECORD"
+              },
+              {
+                "name": "subscription",
+                "fields": [
+                  {
+                    "name": "billing_period",
+                    "fields": [],
+                    "alias": "billing_period",
+                    "length": 1,
+                    "fieldName": "billing_period",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "trial_start",
+                    "fields": [],
+                    "alias": "trial_start",
+                    "length": 2147483648,
+                    "fieldName": "trial_start",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "customer_id",
+                    "fields": [],
+                    "alias": "customer_id",
+                    "length": 32,
+                    "fieldName": "customer_id",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "deleted",
+                    "fields": [],
+                    "alias": "deleted",
+                    "length": 8,
+                    "fieldName": "deleted",
+                    "mode": "NULLABLE",
+                    "type": "BOOLEAN"
+                  },
+                  {
+                    "name": "created_at",
+                    "fields": [],
+                    "alias": "created_at",
+                    "length": 2147483648,
+                    "fieldName": "created_at",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "object",
+                    "fields": [],
+                    "alias": "object",
+                    "length": 16,
+                    "fieldName": "object",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "updated_at",
+                    "fields": [],
+                    "alias": "updated_at",
+                    "length": 2147483648,
+                    "fieldName": "updated_at",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "billing_period_unit",
+                    "fields": [],
+                    "alias": "billing_period_unit",
+                    "length": 8,
+                    "fieldName": "billing_period_unit",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "next_billing_at",
+                    "fields": [],
+                    "alias": "next_billing_at",
+                    "length": 2147483648,
+                    "fieldName": "next_billing_at",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "trial_end",
+                    "fields": [],
+                    "alias": "trial_end",
+                    "length": 2147483648,
+                    "fieldName": "trial_end",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  },
+                  {
+                    "name": "has_scheduled_changes",
+                    "fields": [],
+                    "alias": "has_scheduled_changes",
+                    "length": 8,
+                    "fieldName": "has_scheduled_changes",
+                    "mode": "NULLABLE",
+                    "type": "BOOLEAN"
+                  },
+                  {
+                    "name": "id",
+                    "fields": [],
+                    "alias": "id",
+                    "length": 32,
+                    "fieldName": "id",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "currency_code",
+                    "fields": [],
+                    "alias": "currency_code",
+                    "length": 4,
+                    "fieldName": "currency_code",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "due_invoices_count",
+                    "fields": [],
+                    "alias": "due_invoices_count",
+                    "length": 8,
+                    "fieldName": "due_invoices_count",
+                    "mode": "NULLABLE",
+                    "type": "INTEGER"
+                  }
+                ],
+                "alias": null,
+                "fieldName": "subscription",
+                "mode": "NULLABLE",
+                "type": "RECORD"
+              }
+            ],
+            "alias": "content",
+            "fieldName": "content",
+            "mode": "NULLABLE",
+            "type": "RECORD"
+          },
+          {
+            "name": "source",
+            "fields": [],
+            "alias": "source",
+            "length": 4,
+            "fieldName": "source",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "webhook_status",
+            "fields": [],
+            "alias": "webhook_status",
+            "length": 16,
+            "fieldName": "webhook_status",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "__rivery_timestamp",
+            "fields": [],
+            "alias": "__rivery_timestamp",
+            "length": 32,
+            "fieldName": "__rivery_timestamp",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "user",
+            "fields": [],
+            "alias": "user",
+            "length": 32,
+            "fieldName": "user",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "id",
+            "fields": [],
+            "alias": "id",
+            "length": 32,
+            "fieldName": "id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "api_version",
+            "fields": [],
+            "alias": "api_version",
+            "length": 2,
+            "fieldName": "api_version",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          }
+        ],
+        "start_date": 1675715170202
+      },
+      "dataset_id": "<YOUR_DATASET_ID>",
+      "sql_dialect": "standard",
+      "auto_detect_datatype_changes": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

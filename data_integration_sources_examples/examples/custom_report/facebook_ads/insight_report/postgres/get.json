@@ -1,0 +1,512 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "cross_id": "<RIVER_ID>",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "kind": "main_river",
+  "metadata": {
+    "created_at": "2026-10-06T11:27:14.883000Z",
+    "created_by": "Example User",
+    "current_version_id": "<VERSION_ID>",
+    "description": "",
+    "is_deleted": false,
+    "last_activated": null,
+    "last_disabled": null,
+    "last_updated_at": "2026-10-06T11:27:14.883000Z",
+    "last_updated_by": "Example User",
+    "river_status": "active",
+    "suspended": null
+  },
+  "name": "legacy_custom_report_fb_ads_insight_report_postgres_mcp_v2",
+  "properties": {
+    "properties_type": "source_to_target",
+    "schemas": [],
+    "source": {
+      "additional_settings": {
+        "ad_account_type": "ad_accounts_ids",
+        "ad_accounts_ac": [
+          "<AD_ACCOUNTS_AC — leave ad_accounts_ac empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular ad_accounts_ac(s).>"
+        ],
+        "ads_type": "ads_ids",
+        "adsets_type": "adsets_ids",
+        "auto_complete": true,
+        "breakdowns": [
+          "publisher_platform",
+          "platform_position"
+        ],
+        "campaigns_type": "campaigns_ids",
+        "connection_type": "facebook_ads",
+        "data_level": "ads",
+        "delimiter": ",",
+        "extract_business_ad_accounts": false,
+        "fz_batched": true,
+        "fz_partition": "d",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "interval_time": "daily",
+        "is_ignore_exceptions": false,
+        "keep_deleted_records": false,
+        "quote": "\"",
+        "report": "insight_report",
+        "report_columns": [
+          "account_name",
+          "account_id",
+          "account_currency",
+          "campaign_name",
+          "campaign_id",
+          "adset_name",
+          "adset_id",
+          "ad_name",
+          "ad_id",
+          "buying_type",
+          "date_start",
+          "date_stop",
+          "clicks",
+          "impressions",
+          "spend",
+          "objective"
+        ],
+        "required_mapping_flag": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "start_date": "2025-03-31 00:00:00",
+        "time_period": "date_range",
+        "time_resolution": "daily",
+        "undefined": "daily",
+        "utc_offset": 0
+      },
+      "cdc_settings": null,
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "name": "facebook_ads",
+      "run_type": "regular"
+    },
+    "target": {
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "connection_type": "postgres_rds",
+        "csvTypeMust": "json",
+        "datasource_id": "postgres_rds",
+        "delimiter": ",",
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "header": 1,
+        "ignore_unknown_values": true,
+        "mapping_order": [],
+        "max_bad_records": 0,
+        "number_of_errors_allowed": 0,
+        "quote": "\"",
+        "skip_loaded_files": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "source_mapping": [
+          {
+            "alias": "_account_currency",
+            "fieldName": "_account_currency",
+            "fields": [],
+            "length": 4,
+            "mode": "NULLABLE",
+            "name": "_account_currency",
+            "type": "STRING"
+          },
+          {
+            "alias": "_account_id",
+            "fieldName": "_account_id",
+            "fields": [],
+            "length": 16,
+            "mode": "NULLABLE",
+            "name": "_account_id",
+            "type": "STRING"
+          },
+          {
+            "alias": "_account_name",
+            "fieldName": "_account_name",
+            "fields": [],
+            "length": 32,
+            "mode": "NULLABLE",
+            "name": "_account_name",
+            "type": "STRING"
+          },
+          {
+            "alias": "_ad_id",
+            "fieldName": "_ad_id",
+            "fields": [],
+            "length": 32,
+            "mode": "NULLABLE",
+            "name": "_ad_id",
+            "type": "STRING"
+          },
+          {
+            "alias": "_ad_name",
+            "fieldName": "_ad_name",
+            "fields": [],
+            "length": 256,
+            "mode": "NULLABLE",
+            "name": "_ad_name",
+            "type": "STRING"
+          },
+          {
+            "alias": "_adset_id",
+            "fieldName": "_adset_id",
+            "fields": [],
+            "length": 32,
+            "mode": "NULLABLE",
+            "name": "_adset_id",
+            "type": "STRING"
+          },
+          {
+            "alias": "_adset_name",
+            "fieldName": "_adset_name",
+            "fields": [],
+            "length": 128,
+            "mode": "NULLABLE",
+            "name": "_adset_name",
+            "type": "STRING"
+          },
+          {
+            "alias": "_buying_type",
+            "fieldName": "_buying_type",
+            "fields": [],
+            "length": 8,
+            "mode": "NULLABLE",
+            "name": "_buying_type",
+            "type": "STRING"
+          },
+          {
+            "alias": "_campaign_id",
+            "fieldName": "_campaign_id",
+            "fields": [],
+            "length": 32,
+            "mode": "NULLABLE",
+            "name": "_campaign_id",
+            "type": "STRING"
+          },
+          {
+            "alias": "_campaign_name",
+            "fieldName": "_campaign_name",
+            "fields": [],
+            "length": 128,
+            "mode": "NULLABLE",
+            "name": "_campaign_name",
+            "type": "STRING"
+          },
+          {
+            "alias": "_clicks",
+            "fieldName": "_clicks",
+            "fields": [],
+            "length": 8,
+            "mode": "NULLABLE",
+            "name": "_clicks",
+            "type": "STRING"
+          },
+          {
+            "alias": "_date_start",
+            "fieldName": "_date_start",
+            "fields": [],
+            "length": 16,
+            "mode": "NULLABLE",
+            "name": "_date_start",
+            "type": "STRING"
+          },
+          {
+            "alias": "_date_stop",
+            "fieldName": "_date_stop",
+            "fields": [],
+            "length": 16,
+            "mode": "NULLABLE",
+            "name": "_date_stop",
+            "type": "STRING"
+          },
+          {
+            "alias": "_impressions",
+            "fieldName": "_impressions",
+            "fields": [],
+            "length": 8,
+            "mode": "NULLABLE",
+            "name": "_impressions",
+            "type": "STRING"
+          },
+          {
+            "alias": "_objective",
+            "fieldName": "_objective",
+            "fields": [],
+            "length": 32,
+            "mode": "NULLABLE",
+            "name": "_objective",
+            "type": "STRING"
+          },
+          {
+            "alias": "_spend",
+            "fieldName": "_spend",
+            "fields": [],
+            "length": 16,
+            "mode": "NULLABLE",
+            "name": "_spend",
+            "type": "STRING"
+          },
+          {
+            "alias": "_publisher_platform",
+            "fieldName": "_publisher_platform",
+            "fields": [],
+            "length": 16,
+            "mode": "NULLABLE",
+            "name": "_publisher_platform",
+            "type": "STRING"
+          },
+          {
+            "alias": "_platform_position",
+            "fieldName": "_platform_position",
+            "fields": [],
+            "length": 32,
+            "mode": "NULLABLE",
+            "name": "_platform_position",
+            "type": "STRING"
+          },
+          {
+            "alias": "_currency",
+            "fieldName": "_currency",
+            "fields": [],
+            "length": 4,
+            "mode": "NULLABLE",
+            "name": "_currency",
+            "type": "STRING"
+          }
+        ],
+        "start_date": 1780923351916,
+        "strip_outer_array": true,
+        "sync_schema_back": false,
+        "use_rivery_metadata": false
+      },
+      "analyze_table": true,
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "file_path_destination": null,
+      "file_zone_settings": null,
+      "is_ordered_merge_key": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "name": "postgres_rds",
+      "order_expression": null,
+      "schema_name": "<YOUR_SCHEMA_NAME>",
+      "single_table_settings": {
+        "distribution_method": null,
+        "escape_character": null,
+        "mapping": [
+          {
+            "alias": "_account_currency",
+            "fieldName": "_account_currency",
+            "fields": [],
+            "id": "_account_currency",
+            "mode": "NULLABLE",
+            "name": "_account_currency",
+            "type": "STRING"
+          },
+          {
+            "alias": "_account_id",
+            "fieldName": "_account_id",
+            "fields": [],
+            "id": "_account_id",
+            "mode": "NULLABLE",
+            "name": "_account_id",
+            "type": "STRING"
+          },
+          {
+            "alias": "_account_name",
+            "fieldName": "_account_name",
+            "fields": [],
+            "id": "_account_name",
+            "mode": "NULLABLE",
+            "name": "_account_name",
+            "type": "STRING"
+          },
+          {
+            "alias": "_ad_id",
+            "fieldName": "_ad_id",
+            "fields": [],
+            "id": "_ad_id",
+            "mode": "NULLABLE",
+            "name": "_ad_id",
+            "type": "STRING"
+          },
+          {
+            "alias": "_ad_name",
+            "fieldName": "_ad_name",
+            "fields": [],
+            "id": "_ad_name",
+            "mode": "NULLABLE",
+            "name": "_ad_name",
+            "type": "STRING"
+          },
+          {
+            "alias": "_adset_id",
+            "fieldName": "_adset_id",
+            "fields": [],
+            "id": "_adset_id",
+            "mode": "NULLABLE",
+            "name": "_adset_id",
+            "type": "STRING"
+          },
+          {
+            "alias": "_adset_name",
+            "fieldName": "_adset_name",
+            "fields": [],
+            "id": "_adset_name",
+            "mode": "NULLABLE",
+            "name": "_adset_name",
+            "type": "STRING"
+          },
+          {
+            "alias": "_buying_type",
+            "fieldName": "_buying_type",
+            "fields": [],
+            "id": "_buying_type",
+            "mode": "NULLABLE",
+            "name": "_buying_type",
+            "type": "STRING"
+          },
+          {
+            "alias": "_campaign_id",
+            "fieldName": "_campaign_id",
+            "fields": [],
+            "id": "_campaign_id",
+            "mode": "NULLABLE",
+            "name": "_campaign_id",
+            "type": "STRING"
+          },
+          {
+            "alias": "_campaign_name",
+            "fieldName": "_campaign_name",
+            "fields": [],
+            "id": "_campaign_name",
+            "mode": "NULLABLE",
+            "name": "_campaign_name",
+            "type": "STRING"
+          },
+          {
+            "alias": "_clicks",
+            "fieldName": "_clicks",
+            "fields": [],
+            "id": "_clicks",
+            "mode": "NULLABLE",
+            "name": "_clicks",
+            "type": "STRING"
+          },
+          {
+            "alias": "_date_start",
+            "fieldName": "_date_start",
+            "fields": [],
+            "id": "_date_start",
+            "mode": "NULLABLE",
+            "name": "_date_start",
+            "type": "STRING"
+          },
+          {
+            "alias": "_date_stop",
+            "fieldName": "_date_stop",
+            "fields": [],
+            "id": "_date_stop",
+            "mode": "NULLABLE",
+            "name": "_date_stop",
+            "type": "STRING"
+          },
+          {
+            "alias": "_impressions",
+            "fieldName": "_impressions",
+            "fields": [],
+            "id": "_impressions",
+            "mode": "NULLABLE",
+            "name": "_impressions",
+            "type": "STRING"
+          },
+          {
+            "alias": "_objective",
+            "fieldName": "_objective",
+            "fields": [],
+            "id": "_objective",
+            "mode": "NULLABLE",
+            "name": "_objective",
+            "type": "STRING"
+          },
+          {
+            "alias": "_spend",
+            "fieldName": "_spend",
+            "fields": [],
+            "id": "_spend",
+            "mode": "NULLABLE",
+            "name": "_spend",
+            "type": "STRING"
+          },
+          {
+            "alias": "_publisher_platform",
+            "fieldName": "_publisher_platform",
+            "fields": [],
+            "id": "_publisher_platform",
+            "mode": "NULLABLE",
+            "name": "_publisher_platform",
+            "type": "STRING"
+          },
+          {
+            "alias": "_platform_position",
+            "fieldName": "_platform_position",
+            "fields": [],
+            "id": "_platform_position",
+            "mode": "NULLABLE",
+            "name": "_platform_position",
+            "type": "STRING"
+          },
+          {
+            "alias": "_currency",
+            "fieldName": "_currency",
+            "fields": [],
+            "id": "_currency",
+            "mode": "NULLABLE",
+            "name": "_currency",
+            "type": "STRING"
+          }
+        ],
+        "match_keys": null,
+        "partition_granularity": null,
+        "partition_type": null,
+        "split_data": null,
+        "split_interval": null,
+        "split_tables": "no",
+        "sql_dialect": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": "0 0/1 1/1 * *",
+      "is_enabled": false
+    }
+  ],
+  "settings": {
+    "notification": {
+      "failure": {
+        "email": "{DEFAULT_EMAIL_GROUP}",
+        "execution_time_limit_seconds": null,
+        "is_enabled": false
+      },
+      "run_threshold": {
+        "email": "{DEFAULT_EMAIL_GROUP}",
+        "execution_time_limit_seconds": 0,
+        "is_enabled": false
+      },
+      "warning": {
+        "email": "{DEFAULT_EMAIL_GROUP}",
+        "execution_time_limit_seconds": null,
+        "is_enabled": false
+      }
+    },
+    "run_timeout_seconds": null,
+    "schedule_retry_config": {
+      "delay_between_retries": null,
+      "enable_scheduler_retry": false,
+      "retry_count": null
+    }
+  },
+  "type": "source_to_target"
+}

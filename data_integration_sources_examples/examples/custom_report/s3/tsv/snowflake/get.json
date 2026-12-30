@@ -1,0 +1,226 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "legacy_custom_report_s3_tsv_snowflake_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:17:16.090000Z",
+    "last_updated_at": "2026-12-29T12:17:16.090000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "s3",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "aws",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "extract_method": "all",
+        "filters": [
+          {
+            "file_adjs": {},
+            "file_type": "other",
+            "fields": [],
+            "csv_details": {
+              "quotechar": "\"",
+              "delimiter": ","
+            },
+            "has_headers": true,
+            "header_row": 1,
+            "required_tabs": 1
+          }
+        ],
+        "start_date": "2026-07-22 14:33:47.312000",
+        "interval_type": "datetime",
+        "interval_time": "dont_split",
+        "file_pattern": "*.tsv",
+        "file_delimiter": "\\r\\n",
+        "copied_files": "remain_original",
+        "bucket": "<YOUR_BUCKET>",
+        "file_path": "<YOUR_FILE_PATH>",
+        "source_format": "NEWLINE_DELIMITED_JSON"
+      }
+    },
+    "target": {
+      "name": "snowflake",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "snowflake_target_connection_copied",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": [
+          "id"
+        ],
+        "mapping": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "is_key": true,
+            "fieldName": "id",
+            "id": "id",
+            "fields": []
+          },
+          {
+            "name": "name",
+            "type": "STRING",
+            "fieldName": "name",
+            "id": "name",
+            "fields": []
+          },
+          {
+            "name": "amount",
+            "type": "FLOAT",
+            "fieldName": "amount",
+            "id": "amount",
+            "fields": []
+          },
+          {
+            "name": "is_active",
+            "type": "BOOLEAN",
+            "fieldName": "is_active",
+            "id": "is_active",
+            "fields": []
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "dateFormat": "yyyy-mm-dd HH:MM:SS",
+            "fieldName": "created_at",
+            "id": "created_at",
+            "fields": []
+          }
+        ],
+        "sql_dialect": null,
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "merge",
+      "merge_method": "switch_tables",
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "use_rivery_metadata": false,
+        "number_of_errors_allowed": 0,
+        "allow_jagged_rows": true,
+        "sync_schema_back": false,
+        "compression": false,
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "quote": "\"",
+        "source_format": "CSV",
+        "header": 1,
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "mapping_order": [],
+        "start_date": 1785756427340,
+        "source_mapping": [
+          {
+            "type": "INTEGER",
+            "length": 8,
+            "fieldName": "id",
+            "name": "id",
+            "fields": []
+          },
+          {
+            "type": "STRING",
+            "length": 4,
+            "fieldName": "name",
+            "name": "name",
+            "fields": []
+          },
+          {
+            "type": "FLOAT",
+            "fieldName": "amount",
+            "name": "amount",
+            "fields": []
+          },
+          {
+            "type": "BOOLEAN",
+            "fieldName": "is_active",
+            "name": "is_active",
+            "fields": []
+          },
+          {
+            "name": "created_at",
+            "dateFormat": "yyyy-mm-dd HH:MM:SS",
+            "fields": [],
+            "time_format": "%Y-%m-%dT%H:%M:%S",
+            "fieldName": "created_at",
+            "type": "TIMESTAMP"
+          }
+        ],
+        "connection_type": "snowflake"
+      },
+      "database_name": "<YOUR_DATABASE_NAME>",
+      "schema_name": "<YOUR_SCHEMA_NAME>"
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": "0 0/1 1/1 * *",
+      "is_enabled": false
+    }
+  ]
+}

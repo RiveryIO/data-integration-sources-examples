@@ -1,0 +1,132 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "legacy_custom_report_fb_ads_ad_account_s3_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T13:28:28.559000Z",
+    "last_updated_at": "2026-12-29T13:28:28.559000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "facebook_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "ad_account_type": "ad_accounts_ids",
+        "action_breakdowns": [],
+        "fz_partition": "d",
+        "connection_type": "fb",
+        "action_report_time": "",
+        "interval_time": "daily",
+        "campaigns_ids": [],
+        "adsets_ids": [],
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "auto_complete": false,
+        "start_date": null,
+        "ads_ids": [],
+        "report_columns": [
+          "name",
+          "timezone_name",
+          "age",
+          "business_name",
+          "timezone_offset_hours_utc",
+          "account_id",
+          "min_daily_budget",
+          "created_time",
+          "end_advertiser",
+          "currency",
+          "partner",
+          "business_country_code",
+          "business_city",
+          "timezone_id",
+          "id"
+        ],
+        "utc_offset": 0,
+        "api_results": {
+          "status": "D",
+          "all_ok": true,
+          "increment_info": {},
+          "additional_info": null,
+          "checkpoint": {},
+          "run_uuid": "<YOUR_RUN_UUID>",
+          "run_time": 264.48685598373413,
+          "all_data": 84,
+          "error_msg": null
+        },
+        "data_level": "ad_account",
+        "end_date": null,
+        "quote": "\"",
+        "required_mapping_flag": false,
+        "campaigns_type": "campaigns_ids",
+        "fz_batched": true,
+        "time_resolution": "daily",
+        "report": "ad_account",
+        "time_period": "date_range",
+        "ads_type": "ads_ids",
+        "breakdowns": [],
+        "adsets_type": "adsets_ids",
+        "delimiter": ",",
+        "ad_accounts_ids": [
+          "<AD_ACCOUNTS_IDS — leave ad_accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular ad_accounts_ids(s).>"
+        ]
+      }
+    },
+    "target": {
+      "name": "s3",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": null,
+      "path": "<YOUR_PATH>",
+      "partitioned_kind": "by_day",
+      "fz_loading_mode": "auto-period",
+      "convert_file_type": null,
+      "bucket_name": "<YOUR_BUCKET_NAME>"
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

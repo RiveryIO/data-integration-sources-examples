@@ -1,0 +1,315 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "ods_jira_issues_dev_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2021-11-30T19:39:41.538000Z",
+    "last_updated_at": "2026-12-30T08:13:58.289000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "jira",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "is_fields_description_content_string": false,
+        "connection_type": "jira",
+        "interval_time": "dont_split",
+        "state": [
+          "future",
+          "active",
+          "closed"
+        ],
+        "fz_partition": "d",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "gzipTypeMust": null,
+        "projects": [
+          "<PROJECTS — leave projects empty to automatically discover/use all entities accessible via this connection; add specific entries to restrict to particular projects. Each entry looks like: {\"id\": <ID>, \"name\": <NAME>}.>"
+        ],
+        "start_date": null,
+        "utc_offset": 0,
+        "end_date": null,
+        "quote": "\"",
+        "required_mapping_flag": false,
+        "fz_batched": true,
+        "report": "sprint",
+        "time_period": "",
+        "excluded_projects": [],
+        "expand": [
+          "changelog"
+        ],
+        "boards": [
+          "<BOARDS — leave boards empty to automatically discover/use all entities accessible via this connection; add specific entries to restrict to particular boards. Each entry looks like: {\"id\": <ID>, \"name\": <NAME>}.>"
+        ],
+        "delimiter": ",",
+        "keep_raw_customfields": true
+      }
+    },
+    "target": {
+      "name": "bigquery",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "alias": "id",
+            "mode": "NULLABLE",
+            "is_key": true,
+            "fields": [],
+            "fieldName": "id",
+            "id": "id"
+          },
+          {
+            "name": "self",
+            "type": "STRING",
+            "alias": "self",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "self",
+            "id": "self"
+          },
+          {
+            "name": "state",
+            "type": "STRING",
+            "alias": "state",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "state",
+            "id": "state"
+          },
+          {
+            "name": "name",
+            "type": "STRING",
+            "alias": "name",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "name",
+            "id": "name"
+          },
+          {
+            "name": "startdate",
+            "type": "STRING",
+            "alias": "startdate",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "startdate",
+            "id": "startdate"
+          },
+          {
+            "name": "enddate",
+            "type": "STRING",
+            "alias": "enddate",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "enddate",
+            "id": "enddate"
+          },
+          {
+            "name": "completedate",
+            "type": "STRING",
+            "alias": "completedate",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "completedate",
+            "id": "completedate"
+          },
+          {
+            "name": "originboardid",
+            "type": "INTEGER",
+            "alias": "originboardid",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "originboardid",
+            "id": "originboardid"
+          },
+          {
+            "name": "goal",
+            "type": "STRING",
+            "alias": "goal",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "goal",
+            "id": "goal"
+          }
+        ],
+        "sql_dialect": "standard",
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "merge",
+      "merge_method": "switch_tables",
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "strip_outer_array": true,
+        "skip_loaded_files": false,
+        "header": 1,
+        "target_schema": "PUBLIC",
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "target_database": "<YOUR_TARGET_DATABASE>",
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1672394766777,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "name": "id",
+            "fields": [],
+            "alias": "id",
+            "length": 128,
+            "fieldName": "id",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "self",
+            "fields": [],
+            "alias": "self",
+            "length": 64,
+            "fieldName": "self",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "state",
+            "fields": [],
+            "alias": "state",
+            "length": 8,
+            "fieldName": "state",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "name",
+            "fields": [],
+            "alias": "name",
+            "length": 16,
+            "fieldName": "name",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "startdate",
+            "fields": [],
+            "alias": "startdate",
+            "length": 32,
+            "fieldName": "startdate",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "enddate",
+            "fields": [],
+            "alias": "enddate",
+            "length": 32,
+            "fieldName": "enddate",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "completedate",
+            "fields": [],
+            "alias": "completedate",
+            "length": 32,
+            "fieldName": "completedate",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "originboardid",
+            "fields": [],
+            "alias": "originboardid",
+            "length": 32,
+            "fieldName": "originboardid",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "goal",
+            "fields": [],
+            "alias": "goal",
+            "length": 8,
+            "fieldName": "goal",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          }
+        ]
+      },
+      "dataset_id": "<YOUR_DATASET_ID>",
+      "sql_dialect": "standard",
+      "auto_detect_datatype_changes": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "kind": "main_river",
+  "metadata": {
+    "created_at": "2026-10-06T12:37:45.512000Z",
+    "created_by": "Example User",
+    "current_version_id": "<VERSION_ID>",
+    "description": "",
+    "is_deleted": false,
+    "last_activated": null,
+    "last_disabled": null,
+    "last_updated_at": "2026-10-06T12:38:18.812000Z",
+    "last_updated_by": "Example User",
+    "river_status": "active",
+    "suspended": null
+  },
+  "name": "Noam-legacy_custom_report_ganalytics_ga4_standard_s3_mcp_v2",
+  "properties": {
+    "properties_type": "source_to_target",
+    "schemas": [],
+    "source": {
+      "additional_settings": {
+        "account_type": "accounts_ids",
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ],
+        "cohort_size": "day",
+        "connection_type": "ganalytics",
+        "delimiter": ",",
+        "end_date": "2026-09-08 00:00:00",
+        "fz_batched": true,
+        "fz_partition": "d",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "ga4_advanced_filters": 1,
+        "ga4_manual": true,
+        "gzipTypeMust": null,
+        "interval_time": "dont_split",
+        "metrics": [
+          "active1DayUsers"
+        ],
+        "profile_type": "profiles_ids",
+        "profiles_from_api": true,
+        "properties_ids": [],
+        "properties_type": "properties_ids",
+        "quote": "\"",
+        "report": "ga4_standard",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "start_date": "2026-09-01 00:00:00",
+        "time_period": "date_range",
+        "time_period_cohort": "last_7_days",
+        "utc_offset": 0
+      },
+      "cdc_settings": null,
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "name": "google_analytics",
+      "run_type": "regular"
+    },
+    "target": {
+      "bucket_name": "<YOUR_BUCKET_NAME>",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "convert_file_type": null,
+      "fz_loading_mode": "auto-period",
+      "name": "s3",
+      "partitioned_kind": "by_day",
+      "path": "<YOUR_PATH>",
+      "single_table_settings": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": "0 0/1 1/1 * *",
+      "is_enabled": false
+    }
+  ],
+  "settings": {
+    "notification": {
+      "failure": {
+        "email": "{DEFAULT_EMAIL_GROUP}",
+        "execution_time_limit_seconds": null,
+        "is_enabled": false
+      },
+      "run_threshold": {
+        "email": "{DEFAULT_EMAIL_GROUP}",
+        "execution_time_limit_seconds": 0,
+        "is_enabled": false
+      },
+      "warning": {
+        "email": "{DEFAULT_EMAIL_GROUP}",
+        "execution_time_limit_seconds": null,
+        "is_enabled": false
+      }
+    },
+    "run_timeout_seconds": null,
+    "schedule_retry_config": null
+  },
+  "type": "source_to_target"
+}

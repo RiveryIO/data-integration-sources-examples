@@ -1,0 +1,455 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "Spotower - Google Ads - Label Performance_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-30T08:20:41.601000Z",
+    "last_updated_at": "2026-12-30T08:20:41.601000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "google_ads_connection_copied",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "google_ads",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "accounts": [],
+        "filters": [],
+        "last_days": 7,
+        "interval_time": "daily",
+        "interval_size": 1,
+        "start_date": "2025-10-08 23:59:59.999000",
+        "utc_offset": "+0",
+        "extract_method": "all",
+        "accounts_manual": true,
+        "required_mapping_flag": false,
+        "report": "campaign_label",
+        "time_period": "yesterday",
+        "report_field_list": [
+          {
+            "category": "ATTRIBUTE",
+            "selectableWith": [],
+            "type": "INT64",
+            "name": "customer.id",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "customer.descriptive_name",
+            "parent": "customer"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "label.id",
+            "parent": "label"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "label.name",
+            "parent": "label"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "campaign.id",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "campaign.name",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "label.status",
+            "parent": "label"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "label.text_label.background_color",
+            "parent": "label"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "label.text_label.description",
+            "parent": "label"
+          }
+        ],
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ]
+      }
+    },
+    "target": {
+      "name": "bigquery",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": [
+          "campaign_id",
+          "customer_id",
+          "label_id"
+        ],
+        "mapping": [
+          {
+            "name": "customer_resourceName",
+            "type": "STRING",
+            "alias": "customer_resourceName",
+            "mode": "NULLABLE",
+            "fieldName": "customer_resourceName",
+            "fields": [],
+            "id": "customer_resourceName"
+          },
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "alias": "customer_id",
+            "mode": "NULLABLE",
+            "is_key": true,
+            "cluster_key": 1,
+            "sort": true,
+            "fields": [],
+            "fieldName": "customer_id",
+            "id": "customer_id"
+          },
+          {
+            "name": "customer_descriptiveName",
+            "type": "STRING",
+            "alias": "customer_descriptiveName",
+            "mode": "NULLABLE",
+            "fieldName": "customer_descriptiveName",
+            "fields": [],
+            "id": "customer_descriptiveName"
+          },
+          {
+            "name": "campaign_resourceName",
+            "type": "STRING",
+            "alias": "campaign_resourceName",
+            "mode": "NULLABLE",
+            "fieldName": "campaign_resourceName",
+            "fields": [],
+            "id": "campaign_resourceName"
+          },
+          {
+            "name": "campaign_name",
+            "type": "STRING",
+            "alias": "campaign_name",
+            "mode": "NULLABLE",
+            "fieldName": "campaign_name",
+            "fields": [],
+            "id": "campaign_name"
+          },
+          {
+            "name": "campaign_id",
+            "type": "STRING",
+            "alias": "campaign_id",
+            "mode": "NULLABLE",
+            "is_key": true,
+            "cluster_key": 2,
+            "sort": true,
+            "fields": [],
+            "fieldName": "campaign_id",
+            "id": "campaign_id"
+          },
+          {
+            "name": "label_resourceName",
+            "type": "STRING",
+            "alias": "label_resourceName",
+            "mode": "NULLABLE",
+            "fieldName": "label_resourceName",
+            "fields": [],
+            "id": "label_resourceName"
+          },
+          {
+            "name": "label_status",
+            "type": "STRING",
+            "alias": "label_status",
+            "mode": "NULLABLE",
+            "fieldName": "label_status",
+            "fields": [],
+            "id": "label_status"
+          },
+          {
+            "name": "label_textLabel_backgroundColor",
+            "type": "STRING",
+            "alias": "label_textLabel_backgroundColor",
+            "mode": "NULLABLE",
+            "fieldName": "label_textLabel_backgroundColor",
+            "fields": [],
+            "id": "label_textLabel_backgroundColor"
+          },
+          {
+            "name": "label_textLabel_description",
+            "type": "STRING",
+            "alias": "label_textLabel_description",
+            "mode": "NULLABLE",
+            "fieldName": "label_textLabel_description",
+            "fields": [],
+            "id": "label_textLabel_description"
+          },
+          {
+            "name": "label_id",
+            "type": "STRING",
+            "alias": "label_id",
+            "mode": "NULLABLE",
+            "is_key": true,
+            "cluster_key": 3,
+            "sort": true,
+            "fields": [],
+            "fieldName": "label_id",
+            "id": "label_id"
+          },
+          {
+            "name": "label_name",
+            "type": "STRING",
+            "alias": "label_name",
+            "mode": "NULLABLE",
+            "fieldName": "label_name",
+            "fields": [],
+            "id": "label_name"
+          },
+          {
+            "name": "campaignLabel_resourceName",
+            "type": "STRING",
+            "alias": "campaignLabel_resourceName",
+            "mode": "NULLABLE",
+            "fieldName": "campaignLabel_resourceName",
+            "fields": [],
+            "id": "campaignLabel_resourceName"
+          }
+        ],
+        "sql_dialect": "standard",
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "merge",
+      "merge_method": "switch_tables",
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "use_rivery_metadata": false,
+        "number_of_errors_allowed": 0,
+        "allow_jagged_rows": true,
+        "header": 1,
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1796274131155,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [
+          "customer_id",
+          "campaign_id",
+          "label_id"
+        ],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "name": "customer_resourceName",
+            "fields": [],
+            "alias": "customer_resourceName",
+            "length": 32,
+            "fieldName": "customer_resourceName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customer_id",
+            "fields": [],
+            "alias": "customer_id",
+            "length": 17179869184,
+            "fieldName": "customer_id",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "customer_descriptiveName",
+            "fields": [],
+            "alias": "customer_descriptiveName",
+            "length": 32,
+            "fieldName": "customer_descriptiveName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "campaign_resourceName",
+            "fields": [],
+            "alias": "campaign_resourceName",
+            "length": 64,
+            "fieldName": "campaign_resourceName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "campaign_name",
+            "fields": [],
+            "alias": "campaign_name",
+            "length": 128,
+            "fieldName": "campaign_name",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "campaign_id",
+            "fields": [],
+            "alias": "campaign_id",
+            "length": 16,
+            "fieldName": "campaign_id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "label_resourceName",
+            "fields": [],
+            "alias": "label_resourceName",
+            "length": 64,
+            "fieldName": "label_resourceName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "label_status",
+            "fields": [],
+            "alias": "label_status",
+            "length": 8,
+            "fieldName": "label_status",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "label_textLabel_backgroundColor",
+            "fields": [],
+            "alias": "label_textLabel_backgroundColor",
+            "length": 8,
+            "fieldName": "label_textLabel_backgroundColor",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "label_textLabel_description",
+            "fields": [],
+            "alias": "label_textLabel_description",
+            "length": 32,
+            "fieldName": "label_textLabel_description",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "label_id",
+            "fields": [],
+            "alias": "label_id",
+            "length": 16,
+            "fieldName": "label_id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "label_name",
+            "fields": [],
+            "alias": "label_name",
+            "length": 64,
+            "fieldName": "label_name",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "campaignLabel_resourceName",
+            "fields": [],
+            "alias": "campaignLabel_resourceName",
+            "length": 64,
+            "fieldName": "campaignLabel_resourceName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          }
+        ],
+        "connection_type": "gcloud"
+      },
+      "dataset_id": "<YOUR_DATASET_ID>",
+      "sql_dialect": "standard",
+      "auto_detect_datatype_changes": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

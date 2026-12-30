@@ -1,0 +1,188 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "legacy_custom_report_s3_excel_s3_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T13:29:59.255000Z",
+    "last_updated_at": "2026-12-29T13:29:59.255000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "s3",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "aws",
+        "extract_method": "all",
+        "file_delimiter": "\\r\\n",
+        "end_date": null,
+        "delimiter": ",",
+        "quote": "\"",
+        "interval_type": "datetime",
+        "required_mapping_flag": false,
+        "file_pattern": "*.xlsx",
+        "fz_partition": "d",
+        "file_path": "<YOUR_FILE_PATH>",
+        "source_format": "CSV",
+        "interval_time": "dont_split",
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "filters": [
+          {
+            "file_adjs": {},
+            "file_type": "excel",
+            "fields": [
+              {
+                "source_type": "source",
+                "length": 64,
+                "type": "STRING",
+                "name": "Order Name",
+                "alias": "order_name"
+              },
+              {
+                "source_type": "source",
+                "length": 64,
+                "type": "STRING",
+                "name": "Line Item",
+                "alias": "line_item"
+              },
+              {
+                "source_type": "source",
+                "length": 128,
+                "type": "STRING",
+                "name": "Adv Product Name",
+                "alias": "adv_product_name"
+              },
+              {
+                "source_type": "source",
+                "length": 68719476736,
+                "type": "INTEGER",
+                "name": "Adv Product ID",
+                "alias": "adv_product_id"
+              },
+              {
+                "source_type": "source",
+                "length": 1048576,
+                "type": "INTEGER",
+                "name": "Impressions",
+                "alias": "impressions"
+              },
+              {
+                "source_type": "source",
+                "length": 4096,
+                "type": "INTEGER",
+                "name": "Clicks",
+                "alias": "clicks"
+              },
+              {
+                "source_type": "source",
+                "type": "FLOAT",
+                "name": "CTR",
+                "alias": "ctr"
+              },
+              {
+                "source_type": "source",
+                "type": "FLOAT",
+                "name": "CPC",
+                "alias": "cpc"
+              },
+              {
+                "source_type": "source",
+                "length": 128,
+                "type": "INTEGER",
+                "name": "Attributed Units",
+                "alias": "attributed_units"
+              },
+              {
+                "source_type": "source",
+                "type": "FLOAT",
+                "name": "Attributed Sales",
+                "alias": "attributed_sales"
+              },
+              {
+                "source_type": "source",
+                "type": "FLOAT",
+                "name": "Spend",
+                "alias": "spend"
+              },
+              {
+                "source_type": "source",
+                "type": "FLOAT",
+                "name": "ROAS",
+                "alias": "roas"
+              }
+            ],
+            "csv_details": {
+              "quotechar": "\"",
+              "delimiter": ","
+            },
+            "source_column_by": "name",
+            "has_headers": true,
+            "header_row": 1,
+            "required_tabs": 1
+          }
+        ],
+        "copied_files": "remain_original",
+        "bucket": "<YOUR_BUCKET>",
+        "gzipTypeMust": null,
+        "start_date": "2024-06-03 14:44:42.884000"
+      }
+    },
+    "target": {
+      "name": "s3",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": null,
+      "path": "<YOUR_PATH>",
+      "partitioned_kind": "by_day",
+      "fz_loading_mode": "auto-period",
+      "convert_file_type": null,
+      "bucket_name": "<YOUR_BUCKET_NAME>"
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

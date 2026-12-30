@@ -1,0 +1,271 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "legacy_custom_report_adobe_analytics_analytics_postgres_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:13:48.462000Z",
+    "last_updated_at": "2026-12-29T12:13:48.462000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "adobe_analytics",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "adobe_analytics",
+        "utc_offset": 0,
+        "dimensions": [
+          {
+            "definition": "",
+            "id": "variables/daterangeday",
+            "name": "Day"
+          },
+          {
+            "definition": "",
+            "id": "variables/campaign",
+            "name": "Tracking Code"
+          }
+        ],
+        "end_date": "2026-05-22 00:00:00",
+        "quote": "\"",
+        "segments": [
+          {
+            "name": "Segment_1",
+            "value": [
+              {
+                "id": "<YOUR_ID>",
+                "name": "<YOUR_NAME>"
+              }
+            ]
+          }
+        ],
+        "required_mapping_flag": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_partition": "d",
+        "metrics": [
+          {
+            "definition": "",
+            "id": "metrics/visits",
+            "name": "Visits"
+          }
+        ],
+        "delimiter": ",",
+        "interval_time": "dont_split",
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "report_suite": "vrs_volksw1_unitedkingdom",
+        "report": "analytics",
+        "time_period": "date_range",
+        "gzipTypeMust": null,
+        "start_date": "2026-05-20 00:00:00"
+      }
+    },
+    "target": {
+      "name": "postgres_rds",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "campaign",
+            "type": "STRING",
+            "alias": "campaign",
+            "mode": "NULLABLE",
+            "id": "campaign",
+            "fieldName": "campaign",
+            "fields": []
+          },
+          {
+            "name": "visits",
+            "type": "FLOAT",
+            "alias": "visits",
+            "mode": "NULLABLE",
+            "id": "visits",
+            "fieldName": "visits",
+            "fields": []
+          },
+          {
+            "name": "report_start_date",
+            "type": "STRING",
+            "alias": "report_start_date",
+            "mode": "NULLABLE",
+            "id": "report_start_date",
+            "fieldName": "report_start_date",
+            "fields": []
+          },
+          {
+            "name": "report_end_date",
+            "type": "STRING",
+            "alias": "report_end_date",
+            "mode": "NULLABLE",
+            "id": "report_end_date",
+            "fieldName": "report_end_date",
+            "fields": []
+          },
+          {
+            "name": "segment",
+            "type": "STRING",
+            "alias": "segment",
+            "mode": "NULLABLE",
+            "id": "segment",
+            "fieldName": "segment",
+            "fields": []
+          },
+          {
+            "name": "daterangeday",
+            "type": "STRING",
+            "alias": "daterangeday",
+            "mode": "NULLABLE",
+            "id": "daterangeday",
+            "fieldName": "daterangeday",
+            "fields": []
+          }
+        ],
+        "sql_dialect": null,
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "strip_outer_array": true,
+        "skip_loaded_files": false,
+        "header": 1,
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1780827285925,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "name": "campaign",
+            "fields": [],
+            "alias": "campaign",
+            "length": 256,
+            "fieldName": "campaign",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "visits",
+            "fields": [],
+            "alias": "visits",
+            "length": 8,
+            "fieldName": "visits",
+            "mode": "NULLABLE",
+            "type": "FLOAT"
+          },
+          {
+            "name": "report_start_date",
+            "fields": [],
+            "alias": "report_start_date",
+            "length": 16,
+            "fieldName": "report_start_date",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "report_end_date",
+            "fields": [],
+            "alias": "report_end_date",
+            "length": 16,
+            "fieldName": "report_end_date",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "segment",
+            "fields": [],
+            "alias": "segment",
+            "length": 128,
+            "fieldName": "segment",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "daterangeday",
+            "fields": [],
+            "alias": "daterangeday",
+            "length": 16,
+            "fieldName": "daterangeday",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          }
+        ]
+      },
+      "schema_name": "<YOUR_SCHEMA_NAME>",
+      "analyze_table": true
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": "0 0/1 1/1 * *",
+      "is_enabled": false
+    }
+  ]
+}

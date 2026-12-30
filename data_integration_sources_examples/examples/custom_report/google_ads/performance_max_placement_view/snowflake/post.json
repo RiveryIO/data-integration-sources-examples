@@ -1,0 +1,466 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "Google Ads Campaign Conversions New_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2025-06-23T13:10:39.764000Z",
+    "last_updated_at": "2026-12-29T12:27:23.692000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "google_ads_connection_copied",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "custom_query": "",
+        "is_custom_query": false,
+        "filters": [],
+        "last_days": 3,
+        "connection_type": "google_ads",
+        "interval_time": "daily",
+        "fz_partition": "d",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "interval_size": 1,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "gzipTypeMust": null,
+        "start_date": "2025-06-22 00:00:00",
+        "utc_offset": 0,
+        "extract_method": "increment",
+        "end_date": null,
+        "quote": "\"",
+        "accounts_manual": true,
+        "required_mapping_flag": false,
+        "fz_batched": true,
+        "report": "performance_max_placement_view",
+        "time_period": "date_range",
+        "report_field_list": [
+          {
+            "category": "ATTRIBUTE",
+            "selectableWith": [],
+            "type": "STRING",
+            "name": "performance_max_placement_view.display_name",
+            "parent": "performance_max_placement_view"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "performance_max_placement_view.placement",
+            "parent": "performance_max_placement_view"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "performance_max_placement_view.placement_type",
+            "parent": "performance_max_placement_view"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "campaign.advertising_channel_type",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "campaign.id",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "campaign.labels",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "campaign.keyword_match_type",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "campaign.name",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "campaign.status",
+            "parent": "campaign"
+          },
+          {
+            "category": "SEGMENT",
+            "type": "DATE",
+            "name": "segments.date",
+            "parent": "segments"
+          },
+          {
+            "category": "METRIC",
+            "type": "INT64",
+            "name": "metrics.impressions",
+            "parent": "metrics"
+          }
+        ],
+        "increment_field": "segments.date",
+        "delimiter": ",",
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ]
+      }
+    },
+    "target": {
+      "name": "snowflake",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "snowflake_target_connection_copied",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "campaign_resourceName",
+            "type": "STRING",
+            "alias": "campaign_resourceName",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "campaign_resourceName",
+            "id": "campaign_resourceName"
+          },
+          {
+            "name": "campaign_status",
+            "type": "STRING",
+            "alias": "campaign_status",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "campaign_status",
+            "id": "campaign_status"
+          },
+          {
+            "name": "campaign_advertisingChannelType",
+            "type": "STRING",
+            "alias": "campaign_advertisingChannelType",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "campaign_advertisingChannelType",
+            "id": "campaign_advertisingChannelType"
+          },
+          {
+            "name": "campaign_name",
+            "type": "STRING",
+            "alias": "campaign_name",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "campaign_name",
+            "id": "campaign_name"
+          },
+          {
+            "name": "campaign_id",
+            "type": "STRING",
+            "alias": "campaign_id",
+            "mode": "NULLABLE",
+            "is_key": true,
+            "fields": [],
+            "fieldName": "campaign_id",
+            "id": "campaign_id"
+          },
+          {
+            "name": "campaign_labels",
+            "type": "STRING",
+            "alias": "campaign_labels",
+            "mode": "REPEATED",
+            "fields": [],
+            "fieldName": "campaign_labels",
+            "id": "campaign_labels"
+          },
+          {
+            "name": "metrics_impressions",
+            "type": "STRING",
+            "alias": "metrics_impressions",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "metrics_impressions",
+            "id": "metrics_impressions"
+          },
+          {
+            "name": "segments_date",
+            "type": "STRING",
+            "alias": "segments_date",
+            "mode": "NULLABLE",
+            "is_key": true,
+            "fields": [],
+            "fieldName": "segments_date",
+            "id": "segments_date"
+          },
+          {
+            "name": "performanceMaxPlacementView_resourceName",
+            "type": "STRING",
+            "alias": "performanceMaxPlacementView_resourceName",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "performanceMaxPlacementView_resourceName",
+            "id": "performanceMaxPlacementView_resourceName"
+          },
+          {
+            "name": "performanceMaxPlacementView_displayName",
+            "type": "STRING",
+            "alias": "performanceMaxPlacementView_displayName",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "performanceMaxPlacementView_displayName",
+            "id": "performanceMaxPlacementView_displayName"
+          },
+          {
+            "name": "performanceMaxPlacementView_placementType",
+            "type": "STRING",
+            "alias": "performanceMaxPlacementView_placementType",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "performanceMaxPlacementView_placementType",
+            "id": "performanceMaxPlacementView_placementType"
+          },
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "alias": "customer_id",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "customer_id",
+            "id": "customer_id"
+          },
+          {
+            "name": "customer_descriptiveName",
+            "type": "STRING",
+            "alias": "customer_descriptiveName",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "customer_descriptiveName",
+            "id": "customer_descriptiveName"
+          },
+          {
+            "name": "performanceMaxPlacementView_placement",
+            "type": "STRING",
+            "alias": "performanceMaxPlacementView_placement",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "performanceMaxPlacementView_placement",
+            "id": "performanceMaxPlacementView_placement"
+          }
+        ],
+        "sql_dialect": null,
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "merge",
+      "merge_method": "delete_insert",
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "strip_outer_array": true,
+        "skip_loaded_files": false,
+        "header": 1,
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1750686159192,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "name": "campaign_resourceName",
+            "fields": [],
+            "alias": "campaign_resourceName",
+            "length": 64,
+            "fieldName": "campaign_resourceName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "campaign_status",
+            "fields": [],
+            "alias": "campaign_status",
+            "length": 8,
+            "fieldName": "campaign_status",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "campaign_advertisingChannelType",
+            "fields": [],
+            "alias": "campaign_advertisingChannelType",
+            "length": 16,
+            "fieldName": "campaign_advertisingChannelType",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "campaign_name",
+            "fields": [],
+            "alias": "campaign_name",
+            "length": 64,
+            "fieldName": "campaign_name",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "campaign_id",
+            "fields": [],
+            "alias": "campaign_id",
+            "length": 16,
+            "fieldName": "campaign_id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "campaign_labels",
+            "fields": [],
+            "alias": "campaign_labels",
+            "length": 64,
+            "fieldName": "campaign_labels",
+            "mode": "REPEATED",
+            "type": "STRING"
+          },
+          {
+            "name": "metrics_impressions",
+            "fields": [],
+            "alias": "metrics_impressions",
+            "length": 4,
+            "fieldName": "metrics_impressions",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "segments_date",
+            "fields": [],
+            "alias": "segments_date",
+            "length": 16,
+            "fieldName": "segments_date",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "performanceMaxPlacementView_resourceName",
+            "fields": [],
+            "alias": "performanceMaxPlacementView_resourceName",
+            "length": 128,
+            "fieldName": "performanceMaxPlacementView_resourceName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "performanceMaxPlacementView_displayName",
+            "fields": [],
+            "alias": "performanceMaxPlacementView_displayName",
+            "length": 128,
+            "fieldName": "performanceMaxPlacementView_displayName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "performanceMaxPlacementView_placementType",
+            "fields": [],
+            "alias": "performanceMaxPlacementView_placementType",
+            "length": 32,
+            "fieldName": "performanceMaxPlacementView_placementType",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customer_id",
+            "fields": [],
+            "alias": "customer_id",
+            "length": 4294967296,
+            "fieldName": "customer_id",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "customer_descriptiveName",
+            "fields": [],
+            "alias": "customer_descriptiveName",
+            "length": 16,
+            "fieldName": "customer_descriptiveName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "performanceMaxPlacementView_placement",
+            "fields": [],
+            "alias": "performanceMaxPlacementView_placement",
+            "length": 64,
+            "fieldName": "performanceMaxPlacementView_placement",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          }
+        ]
+      },
+      "database_name": "<YOUR_DATABASE_NAME>",
+      "schema_name": "<YOUR_SCHEMA_NAME>"
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

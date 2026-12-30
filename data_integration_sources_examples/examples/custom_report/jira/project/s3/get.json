@@ -1,0 +1,132 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "Jira Sandbox - S3 (Parquet)_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:30:47.267000Z",
+    "last_updated_at": "2026-12-29T12:30:47.267000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "jira",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "predefined_report",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "jira",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "is_convert_file": true,
+        "convert_file_type": "parquet",
+        "extract_method": "all",
+        "utc_offset": 0,
+        "is_fields_description_content_string": false,
+        "interval_time": "dont_split",
+        "state": [
+          "active"
+        ],
+        "start_date": "2025-03-17 14:03:32.932000",
+        "required_mapping_flag": true,
+        "report": "project",
+        "time_period": "",
+        "excluded_projects": [],
+        "projects": [
+          "<PROJECTS — leave projects empty to automatically discover/use all entities accessible via this connection; add specific entries to restrict to particular projects. Each entry looks like: {\"id\": <ID>, \"name\": <NAME>}.>"
+        ],
+        "boards": [
+          "<BOARDS — leave boards empty to automatically discover/use all entities accessible via this connection; add specific entries to restrict to particular boards. Each entry looks like: {\"id\": <ID>, \"name\": <NAME>}.>"
+        ],
+        "keep_raw_customfields": false
+      }
+    },
+    "target": {
+      "name": "s3",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": null,
+      "path": "<YOUR_PATH>",
+      "partitioned_kind": "by_day",
+      "fz_loading_mode": "auto-period",
+      "convert_file_type": "parquet",
+      "bucket_name": "<YOUR_BUCKET_NAME>"
+    },
+    "schemas": [
+      {
+        "name": "no_schema",
+        "tables": [
+          {
+            "run_type_and_datasource": "predefined_report",
+            "details": {
+              "is_selected": true,
+              "target_table": "jira_project_type",
+              "extract_method": "all",
+              "table_name": "predefined_project_type",
+              "table_status": "tracked",
+              "datasource_id": "jira",
+              "interval_time": "dont_split",
+              "update_report": true,
+              "last_days": 3,
+              "report": "project_type",
+              "time_period": "date_range",
+              "start_date": "2025-02-15 00:00:00",
+              "columns": {}
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

@@ -1,0 +1,1558 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "legacy_custom_report_intercom_conversations_postgres_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:44:53.700000Z",
+    "last_updated_at": "2026-12-29T12:44:53.700000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "intercom",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "intercom",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "extract_method": "incremental",
+        "required_mapping_flag": false,
+        "last_days": 7,
+        "include_conversation_parts": true,
+        "interval_by": "created_at",
+        "utc_offset": 0,
+        "report": "conversations",
+        "time_period": "date_range",
+        "start_date": "2026-05-24 02:00:37.877000"
+      }
+    },
+    "target": {
+      "name": "postgres_rds",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "type",
+            "type": "STRING",
+            "alias": "type",
+            "mode": "NULLABLE",
+            "id": "type",
+            "fieldName": "type",
+            "fields": []
+          },
+          {
+            "name": "id",
+            "type": "STRING",
+            "alias": "id",
+            "mode": "NULLABLE",
+            "id": "id",
+            "fieldName": "id",
+            "fields": []
+          },
+          {
+            "name": "created_at",
+            "type": "INTEGER",
+            "alias": "created_at",
+            "mode": "NULLABLE",
+            "id": "created_at",
+            "fieldName": "created_at",
+            "fields": []
+          },
+          {
+            "name": "updated_at",
+            "type": "INTEGER",
+            "alias": "updated_at",
+            "mode": "NULLABLE",
+            "id": "updated_at",
+            "fieldName": "updated_at",
+            "fields": []
+          },
+          {
+            "name": "waiting_since",
+            "type": "INTEGER",
+            "alias": "waiting_since",
+            "mode": "NULLABLE",
+            "id": "waiting_since",
+            "fieldName": "waiting_since",
+            "fields": []
+          },
+          {
+            "name": "snoozed_until",
+            "type": "STRING",
+            "alias": "snoozed_until",
+            "mode": "NULLABLE",
+            "id": "snoozed_until",
+            "fieldName": "snoozed_until",
+            "fields": []
+          },
+          {
+            "name": "source",
+            "type": "VARIANT",
+            "alias": "source",
+            "mode": "NULLABLE",
+            "id": "source",
+            "fieldName": "source",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 16,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "id",
+                "fields": [],
+                "alias": "id",
+                "length": 16,
+                "fieldName": "id",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "delivered_as",
+                "fields": [],
+                "alias": "delivered_as",
+                "length": 32,
+                "fieldName": "delivered_as",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "subject",
+                "fields": [],
+                "alias": "subject",
+                "length": 8,
+                "fieldName": "subject",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "body",
+                "fields": [],
+                "alias": "body",
+                "length": 1024,
+                "fieldName": "body",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "author",
+                "fields": [
+                  {
+                    "name": "type",
+                    "fields": [],
+                    "alias": "type",
+                    "length": 4,
+                    "fieldName": "type",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "id",
+                    "fields": [],
+                    "alias": "id",
+                    "length": 32,
+                    "fieldName": "id",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "name",
+                    "fields": [],
+                    "alias": "name",
+                    "length": 16,
+                    "fieldName": "name",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "email",
+                    "fields": [],
+                    "alias": "email",
+                    "length": 64,
+                    "fieldName": "email",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  }
+                ],
+                "alias": "author",
+                "fieldName": "author",
+                "mode": "NULLABLE",
+                "type": "VARIANT"
+              },
+              {
+                "name": "url",
+                "fields": [],
+                "alias": "url",
+                "length": 128,
+                "fieldName": "url",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "redacted",
+                "fields": [],
+                "alias": "redacted",
+                "length": 8,
+                "fieldName": "redacted",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              }
+            ]
+          },
+          {
+            "name": "contacts",
+            "type": "VARIANT",
+            "alias": "contacts",
+            "mode": "NULLABLE",
+            "id": "contacts",
+            "fieldName": "contacts",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 16,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "contacts",
+                "fields": [],
+                "alias": "contacts",
+                "length": 64,
+                "fieldName": "contacts",
+                "mode": "REPEATED",
+                "type": "STRING"
+              }
+            ]
+          },
+          {
+            "name": "first_contact_reply",
+            "type": "VARIANT",
+            "alias": "first_contact_reply",
+            "mode": "NULLABLE",
+            "id": "first_contact_reply",
+            "fieldName": "first_contact_reply",
+            "fields": [
+              {
+                "name": "created_at",
+                "fields": [],
+                "alias": "created_at",
+                "length": 2147483648,
+                "fieldName": "created_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 16,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "url",
+                "fields": [],
+                "alias": "url",
+                "length": 128,
+                "fieldName": "url",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ]
+          },
+          {
+            "name": "admin_assignee_id",
+            "type": "INTEGER",
+            "alias": "admin_assignee_id",
+            "mode": "NULLABLE",
+            "id": "admin_assignee_id",
+            "fieldName": "admin_assignee_id",
+            "fields": []
+          },
+          {
+            "name": "team_assignee_id",
+            "type": "STRING",
+            "alias": "team_assignee_id",
+            "mode": "NULLABLE",
+            "id": "team_assignee_id",
+            "fieldName": "team_assignee_id",
+            "fields": []
+          },
+          {
+            "name": "open",
+            "type": "BOOLEAN",
+            "alias": "open",
+            "mode": "NULLABLE",
+            "id": "open",
+            "fieldName": "open",
+            "fields": []
+          },
+          {
+            "name": "state",
+            "type": "STRING",
+            "alias": "state",
+            "mode": "NULLABLE",
+            "id": "state",
+            "fieldName": "state",
+            "fields": []
+          },
+          {
+            "name": "read",
+            "type": "BOOLEAN",
+            "alias": "read",
+            "mode": "NULLABLE",
+            "id": "read",
+            "fieldName": "read",
+            "fields": []
+          },
+          {
+            "name": "tags",
+            "type": "VARIANT",
+            "alias": "tags",
+            "mode": "NULLABLE",
+            "id": "tags",
+            "fieldName": "tags",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 8,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ]
+          },
+          {
+            "name": "priority",
+            "type": "STRING",
+            "alias": "priority",
+            "mode": "NULLABLE",
+            "id": "priority",
+            "fieldName": "priority",
+            "fields": []
+          },
+          {
+            "name": "sla_applied",
+            "type": "STRING",
+            "alias": "sla_applied",
+            "mode": "NULLABLE",
+            "id": "sla_applied",
+            "fieldName": "sla_applied",
+            "fields": []
+          },
+          {
+            "name": "statistics",
+            "type": "VARIANT",
+            "alias": "statistics",
+            "mode": "NULLABLE",
+            "id": "statistics",
+            "fieldName": "statistics",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 32,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "time_to_assignment",
+                "fields": [],
+                "alias": "time_to_assignment",
+                "length": 262144,
+                "fieldName": "time_to_assignment",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "time_to_admin_reply",
+                "fields": [],
+                "alias": "time_to_admin_reply",
+                "length": 262144,
+                "fieldName": "time_to_admin_reply",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "time_to_first_close",
+                "fields": [],
+                "alias": "time_to_first_close",
+                "length": 262144,
+                "fieldName": "time_to_first_close",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "time_to_last_close",
+                "fields": [],
+                "alias": "time_to_last_close",
+                "length": 262144,
+                "fieldName": "time_to_last_close",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "median_time_to_reply",
+                "fields": [],
+                "alias": "median_time_to_reply",
+                "length": 65536,
+                "fieldName": "median_time_to_reply",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "first_contact_reply_at",
+                "fields": [],
+                "alias": "first_contact_reply_at",
+                "length": 2147483648,
+                "fieldName": "first_contact_reply_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "first_assignment_at",
+                "fields": [],
+                "alias": "first_assignment_at",
+                "length": 2147483648,
+                "fieldName": "first_assignment_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "first_admin_reply_at",
+                "fields": [],
+                "alias": "first_admin_reply_at",
+                "length": 2147483648,
+                "fieldName": "first_admin_reply_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "first_close_at",
+                "fields": [],
+                "alias": "first_close_at",
+                "length": 2147483648,
+                "fieldName": "first_close_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "last_assignment_at",
+                "fields": [],
+                "alias": "last_assignment_at",
+                "length": 2147483648,
+                "fieldName": "last_assignment_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "last_assignment_admin_reply_at",
+                "fields": [],
+                "alias": "last_assignment_admin_reply_at",
+                "length": 2147483648,
+                "fieldName": "last_assignment_admin_reply_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "last_contact_reply_at",
+                "fields": [],
+                "alias": "last_contact_reply_at",
+                "length": 2147483648,
+                "fieldName": "last_contact_reply_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "last_admin_reply_at",
+                "fields": [],
+                "alias": "last_admin_reply_at",
+                "length": 2147483648,
+                "fieldName": "last_admin_reply_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "last_close_at",
+                "fields": [],
+                "alias": "last_close_at",
+                "length": 2147483648,
+                "fieldName": "last_close_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "last_closed_by_id",
+                "fields": [],
+                "alias": "last_closed_by_id",
+                "length": 16777216,
+                "fieldName": "last_closed_by_id",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "count_reopens",
+                "fields": [],
+                "alias": "count_reopens",
+                "length": 8,
+                "fieldName": "count_reopens",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "count_assignments",
+                "fields": [],
+                "alias": "count_assignments",
+                "length": 1,
+                "fieldName": "count_assignments",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "count_conversation_parts",
+                "fields": [],
+                "alias": "count_conversation_parts",
+                "length": 16,
+                "fieldName": "count_conversation_parts",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              }
+            ]
+          },
+          {
+            "name": "conversation_rating",
+            "type": "STRING",
+            "alias": "conversation_rating",
+            "mode": "NULLABLE",
+            "id": "conversation_rating",
+            "fieldName": "conversation_rating",
+            "fields": []
+          },
+          {
+            "name": "teammates",
+            "type": "VARIANT",
+            "alias": "teammates",
+            "mode": "NULLABLE",
+            "id": "teammates",
+            "fieldName": "teammates",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 16,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "admins",
+                "fields": [],
+                "alias": "admins",
+                "length": 64,
+                "fieldName": "admins",
+                "mode": "REPEATED",
+                "type": "STRING"
+              }
+            ]
+          },
+          {
+            "name": "title",
+            "type": "STRING",
+            "alias": "title",
+            "mode": "NULLABLE",
+            "id": "title",
+            "fieldName": "title",
+            "fields": []
+          },
+          {
+            "name": "custom_attributes",
+            "type": "VARIANT",
+            "alias": "custom_attributes",
+            "mode": "NULLABLE",
+            "id": "custom_attributes",
+            "fieldName": "custom_attributes",
+            "fields": [
+              {
+                "name": "Has_attachments",
+                "fields": [],
+                "alias": "Has_attachments",
+                "length": 1,
+                "fieldName": "Has_attachments",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "SDR_Success_Counted",
+                "fields": [],
+                "alias": "SDR_Success_Counted",
+                "length": 8,
+                "fieldName": "SDR_Success_Counted",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "Imported_via_standalone",
+                "fields": [],
+                "alias": "Imported_via_standalone",
+                "length": 8,
+                "fieldName": "Imported_via_standalone",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "Auto_translated",
+                "fields": [],
+                "alias": "Auto_translated",
+                "length": 8,
+                "fieldName": "Auto_translated",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "Fin_AI_Agent_Preview",
+                "fields": [],
+                "alias": "Fin_AI_Agent_Preview",
+                "length": 8,
+                "fieldName": "Fin_AI_Agent_Preview",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "Fin_awaiting_teammate_input",
+                "fields": [],
+                "alias": "Fin_awaiting_teammate_input",
+                "length": 8,
+                "fieldName": "Fin_awaiting_teammate_input",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "Fin_AI_Agent_Image_used_in_reply",
+                "fields": [],
+                "alias": "Fin_AI_Agent_Image_used_in_reply",
+                "length": 8,
+                "fieldName": "Fin_AI_Agent_Image_used_in_reply",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "Copilot_used",
+                "fields": [],
+                "alias": "Copilot_used",
+                "length": 8,
+                "fieldName": "Copilot_used",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "Has_QA_Notes",
+                "fields": [],
+                "alias": "Has_QA_Notes",
+                "length": 8,
+                "fieldName": "Has_QA_Notes",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "QA_Notes_Count",
+                "fields": [],
+                "alias": "QA_Notes_Count",
+                "length": 8,
+                "fieldName": "QA_Notes_Count",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "Language",
+                "fields": [],
+                "alias": "Language",
+                "length": 8,
+                "fieldName": "Language",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "AI_Title",
+                "fields": [],
+                "alias": "AI_Title",
+                "length": 32,
+                "fieldName": "AI_Title",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ]
+          },
+          {
+            "name": "topics",
+            "type": "VARIANT",
+            "alias": "topics",
+            "mode": "NULLABLE",
+            "id": "topics",
+            "fieldName": "topics",
+            "fields": []
+          },
+          {
+            "name": "conversation_parts",
+            "type": "VARIANT",
+            "alias": "conversation_parts",
+            "mode": "NULLABLE",
+            "id": "conversation_parts",
+            "fieldName": "conversation_parts",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 32,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "conversation_parts",
+                "fields": [],
+                "alias": "conversation_parts",
+                "length": 8192,
+                "fieldName": "conversation_parts",
+                "mode": "REPEATED",
+                "type": "STRING"
+              },
+              {
+                "name": "total_count",
+                "fields": [],
+                "alias": "total_count",
+                "length": 16,
+                "fieldName": "total_count",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              }
+            ]
+          }
+        ],
+        "sql_dialect": "standard",
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": "TIMESTAMP",
+        "partition_granularity": "DAY",
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "use_rivery_metadata": false,
+        "number_of_errors_allowed": 0,
+        "allow_jagged_rows": true,
+        "strip_outer_array": true,
+        "skip_loaded_files": false,
+        "recreate_keys": false,
+        "header": 1,
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "analyze_tables": true,
+        "sync_schema_back": true,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1779588055842,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [
+          "type",
+          "state"
+        ],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "name": "type",
+            "fields": [],
+            "alias": "type",
+            "length": 16,
+            "fieldName": "type",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "id",
+            "fields": [],
+            "alias": "id",
+            "length": 16,
+            "fieldName": "id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "created_at",
+            "fields": [],
+            "alias": "created_at",
+            "length": 2147483648,
+            "fieldName": "created_at",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "updated_at",
+            "fields": [],
+            "alias": "updated_at",
+            "length": 2147483648,
+            "fieldName": "updated_at",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "waiting_since",
+            "fields": [],
+            "alias": "waiting_since",
+            "length": 2147483648,
+            "fieldName": "waiting_since",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "snoozed_until",
+            "fields": [],
+            "alias": "snoozed_until",
+            "length": 4,
+            "fieldName": "snoozed_until",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "source",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 16,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "id",
+                "fields": [],
+                "alias": "id",
+                "length": 16,
+                "fieldName": "id",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "delivered_as",
+                "fields": [],
+                "alias": "delivered_as",
+                "length": 32,
+                "fieldName": "delivered_as",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "subject",
+                "fields": [],
+                "alias": "subject",
+                "length": 8,
+                "fieldName": "subject",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "body",
+                "fields": [],
+                "alias": "body",
+                "length": 1024,
+                "fieldName": "body",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "author",
+                "fields": [
+                  {
+                    "name": "type",
+                    "fields": [],
+                    "alias": "type",
+                    "length": 4,
+                    "fieldName": "type",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "id",
+                    "fields": [],
+                    "alias": "id",
+                    "length": 32,
+                    "fieldName": "id",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "name",
+                    "fields": [],
+                    "alias": "name",
+                    "length": 16,
+                    "fieldName": "name",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  },
+                  {
+                    "name": "email",
+                    "fields": [],
+                    "alias": "email",
+                    "length": 64,
+                    "fieldName": "email",
+                    "mode": "NULLABLE",
+                    "type": "STRING"
+                  }
+                ],
+                "alias": "author",
+                "fieldName": "author",
+                "mode": "NULLABLE",
+                "type": "VARIANT"
+              },
+              {
+                "name": "url",
+                "fields": [],
+                "alias": "url",
+                "length": 128,
+                "fieldName": "url",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "redacted",
+                "fields": [],
+                "alias": "redacted",
+                "length": 8,
+                "fieldName": "redacted",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              }
+            ],
+            "alias": "source",
+            "fieldName": "source",
+            "mode": "NULLABLE",
+            "type": "VARIANT"
+          },
+          {
+            "name": "contacts",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 16,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "contacts",
+                "fields": [],
+                "alias": "contacts",
+                "length": 64,
+                "fieldName": "contacts",
+                "mode": "REPEATED",
+                "type": "STRING"
+              }
+            ],
+            "alias": "contacts",
+            "fieldName": "contacts",
+            "mode": "NULLABLE",
+            "type": "VARIANT"
+          },
+          {
+            "name": "first_contact_reply",
+            "fields": [
+              {
+                "name": "created_at",
+                "fields": [],
+                "alias": "created_at",
+                "length": 2147483648,
+                "fieldName": "created_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 16,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "url",
+                "fields": [],
+                "alias": "url",
+                "length": 128,
+                "fieldName": "url",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "alias": "first_contact_reply",
+            "fieldName": "first_contact_reply",
+            "mode": "NULLABLE",
+            "type": "VARIANT"
+          },
+          {
+            "name": "admin_assignee_id",
+            "fields": [],
+            "alias": "admin_assignee_id",
+            "length": 16777216,
+            "fieldName": "admin_assignee_id",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "team_assignee_id",
+            "fields": [],
+            "alias": "team_assignee_id",
+            "length": 4,
+            "fieldName": "team_assignee_id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "open",
+            "fields": [],
+            "alias": "open",
+            "length": 1,
+            "fieldName": "open",
+            "mode": "NULLABLE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "state",
+            "fields": [],
+            "alias": "state",
+            "length": 8,
+            "fieldName": "state",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "read",
+            "fields": [],
+            "alias": "read",
+            "length": 1,
+            "fieldName": "read",
+            "mode": "NULLABLE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "tags",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 8,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "alias": "tags",
+            "fieldName": "tags",
+            "mode": "NULLABLE",
+            "type": "VARIANT"
+          },
+          {
+            "name": "priority",
+            "fields": [],
+            "alias": "priority",
+            "length": 16,
+            "fieldName": "priority",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "sla_applied",
+            "fields": [],
+            "alias": "sla_applied",
+            "length": 4,
+            "fieldName": "sla_applied",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "statistics",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 32,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "time_to_assignment",
+                "fields": [],
+                "alias": "time_to_assignment",
+                "length": 262144,
+                "fieldName": "time_to_assignment",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "time_to_admin_reply",
+                "fields": [],
+                "alias": "time_to_admin_reply",
+                "length": 262144,
+                "fieldName": "time_to_admin_reply",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "time_to_first_close",
+                "fields": [],
+                "alias": "time_to_first_close",
+                "length": 262144,
+                "fieldName": "time_to_first_close",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "time_to_last_close",
+                "fields": [],
+                "alias": "time_to_last_close",
+                "length": 262144,
+                "fieldName": "time_to_last_close",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "median_time_to_reply",
+                "fields": [],
+                "alias": "median_time_to_reply",
+                "length": 65536,
+                "fieldName": "median_time_to_reply",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "first_contact_reply_at",
+                "fields": [],
+                "alias": "first_contact_reply_at",
+                "length": 2147483648,
+                "fieldName": "first_contact_reply_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "first_assignment_at",
+                "fields": [],
+                "alias": "first_assignment_at",
+                "length": 2147483648,
+                "fieldName": "first_assignment_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "first_admin_reply_at",
+                "fields": [],
+                "alias": "first_admin_reply_at",
+                "length": 2147483648,
+                "fieldName": "first_admin_reply_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "first_close_at",
+                "fields": [],
+                "alias": "first_close_at",
+                "length": 2147483648,
+                "fieldName": "first_close_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "last_assignment_at",
+                "fields": [],
+                "alias": "last_assignment_at",
+                "length": 2147483648,
+                "fieldName": "last_assignment_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "last_assignment_admin_reply_at",
+                "fields": [],
+                "alias": "last_assignment_admin_reply_at",
+                "length": 2147483648,
+                "fieldName": "last_assignment_admin_reply_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "last_contact_reply_at",
+                "fields": [],
+                "alias": "last_contact_reply_at",
+                "length": 2147483648,
+                "fieldName": "last_contact_reply_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "last_admin_reply_at",
+                "fields": [],
+                "alias": "last_admin_reply_at",
+                "length": 2147483648,
+                "fieldName": "last_admin_reply_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "last_close_at",
+                "fields": [],
+                "alias": "last_close_at",
+                "length": 2147483648,
+                "fieldName": "last_close_at",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "last_closed_by_id",
+                "fields": [],
+                "alias": "last_closed_by_id",
+                "length": 16777216,
+                "fieldName": "last_closed_by_id",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "count_reopens",
+                "fields": [],
+                "alias": "count_reopens",
+                "length": 8,
+                "fieldName": "count_reopens",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "count_assignments",
+                "fields": [],
+                "alias": "count_assignments",
+                "length": 1,
+                "fieldName": "count_assignments",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "count_conversation_parts",
+                "fields": [],
+                "alias": "count_conversation_parts",
+                "length": 16,
+                "fieldName": "count_conversation_parts",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              }
+            ],
+            "alias": "statistics",
+            "fieldName": "statistics",
+            "mode": "NULLABLE",
+            "type": "VARIANT"
+          },
+          {
+            "name": "conversation_rating",
+            "fields": [],
+            "alias": "conversation_rating",
+            "length": 4,
+            "fieldName": "conversation_rating",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "teammates",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 16,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "admins",
+                "fields": [],
+                "alias": "admins",
+                "length": 64,
+                "fieldName": "admins",
+                "mode": "REPEATED",
+                "type": "STRING"
+              }
+            ],
+            "alias": "teammates",
+            "fieldName": "teammates",
+            "mode": "NULLABLE",
+            "type": "VARIANT"
+          },
+          {
+            "name": "title",
+            "fields": [],
+            "alias": "title",
+            "length": 8,
+            "fieldName": "title",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "custom_attributes",
+            "fields": [
+              {
+                "name": "Has_attachments",
+                "fields": [],
+                "alias": "Has_attachments",
+                "length": 1,
+                "fieldName": "Has_attachments",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "SDR_Success_Counted",
+                "fields": [],
+                "alias": "SDR_Success_Counted",
+                "length": 8,
+                "fieldName": "SDR_Success_Counted",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "Imported_via_standalone",
+                "fields": [],
+                "alias": "Imported_via_standalone",
+                "length": 8,
+                "fieldName": "Imported_via_standalone",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "Auto_translated",
+                "fields": [],
+                "alias": "Auto_translated",
+                "length": 8,
+                "fieldName": "Auto_translated",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "Fin_AI_Agent_Preview",
+                "fields": [],
+                "alias": "Fin_AI_Agent_Preview",
+                "length": 8,
+                "fieldName": "Fin_AI_Agent_Preview",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "Fin_awaiting_teammate_input",
+                "fields": [],
+                "alias": "Fin_awaiting_teammate_input",
+                "length": 8,
+                "fieldName": "Fin_awaiting_teammate_input",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "Fin_AI_Agent_Image_used_in_reply",
+                "fields": [],
+                "alias": "Fin_AI_Agent_Image_used_in_reply",
+                "length": 8,
+                "fieldName": "Fin_AI_Agent_Image_used_in_reply",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "Copilot_used",
+                "fields": [],
+                "alias": "Copilot_used",
+                "length": 8,
+                "fieldName": "Copilot_used",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "Has_QA_Notes",
+                "fields": [],
+                "alias": "Has_QA_Notes",
+                "length": 8,
+                "fieldName": "Has_QA_Notes",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "QA_Notes_Count",
+                "fields": [],
+                "alias": "QA_Notes_Count",
+                "length": 8,
+                "fieldName": "QA_Notes_Count",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "Language",
+                "fields": [],
+                "alias": "Language",
+                "length": 8,
+                "fieldName": "Language",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "AI_Title",
+                "fields": [],
+                "alias": "AI_Title",
+                "length": 32,
+                "fieldName": "AI_Title",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "alias": "custom_attributes",
+            "fieldName": "custom_attributes",
+            "mode": "NULLABLE",
+            "type": "VARIANT"
+          },
+          {
+            "name": "topics",
+            "fields": [],
+            "alias": "topics",
+            "fieldName": "topics",
+            "mode": "NULLABLE",
+            "type": "VARIANT"
+          },
+          {
+            "name": "conversation_parts",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 32,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              },
+              {
+                "name": "conversation_parts",
+                "fields": [],
+                "alias": "conversation_parts",
+                "length": 8192,
+                "fieldName": "conversation_parts",
+                "mode": "REPEATED",
+                "type": "STRING"
+              },
+              {
+                "name": "total_count",
+                "fields": [],
+                "alias": "total_count",
+                "length": 16,
+                "fieldName": "total_count",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              }
+            ],
+            "alias": "conversation_parts",
+            "fieldName": "conversation_parts",
+            "mode": "NULLABLE",
+            "type": "VARIANT"
+          }
+        ],
+        "connection_type": "postgres"
+      },
+      "schema_name": "<YOUR_SCHEMA_NAME>",
+      "analyze_table": true
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

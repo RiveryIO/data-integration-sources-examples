@@ -1,0 +1,137 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "Untitled River 2022-07-18 07:59_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:30:26.557000Z",
+    "last_updated_at": "2026-12-29T12:30:26.557000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_analytics",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "ganalytics",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "is_convert_file": false,
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ],
+        "utc_offset": 0,
+        "dimensions": [
+          "cohortNthDay",
+          "cohort",
+          "date",
+          "streamName",
+          "campaignId",
+          "campaignName",
+          "source"
+        ],
+        "cross_reports_accounts": [
+          {
+            "id": "<YOUR_ID>",
+            "name": "<YOUR_NAME>"
+          }
+        ],
+        "interval_time": "dont_split",
+        "profile_type": "profiles_ids",
+        "source_format": "CSV",
+        "ga4_accounts": [
+          "<GA4_ACCOUNTS — leave ga4_accounts empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular ga4_accounts(s).>"
+        ],
+        "time_period_cohort": "last_7_days",
+        "start_date": "2022-09-07 23:59:59.999000",
+        "properties_type": "properties_ids",
+        "account_type": "accounts_ids",
+        "required_mapping_flag": true,
+        "properties_ids": [
+          "<PROPERTIES_IDS — leave properties_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular properties_ids(s).>"
+        ],
+        "metrics": [
+          "activeUsers",
+          "totalUsers",
+          "totalRevenue",
+          "newUsers",
+          "cohortActiveUsers",
+          "cohortTotalUsers"
+        ],
+        "report": "ga4_cohort",
+        "time_period": "date_range",
+        "cohort_size": "day",
+        "cohort_type": "FIRST_VISIT_DATE",
+        "ga4_properties": [
+          "<GA4_PROPERTIES — leave ga4_properties empty to automatically discover/use all entities accessible via this connection; add specific entries to restrict to particular ga4_properties. Each entry looks like: {\"id\": <ID>, \"name\": <NAME>, \"account_id\": <ACCOUNT_ID>, \"account_name\": <ACCOUNT_NAME>}.>"
+        ],
+        "profiles_from_api": false,
+        "profiles_ids": []
+      }
+    },
+    "target": {
+      "name": "s3",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": null,
+      "path": "<YOUR_PATH>",
+      "partitioned_kind": "by_day",
+      "fz_loading_mode": "auto-period",
+      "convert_file_type": null,
+      "bucket_name": "<YOUR_BUCKET_NAME>"
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "Google Ads UK - Custom CLICK_VIEW report_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:32:51.796000Z",
+    "last_updated_at": "2026-12-29T12:32:51.796000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "google_ads_connection_copied",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "google_ads",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "accounts": [
+          "<ACCOUNTS — leave accounts empty to automatically discover/use all entities accessible via this connection; add specific entries to restrict to particular accounts. Each entry looks like: {\"id\": <ID>, \"manager_account\": <MANAGER_ACCOUNT>, \"manager_id\": <MANAGER_ID>, \"name\": <NAME>}.>"
+        ],
+        "filters": [],
+        "interval_time": "daily",
+        "last_days": 5,
+        "interval_size": 1,
+        "start_date": "2024-07-02 14:43:01.118000",
+        "utc_offset": 0,
+        "extract_method": "increment",
+        "accounts_manual": true,
+        "required_mapping_flag": false,
+        "report": "click_view",
+        "time_period": "week_to_date",
+        "report_field_list": [
+          {
+            "category": "ATTRIBUTE",
+            "parent": "click_view",
+            "type": "STRING",
+            "name": "click_view.gclid",
+            "selectableWith": []
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "campaign.id",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "campaign.name",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "ad_group.id",
+            "parent": "ad_group"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "ad_group.name",
+            "parent": "ad_group"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "click_view.keyword_info.match_type",
+            "parent": "click_view"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "click_view.keyword_info.text",
+            "parent": "click_view"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "click_view.page_number",
+            "parent": "click_view"
+          },
+          {
+            "category": "SEGMENT",
+            "type": "DATE",
+            "name": "segments.date",
+            "parent": "segments"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "click_view.location_of_presence.country",
+            "parent": "click_view"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "click_view.location_of_presence.city",
+            "parent": "click_view"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "click_view.ad_group_ad",
+            "parent": "click_view"
+          }
+        ],
+        "increment_field": "segments.date",
+        "is_custom_query": false,
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ]
+      }
+    },
+    "target": {
+      "name": "postgres_rds",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": [
+          "clickView_gclid"
+        ],
+        "mapping": [
+          {
+            "name": "campaign_name",
+            "type": "VARCHAR",
+            "alias": "campaign_name",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "campaign_name",
+            "id": "campaign_name"
+          },
+          {
+            "name": "campaign_id",
+            "type": "BIGINT",
+            "alias": "campaign_id",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "campaign_id",
+            "id": "campaign_id"
+          },
+          {
+            "name": "adGroup_id",
+            "type": "BIGINT",
+            "alias": "adGroup_id",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "adGroup_id",
+            "id": "adGroup_id"
+          },
+          {
+            "name": "adGroup_name",
+            "type": "VARCHAR",
+            "alias": "adGroup_name",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "adGroup_name",
+            "id": "adGroup_name"
+          },
+          {
+            "name": "clickView_gclid",
+            "type": "VARCHAR",
+            "alias": "clickView_gclid",
+            "mode": "NULLABLE",
+            "is_key": true,
+            "fields": [],
+            "fieldName": "clickView_gclid",
+            "id": "clickView_gclid"
+          },
+          {
+            "name": "clickView_adGroupAd",
+            "type": "VARCHAR",
+            "alias": "clickView_adGroupAd",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "clickView_adGroupAd",
+            "id": "clickView_adGroupAd"
+          },
+          {
+            "name": "segments_date",
+            "type": "DATE",
+            "alias": "segments_date",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "segments_date",
+            "id": "segments_date"
+          },
+          {
+            "name": "clickView_keyword",
+            "type": "VARCHAR",
+            "alias": "clickView_keyword",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "clickView_keyword",
+            "id": "clickView_keyword"
+          },
+          {
+            "name": "clickView_keywordInfo_matchType",
+            "type": "VARCHAR",
+            "alias": "clickView_keywordInfo_matchType",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "clickView_keywordInfo_matchType",
+            "id": "clickView_keywordInfo_matchType"
+          },
+          {
+            "name": "clickView_keywordInfo_text",
+            "type": "VARCHAR",
+            "alias": "clickView_keywordInfo_text",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "clickView_keywordInfo_text",
+            "id": "clickView_keywordInfo_text"
+          },
+          {
+            "name": "clickView_locationOfPresence_country",
+            "type": "VARCHAR",
+            "alias": "clickView_locationOfPresence_country",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "clickView_locationOfPresence_country",
+            "id": "clickView_locationOfPresence_country"
+          },
+          {
+            "name": "clickView_pageNumber",
+            "type": "INTEGER",
+            "alias": "clickView_pageNumber",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "clickView_pageNumber",
+            "id": "clickView_pageNumber"
+          },
+          {
+            "name": "clickView_locationOfPresence_city",
+            "type": "VARCHAR",
+            "alias": "clickView_locationOfPresence_city",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "clickView_locationOfPresence_city",
+            "id": "clickView_locationOfPresence_city"
+          }
+        ],
+        "sql_dialect": null,
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "merge",
+      "merge_method": "delete_insert",
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "use_rivery_metadata": false,
+        "number_of_errors_allowed": 0,
+        "allow_jagged_rows": true,
+        "allow_quoted_new_line": true,
+        "header": 1,
+        "max_bad_records": 0,
+        "recreate_keys": false,
+        "compression": false,
+        "analyze_tables": true,
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1719931434564,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "name": "campaign_resourceName",
+            "fields": [],
+            "alias": "campaign_resourceName",
+            "length": 64,
+            "fieldName": "campaign_resourceName",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "campaign_name",
+            "fields": [],
+            "alias": "campaign_name",
+            "length": 32,
+            "fieldName": "campaign_name",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "campaign_id",
+            "fields": [],
+            "alias": "campaign_id",
+            "length": 16,
+            "fieldName": "campaign_id",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "adGroup_resourceName",
+            "fields": [],
+            "alias": "adGroup_resourceName",
+            "length": 64,
+            "fieldName": "adGroup_resourceName",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "adGroup_id",
+            "fields": [],
+            "alias": "adGroup_id",
+            "length": 16,
+            "fieldName": "adGroup_id",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "adGroup_name",
+            "fields": [],
+            "alias": "adGroup_name",
+            "length": 16,
+            "fieldName": "adGroup_name",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "segments_date",
+            "fields": [],
+            "alias": "segments_date",
+            "length": 16,
+            "fieldName": "segments_date",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "clickView_resourceName",
+            "fields": [],
+            "alias": "clickView_resourceName",
+            "length": 256,
+            "fieldName": "clickView_resourceName",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "clickView_locationOfPresence_country",
+            "fields": [],
+            "alias": "clickView_locationOfPresence_country",
+            "length": 32,
+            "fieldName": "clickView_locationOfPresence_country",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "clickView_gclid",
+            "fields": [],
+            "alias": "clickView_gclid",
+            "length": 128,
+            "fieldName": "clickView_gclid",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "clickView_pageNumber",
+            "fields": [],
+            "alias": "clickView_pageNumber",
+            "length": 1,
+            "fieldName": "clickView_pageNumber",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "clickView_adGroupAd",
+            "fields": [],
+            "alias": "clickView_adGroupAd",
+            "length": 64,
+            "fieldName": "clickView_adGroupAd",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "customer_id",
+            "fields": [],
+            "alias": "customer_id",
+            "length": 8589934592,
+            "fieldName": "customer_id",
+            "mode": "NULLABLE",
+            "type": "BIGINT"
+          },
+          {
+            "name": "customer_descriptiveName",
+            "fields": [],
+            "alias": "customer_descriptiveName",
+            "length": 32,
+            "fieldName": "customer_descriptiveName",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "clickView_locationOfPresence_city",
+            "fields": [],
+            "alias": "clickView_locationOfPresence_city",
+            "length": 32,
+            "fieldName": "clickView_locationOfPresence_city",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          }
+        ],
+        "connection_type": "postgres"
+      },
+      "schema_name": "<YOUR_SCHEMA_NAME>",
+      "analyze_table": true
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

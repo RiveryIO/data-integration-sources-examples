@@ -1,0 +1,120 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "legacy_custom_report_google_ads_change_status_s3_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T13:59:53.519000Z",
+    "last_updated_at": "2026-12-29T13:59:53.519000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "google_ads_connection_copied",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "utc_offset": 0,
+        "accounts": [],
+        "filters": [],
+        "fz_partition": "d",
+        "connection_type": "google_ads",
+        "interval_time": "daily",
+        "last_days": 0,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "interval_size": 1,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "gzipTypeMust": null,
+        "start_date": "2025-08-03 14:38:51.408000",
+        "extract_method": "increment",
+        "end_date": null,
+        "quote": "\"",
+        "accounts_manual": true,
+        "required_mapping_flag": true,
+        "fz_batched": true,
+        "report": "change_status",
+        "time_period": "yesterday",
+        "report_field_list": [
+          {
+            "category": "ATTRIBUTE",
+            "parent": "change_status",
+            "type": "RESOURCE_NAME",
+            "name": "change_status.resource_name",
+            "selectableWith": []
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "change_status.resource_type",
+            "parent": "change_status"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "DATE",
+            "name": "change_status.last_change_date_time",
+            "parent": "change_status"
+          }
+        ],
+        "increment_field": "change_status.last_change_date_time",
+        "delimiter": ",",
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ]
+      }
+    },
+    "target": {
+      "name": "s3",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": null,
+      "path": "<YOUR_PATH>",
+      "partitioned_kind": "by_day",
+      "fz_loading_mode": "auto-period",
+      "convert_file_type": null,
+      "bucket_name": "<YOUR_BUCKET_NAME>"
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

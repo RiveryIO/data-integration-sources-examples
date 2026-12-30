@@ -1,0 +1,494 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "legacy_custom_report_intercom_companies_databricks_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:41:11.778000Z",
+    "last_updated_at": "2026-12-29T12:41:11.778000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "intercom",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "intercom",
+        "extract_method": "all",
+        "quote": "\"",
+        "required_mapping_flag": false,
+        "delimiter": ",",
+        "fz_partition": "d",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "report": "companies",
+        "gzipTypeMust": null
+      }
+    },
+    "target": {
+      "name": "databricks",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "type",
+            "type": "STRING",
+            "alias": "type",
+            "mode": "NULLABLE",
+            "fieldName": "type",
+            "fields": [],
+            "id": "type"
+          },
+          {
+            "name": "company_id",
+            "type": "STRING",
+            "alias": "company_id",
+            "mode": "NULLABLE",
+            "fieldName": "company_id",
+            "fields": [],
+            "id": "company_id"
+          },
+          {
+            "name": "id",
+            "type": "STRING",
+            "alias": "id",
+            "mode": "NULLABLE",
+            "fieldName": "id",
+            "fields": [],
+            "id": "id"
+          },
+          {
+            "name": "app_id",
+            "type": "STRING",
+            "alias": "app_id",
+            "mode": "NULLABLE",
+            "fieldName": "app_id",
+            "fields": [],
+            "id": "app_id"
+          },
+          {
+            "name": "name",
+            "type": "STRING",
+            "alias": "name",
+            "mode": "NULLABLE",
+            "fieldName": "name",
+            "fields": [],
+            "id": "name"
+          },
+          {
+            "name": "created_at",
+            "type": "INTEGER",
+            "alias": "created_at",
+            "mode": "NULLABLE",
+            "fieldName": "created_at",
+            "fields": [],
+            "id": "created_at"
+          },
+          {
+            "name": "updated_at",
+            "type": "INTEGER",
+            "alias": "updated_at",
+            "mode": "NULLABLE",
+            "fieldName": "updated_at",
+            "fields": [],
+            "id": "updated_at"
+          },
+          {
+            "name": "last_request_at",
+            "type": "INTEGER",
+            "alias": "last_request_at",
+            "mode": "NULLABLE",
+            "fieldName": "last_request_at",
+            "fields": [],
+            "id": "last_request_at"
+          },
+          {
+            "name": "monthly_spend",
+            "type": "INTEGER",
+            "alias": "monthly_spend",
+            "mode": "NULLABLE",
+            "fieldName": "monthly_spend",
+            "fields": [],
+            "id": "monthly_spend"
+          },
+          {
+            "name": "session_count",
+            "type": "INTEGER",
+            "alias": "session_count",
+            "mode": "NULLABLE",
+            "fieldName": "session_count",
+            "fields": [],
+            "id": "session_count"
+          },
+          {
+            "name": "user_count",
+            "type": "INTEGER",
+            "alias": "user_count",
+            "mode": "NULLABLE",
+            "fieldName": "user_count",
+            "fields": [],
+            "id": "user_count"
+          },
+          {
+            "name": "industry",
+            "type": "STRING",
+            "alias": "industry",
+            "mode": "NULLABLE",
+            "fieldName": "industry",
+            "fields": [],
+            "id": "industry"
+          },
+          {
+            "name": "tags",
+            "type": "VARIANT",
+            "alias": "tags",
+            "mode": "NULLABLE",
+            "fieldName": "tags",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 8,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "id": "tags"
+          },
+          {
+            "name": "segments",
+            "type": "VARIANT",
+            "alias": "segments",
+            "mode": "NULLABLE",
+            "fieldName": "segments",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 16,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "id": "segments"
+          },
+          {
+            "name": "plan",
+            "type": "VARIANT",
+            "alias": "plan",
+            "mode": "NULLABLE",
+            "fieldName": "plan",
+            "fields": [],
+            "id": "plan"
+          },
+          {
+            "name": "custom_attributes",
+            "type": "VARIANT",
+            "alias": "custom_attributes",
+            "mode": "NULLABLE",
+            "fieldName": "custom_attributes",
+            "fields": [],
+            "id": "custom_attributes"
+          },
+          {
+            "name": "size",
+            "type": "INTEGER",
+            "alias": "size",
+            "mode": "NULLABLE",
+            "fieldName": "size",
+            "fields": [],
+            "id": "size"
+          },
+          {
+            "name": "website",
+            "type": "STRING",
+            "alias": "website",
+            "mode": "NULLABLE",
+            "fieldName": "website",
+            "fields": [],
+            "id": "website"
+          }
+        ],
+        "sql_dialect": "standard",
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": "TIMESTAMP",
+        "partition_granularity": "DAY",
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "strip_outer_array": true,
+        "skip_loaded_files": false,
+        "header": 1,
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "sync_schema_back": true,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1779588053773,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [
+          "type",
+          "industry"
+        ],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "name": "type",
+            "fields": [],
+            "alias": "type",
+            "length": 8,
+            "fieldName": "type",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "company_id",
+            "fields": [],
+            "alias": "company_id",
+            "length": 64,
+            "fieldName": "company_id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "id",
+            "fields": [],
+            "alias": "id",
+            "length": 32,
+            "fieldName": "id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "app_id",
+            "fields": [],
+            "alias": "app_id",
+            "length": 8,
+            "fieldName": "app_id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "name",
+            "fields": [],
+            "alias": "name",
+            "length": 128,
+            "fieldName": "name",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "created_at",
+            "fields": [],
+            "alias": "created_at",
+            "length": 2147483648,
+            "fieldName": "created_at",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "updated_at",
+            "fields": [],
+            "alias": "updated_at",
+            "length": 2147483648,
+            "fieldName": "updated_at",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "last_request_at",
+            "fields": [],
+            "alias": "last_request_at",
+            "length": 2147483648,
+            "fieldName": "last_request_at",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "monthly_spend",
+            "fields": [],
+            "alias": "monthly_spend",
+            "length": 8,
+            "fieldName": "monthly_spend",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "session_count",
+            "fields": [],
+            "alias": "session_count",
+            "length": 8,
+            "fieldName": "session_count",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "user_count",
+            "fields": [],
+            "alias": "user_count",
+            "length": 1,
+            "fieldName": "user_count",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "industry",
+            "fields": [],
+            "alias": "industry",
+            "length": 256,
+            "fieldName": "industry",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "tags",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 8,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "alias": "tags",
+            "fieldName": "tags",
+            "mode": "NULLABLE",
+            "type": "VARIANT"
+          },
+          {
+            "name": "segments",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 16,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "STRING"
+              }
+            ],
+            "alias": "segments",
+            "fieldName": "segments",
+            "mode": "NULLABLE",
+            "type": "VARIANT"
+          },
+          {
+            "name": "plan",
+            "fields": [],
+            "alias": "plan",
+            "fieldName": "plan",
+            "mode": "NULLABLE",
+            "type": "VARIANT"
+          },
+          {
+            "name": "custom_attributes",
+            "fields": [],
+            "alias": "custom_attributes",
+            "fieldName": "custom_attributes",
+            "mode": "NULLABLE",
+            "type": "VARIANT"
+          },
+          {
+            "name": "size",
+            "fields": [],
+            "alias": "size",
+            "length": 262144,
+            "fieldName": "size",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "website",
+            "fields": [],
+            "alias": "website",
+            "length": 64,
+            "fieldName": "website",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          }
+        ]
+      },
+      "catalog_name": "<YOUR_CATALOG_NAME>",
+      "schema_name": "<YOUR_SCHEMA_NAME>",
+      "store_in_custom_location": null,
+      "custom_location_type": null,
+      "custom_location_path": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

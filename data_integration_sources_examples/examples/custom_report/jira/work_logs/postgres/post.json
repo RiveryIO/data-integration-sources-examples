@@ -1,0 +1,984 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "jira_worklogs_postgres_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-09-27T12:53:11.306000Z",
+    "last_updated_at": "2026-09-27T12:53:11.306000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "jira",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "jira",
+        "end_date": null,
+        "use_strict_datatypes": false,
+        "quote": "\"",
+        "required_mapping_flag": false,
+        "utc_offset": 0,
+        "fz_partition": "d",
+        "keep_raw_customfields": false,
+        "delimiter": ",",
+        "interval_time": "dont_split",
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "report": "work_logs",
+        "time_period": "date_range",
+        "gzipTypeMust": null,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "start_date": "2026-07-29 00:00:00",
+        "updated_work_logs": [
+          "<UPDATED_WORK_LOGS — empty means all worklogs, but only if start_date is also left empty. Each entry looks like: {\"id\": <ID>, \"name\": <NAME>}.>"
+        ],
+        "is_fields_description_content_string": false
+      }
+    },
+    "target": {
+      "name": "postgres_rds",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "self",
+            "type": "VARCHAR",
+            "alias": "self",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "self",
+            "id": "self"
+          },
+          {
+            "name": "comment",
+            "type": "JSON",
+            "alias": "comment",
+            "mode": "NULLABLE",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 4,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "version",
+                "fields": [],
+                "alias": "version",
+                "length": 1,
+                "fieldName": "version",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "content",
+                "fields": [
+                  {
+                    "name": "type",
+                    "fields": [],
+                    "alias": "type",
+                    "length": 8,
+                    "fieldName": "type",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  },
+                  {
+                    "name": "content",
+                    "fields": [
+                      {
+                        "name": "type",
+                        "fields": [],
+                        "alias": "type",
+                        "length": 8,
+                        "fieldName": "type",
+                        "mode": "NULLABLE",
+                        "type": "VARCHAR"
+                      },
+                      {
+                        "name": "content",
+                        "fields": [
+                          {
+                            "name": "type",
+                            "fields": [],
+                            "alias": "type",
+                            "length": 8,
+                            "fieldName": "type",
+                            "mode": "NULLABLE",
+                            "type": "VARCHAR"
+                          },
+                          {
+                            "name": "content",
+                            "fields": [
+                              {
+                                "name": "type",
+                                "fields": [],
+                                "alias": "type",
+                                "length": 8,
+                                "fieldName": "type",
+                                "mode": "NULLABLE",
+                                "type": "VARCHAR"
+                              },
+                              {
+                                "name": "text",
+                                "fields": [],
+                                "alias": "text",
+                                "length": 8,
+                                "fieldName": "text",
+                                "mode": "NULLABLE",
+                                "type": "VARCHAR"
+                              }
+                            ],
+                            "alias": "content",
+                            "fieldName": "content",
+                            "mode": "REPEATED",
+                            "type": "VARCHAR"
+                          }
+                        ],
+                        "alias": "content",
+                        "fieldName": "content",
+                        "mode": "REPEATED",
+                        "type": "VARCHAR"
+                      },
+                      {
+                        "name": "text",
+                        "fields": [],
+                        "alias": "text",
+                        "length": 8,
+                        "fieldName": "text",
+                        "mode": "NULLABLE",
+                        "type": "VARCHAR"
+                      },
+                      {
+                        "name": "attrs",
+                        "fields": [
+                          {
+                            "name": "url",
+                            "fields": [],
+                            "alias": "url",
+                            "length": 8,
+                            "fieldName": "url",
+                            "mode": "NULLABLE",
+                            "type": "VARCHAR"
+                          }
+                        ],
+                        "alias": "attrs",
+                        "fieldName": "attrs",
+                        "mode": "NULLABLE",
+                        "type": "VARCHAR"
+                      }
+                    ],
+                    "alias": "content",
+                    "fieldName": "content",
+                    "mode": "REPEATED",
+                    "type": "VARCHAR"
+                  }
+                ],
+                "alias": "content",
+                "length": 512,
+                "fieldName": "content",
+                "mode": "REPEATED",
+                "type": "VARCHAR"
+              }
+            ],
+            "fieldName": "comment",
+            "id": "comment"
+          },
+          {
+            "name": "created",
+            "type": "VARCHAR",
+            "alias": "created",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "created",
+            "id": "created"
+          },
+          {
+            "name": "updated",
+            "type": "VARCHAR",
+            "alias": "updated",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "updated",
+            "id": "updated"
+          },
+          {
+            "name": "started",
+            "type": "VARCHAR",
+            "alias": "started",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "started",
+            "id": "started"
+          },
+          {
+            "name": "timespent",
+            "type": "VARCHAR",
+            "alias": "timespent",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "timespent",
+            "id": "timespent"
+          },
+          {
+            "name": "timespentseconds",
+            "type": "INTEGER",
+            "alias": "timespentseconds",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "timespentseconds",
+            "id": "timespentseconds"
+          },
+          {
+            "name": "id",
+            "type": "VARCHAR",
+            "alias": "id",
+            "mode": "NULLABLE",
+            "is_key": false,
+            "fields": [],
+            "fieldName": "id",
+            "id": "id"
+          },
+          {
+            "name": "issueid",
+            "type": "VARCHAR",
+            "alias": "issueid",
+            "mode": "NULLABLE",
+            "fields": [],
+            "fieldName": "issueid",
+            "id": "issueid"
+          },
+          {
+            "name": "author",
+            "type": "JSON",
+            "alias": "author",
+            "mode": "NULLABLE",
+            "fields": [
+              {
+                "name": "self",
+                "fields": [],
+                "alias": "self",
+                "length": 256,
+                "fieldName": "self",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "accountid",
+                "fields": [],
+                "alias": "accountid",
+                "length": 128,
+                "fieldName": "accountid",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "avatarurls",
+                "fields": [
+                  {
+                    "name": "_48x48",
+                    "fields": [],
+                    "alias": "_48x48",
+                    "length": 128,
+                    "fieldName": "_48x48",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  },
+                  {
+                    "name": "_24x24",
+                    "fields": [],
+                    "alias": "_24x24",
+                    "length": 128,
+                    "fieldName": "_24x24",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  },
+                  {
+                    "name": "_16x16",
+                    "fields": [],
+                    "alias": "_16x16",
+                    "length": 128,
+                    "fieldName": "_16x16",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  },
+                  {
+                    "name": "_32x32",
+                    "fields": [],
+                    "alias": "_32x32",
+                    "length": 128,
+                    "fieldName": "_32x32",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  }
+                ],
+                "alias": "avatarurls",
+                "fieldName": "avatarurls",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "displayname",
+                "fields": [],
+                "alias": "displayname",
+                "length": 16,
+                "fieldName": "displayname",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "active",
+                "fields": [],
+                "alias": "active",
+                "length": 8,
+                "fieldName": "active",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "timezone",
+                "fields": [],
+                "alias": "timezone",
+                "length": 8,
+                "fieldName": "timezone",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "accounttype",
+                "fields": [],
+                "alias": "accounttype",
+                "length": 8,
+                "fieldName": "accounttype",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              }
+            ],
+            "fieldName": "author",
+            "id": "author"
+          },
+          {
+            "name": "updateauthor",
+            "type": "JSON",
+            "alias": "updateauthor",
+            "mode": "NULLABLE",
+            "fields": [
+              {
+                "name": "self",
+                "fields": [],
+                "alias": "self",
+                "length": 256,
+                "fieldName": "self",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "accountid",
+                "fields": [],
+                "alias": "accountid",
+                "length": 128,
+                "fieldName": "accountid",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "avatarurls",
+                "fields": [
+                  {
+                    "name": "_48x48",
+                    "fields": [],
+                    "alias": "_48x48",
+                    "length": 128,
+                    "fieldName": "_48x48",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  },
+                  {
+                    "name": "_24x24",
+                    "fields": [],
+                    "alias": "_24x24",
+                    "length": 128,
+                    "fieldName": "_24x24",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  },
+                  {
+                    "name": "_16x16",
+                    "fields": [],
+                    "alias": "_16x16",
+                    "length": 128,
+                    "fieldName": "_16x16",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  },
+                  {
+                    "name": "_32x32",
+                    "fields": [],
+                    "alias": "_32x32",
+                    "length": 128,
+                    "fieldName": "_32x32",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  }
+                ],
+                "alias": "avatarurls",
+                "fieldName": "avatarurls",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "displayname",
+                "fields": [],
+                "alias": "displayname",
+                "length": 16,
+                "fieldName": "displayname",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "active",
+                "fields": [],
+                "alias": "active",
+                "length": 8,
+                "fieldName": "active",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "timezone",
+                "fields": [],
+                "alias": "timezone",
+                "length": 8,
+                "fieldName": "timezone",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "accounttype",
+                "fields": [],
+                "alias": "accounttype",
+                "length": 8,
+                "fieldName": "accounttype",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              }
+            ],
+            "fieldName": "updateauthor",
+            "id": "updateauthor"
+          }
+        ],
+        "sql_dialect": null,
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": null,
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "sync_schema_back": false,
+        "compression": false,
+        "analyze_tables": true,
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "quote": "\"",
+        "allow_quoted_new_line": true,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "header": 1,
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "max_bad_records": 0,
+        "recreate_keys": false,
+        "mapping_order": [],
+        "source_mapping": [
+          {
+            "name": "self",
+            "fields": [],
+            "alias": "self",
+            "length": 128,
+            "fieldName": "self",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "comment",
+            "fields": [
+              {
+                "name": "type",
+                "fields": [],
+                "alias": "type",
+                "length": 4,
+                "fieldName": "type",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "version",
+                "fields": [],
+                "alias": "version",
+                "length": 1,
+                "fieldName": "version",
+                "mode": "NULLABLE",
+                "type": "INTEGER"
+              },
+              {
+                "name": "content",
+                "fields": [
+                  {
+                    "name": "type",
+                    "fields": [],
+                    "alias": "type",
+                    "length": 8,
+                    "fieldName": "type",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  },
+                  {
+                    "name": "content",
+                    "fields": [
+                      {
+                        "name": "type",
+                        "fields": [],
+                        "alias": "type",
+                        "length": 8,
+                        "fieldName": "type",
+                        "mode": "NULLABLE",
+                        "type": "VARCHAR"
+                      },
+                      {
+                        "name": "content",
+                        "fields": [
+                          {
+                            "name": "type",
+                            "fields": [],
+                            "alias": "type",
+                            "length": 8,
+                            "fieldName": "type",
+                            "mode": "NULLABLE",
+                            "type": "VARCHAR"
+                          },
+                          {
+                            "name": "content",
+                            "fields": [
+                              {
+                                "name": "type",
+                                "fields": [],
+                                "alias": "type",
+                                "length": 8,
+                                "fieldName": "type",
+                                "mode": "NULLABLE",
+                                "type": "VARCHAR"
+                              },
+                              {
+                                "name": "text",
+                                "fields": [],
+                                "alias": "text",
+                                "length": 8,
+                                "fieldName": "text",
+                                "mode": "NULLABLE",
+                                "type": "VARCHAR"
+                              }
+                            ],
+                            "alias": "content",
+                            "fieldName": "content",
+                            "mode": "REPEATED",
+                            "type": "VARCHAR"
+                          }
+                        ],
+                        "alias": "content",
+                        "fieldName": "content",
+                        "mode": "REPEATED",
+                        "type": "VARCHAR"
+                      },
+                      {
+                        "name": "text",
+                        "fields": [],
+                        "alias": "text",
+                        "length": 8,
+                        "fieldName": "text",
+                        "mode": "NULLABLE",
+                        "type": "VARCHAR"
+                      },
+                      {
+                        "name": "attrs",
+                        "fields": [
+                          {
+                            "name": "url",
+                            "fields": [],
+                            "alias": "url",
+                            "length": 8,
+                            "fieldName": "url",
+                            "mode": "NULLABLE",
+                            "type": "VARCHAR"
+                          }
+                        ],
+                        "alias": "attrs",
+                        "fieldName": "attrs",
+                        "mode": "NULLABLE",
+                        "type": "VARCHAR"
+                      }
+                    ],
+                    "alias": "content",
+                    "fieldName": "content",
+                    "mode": "REPEATED",
+                    "type": "VARCHAR"
+                  }
+                ],
+                "alias": "content",
+                "length": 512,
+                "fieldName": "content",
+                "mode": "REPEATED",
+                "type": "VARCHAR"
+              }
+            ],
+            "alias": "comment",
+            "fieldName": "comment",
+            "mode": "NULLABLE",
+            "type": "JSON"
+          },
+          {
+            "name": "created",
+            "fields": [],
+            "alias": "created",
+            "length": 32,
+            "fieldName": "created",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "updated",
+            "fields": [],
+            "alias": "updated",
+            "length": 32,
+            "fieldName": "updated",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "started",
+            "fields": [],
+            "alias": "started",
+            "length": 32,
+            "fieldName": "started",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "timespent",
+            "fields": [],
+            "alias": "timespent",
+            "length": 4,
+            "fieldName": "timespent",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "timespentseconds",
+            "fields": [],
+            "alias": "timespentseconds",
+            "length": 8192,
+            "fieldName": "timespentseconds",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "id",
+            "fields": [],
+            "alias": "id",
+            "length": 8,
+            "fieldName": "id",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "issueid",
+            "fields": [],
+            "alias": "issueid",
+            "length": 8,
+            "fieldName": "issueid",
+            "mode": "NULLABLE",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "author",
+            "fields": [
+              {
+                "name": "self",
+                "fields": [],
+                "alias": "self",
+                "length": 256,
+                "fieldName": "self",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "accountid",
+                "fields": [],
+                "alias": "accountid",
+                "length": 128,
+                "fieldName": "accountid",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "avatarurls",
+                "fields": [
+                  {
+                    "name": "_48x48",
+                    "fields": [],
+                    "alias": "_48x48",
+                    "length": 128,
+                    "fieldName": "_48x48",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  },
+                  {
+                    "name": "_24x24",
+                    "fields": [],
+                    "alias": "_24x24",
+                    "length": 128,
+                    "fieldName": "_24x24",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  },
+                  {
+                    "name": "_16x16",
+                    "fields": [],
+                    "alias": "_16x16",
+                    "length": 128,
+                    "fieldName": "_16x16",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  },
+                  {
+                    "name": "_32x32",
+                    "fields": [],
+                    "alias": "_32x32",
+                    "length": 128,
+                    "fieldName": "_32x32",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  }
+                ],
+                "alias": "avatarurls",
+                "fieldName": "avatarurls",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "displayname",
+                "fields": [],
+                "alias": "displayname",
+                "length": 16,
+                "fieldName": "displayname",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "active",
+                "fields": [],
+                "alias": "active",
+                "length": 8,
+                "fieldName": "active",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "timezone",
+                "fields": [],
+                "alias": "timezone",
+                "length": 8,
+                "fieldName": "timezone",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "accounttype",
+                "fields": [],
+                "alias": "accounttype",
+                "length": 8,
+                "fieldName": "accounttype",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              }
+            ],
+            "alias": "author",
+            "fieldName": "author",
+            "mode": "NULLABLE",
+            "type": "JSON"
+          },
+          {
+            "name": "updateauthor",
+            "fields": [
+              {
+                "name": "self",
+                "fields": [],
+                "alias": "self",
+                "length": 256,
+                "fieldName": "self",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "accountid",
+                "fields": [],
+                "alias": "accountid",
+                "length": 128,
+                "fieldName": "accountid",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "avatarurls",
+                "fields": [
+                  {
+                    "name": "_48x48",
+                    "fields": [],
+                    "alias": "_48x48",
+                    "length": 128,
+                    "fieldName": "_48x48",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  },
+                  {
+                    "name": "_24x24",
+                    "fields": [],
+                    "alias": "_24x24",
+                    "length": 128,
+                    "fieldName": "_24x24",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  },
+                  {
+                    "name": "_16x16",
+                    "fields": [],
+                    "alias": "_16x16",
+                    "length": 128,
+                    "fieldName": "_16x16",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  },
+                  {
+                    "name": "_32x32",
+                    "fields": [],
+                    "alias": "_32x32",
+                    "length": 128,
+                    "fieldName": "_32x32",
+                    "mode": "NULLABLE",
+                    "type": "VARCHAR"
+                  }
+                ],
+                "alias": "avatarurls",
+                "fieldName": "avatarurls",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "displayname",
+                "fields": [],
+                "alias": "displayname",
+                "length": 16,
+                "fieldName": "displayname",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "active",
+                "fields": [],
+                "alias": "active",
+                "length": 8,
+                "fieldName": "active",
+                "mode": "NULLABLE",
+                "type": "BOOLEAN"
+              },
+              {
+                "name": "timezone",
+                "fields": [],
+                "alias": "timezone",
+                "length": 8,
+                "fieldName": "timezone",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              },
+              {
+                "name": "accounttype",
+                "fields": [],
+                "alias": "accounttype",
+                "length": 8,
+                "fieldName": "accounttype",
+                "mode": "NULLABLE",
+                "type": "VARCHAR"
+              }
+            ],
+            "alias": "updateauthor",
+            "fieldName": "updateauthor",
+            "mode": "NULLABLE",
+            "type": "JSON"
+          }
+        ],
+        "start_date": 1790513632894
+      },
+      "schema_name": "<YOUR_SCHEMA_NAME>",
+      "analyze_table": true
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{DEFAULT_EMAIL_GROUP}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{DEFAULT_EMAIL_GROUP}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{DEFAULT_EMAIL_GROUP}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": "0 0/1 1/1 * *",
+      "is_enabled": false
+    }
+  ]
+}

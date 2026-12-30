@@ -1,0 +1,219 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "legacy_custom_report_google_ads_asset_group_asset_s3_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:43:50.242000Z",
+    "last_updated_at": "2026-12-29T12:43:50.242000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "google_ads_connection_copied",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "google_ads",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "is_convert_file": false,
+        "accounts": [],
+        "filters": [
+          {
+            "operator": "=",
+            "field": {
+              "name": "asset_group.status",
+              "filterable": true,
+              "is_repeated": false,
+              "values": [
+                "ENABLED",
+                "PAUSED",
+                "REMOVED",
+                "UNKNOWN",
+                "UNSPECIFIED"
+              ],
+              "operator_type": "ENUM",
+              "type": "ENUM",
+              "format_type": "list"
+            },
+            "value": "ENABLED"
+          },
+          {
+            "operator": "=",
+            "field": {
+              "name": "campaign.status",
+              "filterable": true,
+              "is_repeated": false,
+              "values": [
+                "ENABLED",
+                "PAUSED",
+                "REMOVED",
+                "UNKNOWN",
+                "UNSPECIFIED"
+              ],
+              "operator_type": "ENUM",
+              "type": "ENUM",
+              "format_type": "list"
+            },
+            "value": "ENABLED"
+          },
+          {
+            "operator": "=",
+            "field": {
+              "name": "campaign.advertising_channel_type",
+              "filterable": true,
+              "is_repeated": false,
+              "values": [
+                "DISCOVERY",
+                "DISPLAY",
+                "HOTEL",
+                "LOCAL",
+                "LOCAL_SERVICES",
+                "MULTI_CHANNEL",
+                "PERFORMANCE_MAX",
+                "SEARCH",
+                "SHOPPING",
+                "SMART",
+                "TRAVEL",
+                "UNKNOWN",
+                "UNSPECIFIED",
+                "VIDEO"
+              ],
+              "operator_type": "ENUM",
+              "type": "ENUM",
+              "format_type": "list"
+            },
+            "value": "PERFORMANCE_MAX"
+          }
+        ],
+        "interval_time": "daily",
+        "interval_size": 1,
+        "start_date": "2023-10-03 10:01:21.752000",
+        "utc_offset": 0,
+        "extract_method": "all",
+        "accounts_manual": true,
+        "required_mapping_flag": false,
+        "report": "asset_group_asset",
+        "time_period": "date_range",
+        "report_field_list": [
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "campaign.name",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "asset_group.name",
+            "parent": "asset_group"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "asset_group.id",
+            "parent": "asset_group"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "asset.resource_name",
+            "parent": "asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "asset_group_asset.field_type",
+            "parent": "asset_group_asset"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "asset_group.ad_strength",
+            "parent": "asset_group"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "asset_group.status",
+            "parent": "asset_group"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "asset.source",
+            "parent": "asset"
+          }
+        ],
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ]
+      }
+    },
+    "target": {
+      "name": "s3",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": null,
+      "path": "<YOUR_PATH>",
+      "partitioned_kind": "by_day",
+      "fz_loading_mode": "auto-period",
+      "convert_file_type": null,
+      "bucket_name": "<YOUR_BUCKET_NAME>"
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

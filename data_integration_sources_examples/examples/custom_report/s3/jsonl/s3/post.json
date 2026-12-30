@@ -1,0 +1,158 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "My First River_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2018-01-01T08:17:09.110000Z",
+    "last_updated_at": "2026-12-29T12:23:31.051000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "fb_social",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "feed",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "fb_social",
+        "feed_report_tree": [
+          {
+            "checked": true,
+            "nodes": [
+              {
+                "checked": true,
+                "nodes": [
+                  {
+                    "checked": false,
+                    "type": "reactions",
+                    "id": "_reactions2",
+                    "fields": []
+                  },
+                  {
+                    "type": "comments",
+                    "nodes": [
+                      {
+                        "type": "reactions",
+                        "checked": false,
+                        "id": "reactions3",
+                        "fields": []
+                      }
+                    ],
+                    "checked": false,
+                    "id": "_comments2",
+                    "fields": []
+                  }
+                ],
+                "type": "comments",
+                "id": "comments1",
+                "fields": [
+                  "id",
+                  "from",
+                  "message"
+                ]
+              },
+              {
+                "type": "reactions",
+                "checked": false,
+                "id": "_reactions0",
+                "fields": []
+              }
+            ],
+            "type": "feed",
+            "id": "_feed",
+            "fields": [
+              "id",
+              "from",
+              "message"
+            ]
+          }
+        ],
+        "end_date": null,
+        "quote": "\"",
+        "required_mapping_flag": true,
+        "delimiter": ",",
+        "fz_partition": "d",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "pages_fields": [
+          "id",
+          "name"
+        ],
+        "api_results": {
+          "status": "D",
+          "error_msg": null,
+          "run_uuid": "<YOUR_RUN_UUID>",
+          "run_time": 2.1200900077819824,
+          "increment_info": {
+            "increment_field": "last_end_date",
+            "increment_value": "2018-01-01 08:43:49.172000"
+          },
+          "all_data": 2,
+          "additional_info": null,
+          "all_ok": true,
+          "output_files": [
+            "<YOUR_OUTPUT_FILES>"
+          ]
+        },
+        "time_period": "month_to_date",
+        "start_date": "2018-01-01 08:43:49.172000",
+        "utc_offset": 0
+      }
+    },
+    "target": {
+      "name": "s3",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": null,
+      "path": "<YOUR_PATH>",
+      "partitioned_kind": "by_day",
+      "fz_loading_mode": "auto-period",
+      "convert_file_type": null,
+      "bucket_name": "<YOUR_BUCKET_NAME>"
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

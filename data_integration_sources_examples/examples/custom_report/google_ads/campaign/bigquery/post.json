@@ -1,0 +1,603 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "ods_google_ads_campaign_start_io_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2021-07-06T09:25:44.949000Z",
+    "last_updated_at": "2026-12-30T08:11:52.413000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "google_ads_connection_copied",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "accounts": [],
+        "filters": [],
+        "last_days": 30,
+        "connection_type": "google_ads",
+        "interval_time": "monthly",
+        "fz_partition": "d",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "interval_size": 1,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "gzipTypeMust": null,
+        "start_date": "2022-01-03 06:02:56.909000",
+        "utc_offset": 0,
+        "extract_method": "increment",
+        "end_date": null,
+        "quote": "\"",
+        "accounts_manual": true,
+        "required_mapping_flag": false,
+        "fz_batched": true,
+        "report": "campaign",
+        "time_period": "date_range",
+        "report_field_list": [
+          {
+            "category": "ATTRIBUTE",
+            "parent": "customer",
+            "type": "STRING",
+            "name": "customer.descriptive_name",
+            "selectableWith": []
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "campaign.name",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "campaign.id",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "campaign.status",
+            "parent": "campaign"
+          },
+          {
+            "category": "SEGMENT",
+            "type": "DATE",
+            "name": "segments.date",
+            "parent": "segments"
+          },
+          {
+            "category": "SEGMENT",
+            "type": "ENUM",
+            "name": "segments.ad_network_type",
+            "parent": "segments"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "RESOURCE_NAME",
+            "name": "campaign.campaign_budget",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "campaign_budget.name",
+            "parent": "campaign_budget"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "STRING",
+            "name": "bidding_strategy.name",
+            "parent": "bidding_strategy"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "bidding_strategy.type",
+            "parent": "bidding_strategy"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "DATE",
+            "name": "campaign.start_date_time",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "DATE",
+            "name": "campaign.end_date_time",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "campaign.advertising_channel_type",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "campaign.advertising_channel_sub_type",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "campaign.app_campaign_setting.bidding_strategy_goal_type",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "campaign.optimization_goal_setting.optimization_goal_types",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "campaign_budget.amount_micros",
+            "parent": "campaign_budget"
+          }
+        ],
+        "increment_field": "segments.date",
+        "delimiter": ",",
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ]
+      }
+    },
+    "target": {
+      "name": "bigquery",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "biddingStrategy_name",
+            "type": "STRING",
+            "alias": "biddingStrategy_name",
+            "fields": [],
+            "id": "biddingStrategy_name",
+            "fieldName": "biddingStrategy_name"
+          },
+          {
+            "name": "biddingStrategy_type",
+            "type": "STRING",
+            "alias": "biddingStrategy_type",
+            "fields": [],
+            "id": "biddingStrategy_type",
+            "fieldName": "biddingStrategy_type"
+          },
+          {
+            "name": "campaignBudget_name",
+            "type": "STRING",
+            "alias": "campaignBudget_name",
+            "fields": [],
+            "id": "campaignBudget_name",
+            "fieldName": "campaignBudget_name"
+          },
+          {
+            "name": "campaign_advertisingChannelSubType",
+            "type": "STRING",
+            "alias": "campaign_advertisingChannelSubType",
+            "fields": [],
+            "id": "campaign_advertisingChannelSubType",
+            "fieldName": "campaign_advertisingChannelSubType"
+          },
+          {
+            "name": "campaign_advertisingChannelType",
+            "type": "STRING",
+            "alias": "campaign_advertisingChannelType",
+            "fields": [],
+            "id": "campaign_advertisingChannelType",
+            "fieldName": "campaign_advertisingChannelType"
+          },
+          {
+            "name": "campaign_campaignBudget",
+            "type": "STRING",
+            "alias": "campaign_campaignBudget",
+            "fields": [],
+            "id": "campaign_campaignBudget",
+            "fieldName": "campaign_campaignBudget"
+          },
+          {
+            "name": "campaign_endDate",
+            "type": "DATE",
+            "alias": "campaign_endDate",
+            "fields": [],
+            "id": "campaign_endDate",
+            "fieldName": "campaign_endDate"
+          },
+          {
+            "name": "campaign_id",
+            "type": "INTEGER",
+            "alias": "campaign_id",
+            "is_key": true,
+            "fields": [],
+            "id": "campaign_id",
+            "fieldName": "campaign_id"
+          },
+          {
+            "name": "campaign_name",
+            "type": "STRING",
+            "alias": "campaign_name",
+            "fields": [],
+            "id": "campaign_name",
+            "fieldName": "campaign_name"
+          },
+          {
+            "name": "campaign_startDate",
+            "type": "DATE",
+            "alias": "campaign_startDate",
+            "fields": [],
+            "id": "campaign_startDate",
+            "fieldName": "campaign_startDate"
+          },
+          {
+            "name": "campaign_status",
+            "type": "STRING",
+            "alias": "campaign_status",
+            "fields": [],
+            "id": "campaign_status",
+            "fieldName": "campaign_status"
+          },
+          {
+            "name": "customer_descriptiveName",
+            "type": "STRING",
+            "alias": "customer_descriptiveName",
+            "fields": [],
+            "id": "customer_descriptiveName",
+            "fieldName": "customer_descriptiveName"
+          },
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "alias": "customer_id",
+            "fields": [],
+            "id": "customer_id",
+            "fieldName": "customer_id"
+          },
+          {
+            "name": "segments_adNetworkType",
+            "type": "STRING",
+            "alias": "segments_adNetworkType",
+            "fields": [],
+            "id": "segments_adNetworkType",
+            "fieldName": "segments_adNetworkType"
+          },
+          {
+            "name": "segments_date",
+            "type": "DATE",
+            "alias": "segments_date",
+            "is_key": true,
+            "fields": [],
+            "id": "segments_date",
+            "fieldName": "segments_date"
+          },
+          {
+            "name": "campaign_appCampaignSetting_biddingStrategyGoalType",
+            "type": "STRING",
+            "alias": "campaign_appCampaignSetting_biddingStrategyGoalType",
+            "fields": [],
+            "id": "campaign_appCampaignSetting_biddingStrategyGoalType",
+            "fieldName": "campaign_appCampaignSetting_biddingStrategyGoalType"
+          },
+          {
+            "name": "campaign_optimizationGoalSetting_optimizationGoalTypes",
+            "type": "STRING",
+            "alias": "campaign_optimizationGoalSetting_optimizationGoalTypes",
+            "mode": "REPEATED",
+            "fields": [],
+            "id": "campaign_optimizationGoalSetting_optimizationGoalTypes",
+            "fieldName": "campaign_optimizationGoalSetting_optimizationGoalTypes"
+          },
+          {
+            "name": "campaignBudget_amountMicros",
+            "type": "INTEGER",
+            "alias": "campaignBudget_amountMicros",
+            "fields": [],
+            "id": "campaignBudget_amountMicros",
+            "fieldName": "campaignBudget_amountMicros"
+          }
+        ],
+        "sql_dialect": "standard",
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "merge",
+      "merge_method": "merge",
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "header": 1,
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1641103466580,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "source_name": "bidding_strategy_name",
+            "name": "biddingStrategy_name",
+            "fields": [],
+            "alias": "biddingStrategy_name",
+            "length": 2147483647,
+            "fieldName": "biddingStrategy_name",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "bidding_strategy_type",
+            "name": "biddingStrategy_type",
+            "fields": [],
+            "alias": "biddingStrategy_type",
+            "length": 2147483647,
+            "fieldName": "biddingStrategy_type",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "campaign_budget_amount_micros",
+            "name": "campaignBudget_amountMicros",
+            "fields": [],
+            "alias": "campaignBudget_amountMicros",
+            "length": 64,
+            "fieldName": "campaignBudget_amountMicros",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "campaign_budget_name",
+            "name": "campaignBudget_name",
+            "fields": [],
+            "alias": "campaignBudget_name",
+            "length": 2147483647,
+            "fieldName": "campaignBudget_name",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "campaign_advertising_channel_sub_type",
+            "name": "campaign_advertisingChannelSubType",
+            "fields": [],
+            "alias": "campaign_advertisingChannelSubType",
+            "length": 2147483647,
+            "fieldName": "campaign_advertisingChannelSubType",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "campaign_advertising_channel_type",
+            "name": "campaign_advertisingChannelType",
+            "fields": [],
+            "alias": "campaign_advertisingChannelType",
+            "length": 2147483647,
+            "fieldName": "campaign_advertisingChannelType",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "campaign_app_campaign_setting_bidding_strategy_goal_type",
+            "name": "campaign_appCampaignSetting_biddingStrategyGoalType",
+            "fields": [],
+            "alias": "campaign_appCampaignSetting_biddingStrategyGoalType",
+            "length": 2147483647,
+            "fieldName": "campaign_appCampaignSetting_biddingStrategyGoalType",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "campaign_campaign_budget",
+            "name": "campaign_campaignBudget",
+            "fields": [],
+            "alias": "campaign_campaignBudget",
+            "length": 2147483647,
+            "fieldName": "campaign_campaignBudget",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "campaign_end_date",
+            "name": "campaign_endDate",
+            "fields": [],
+            "alias": "campaign_endDate",
+            "length": 2147483647,
+            "fieldName": "campaign_endDate",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "DATE"
+          },
+          {
+            "source_name": "campaign_id",
+            "name": "campaign_id",
+            "fields": [],
+            "alias": "campaign_id",
+            "length": 64,
+            "fieldName": "campaign_id",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "campaign_name",
+            "name": "campaign_name",
+            "fields": [],
+            "alias": "campaign_name",
+            "length": 2147483647,
+            "fieldName": "campaign_name",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "campaign_optimization_goal_setting_optimization_goal_types",
+            "name": "campaign_optimizationGoalSetting_optimizationGoalTypes",
+            "fields": [],
+            "alias": "campaign_optimizationGoalSetting_optimizationGoalTypes",
+            "length": 2147483647,
+            "fieldName": "campaign_optimizationGoalSetting_optimizationGoalTypes",
+            "mode": "REPEATED",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "campaign_start_date",
+            "name": "campaign_startDate",
+            "fields": [],
+            "alias": "campaign_startDate",
+            "length": 2147483647,
+            "fieldName": "campaign_startDate",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "DATE"
+          },
+          {
+            "source_name": "campaign_status",
+            "name": "campaign_status",
+            "fields": [],
+            "alias": "campaign_status",
+            "length": 2147483647,
+            "fieldName": "campaign_status",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "customer_descriptive_name",
+            "name": "customer_descriptiveName",
+            "fields": [],
+            "alias": "customer_descriptiveName",
+            "length": 2147483647,
+            "fieldName": "customer_descriptiveName",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "customer_id",
+            "name": "customer_id",
+            "fields": [],
+            "alias": "customer_id",
+            "length": 64,
+            "fieldName": "customer_id",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "INTEGER"
+          },
+          {
+            "source_name": "segments_ad_network_type",
+            "name": "segments_adNetworkType",
+            "fields": [],
+            "alias": "segments_adNetworkType",
+            "length": 2147483647,
+            "fieldName": "segments_adNetworkType",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "segments_conversion_action_name",
+            "name": "segments_conversionActionName",
+            "fields": [],
+            "alias": "segments_conversionActionName",
+            "length": 2147483647,
+            "fieldName": "segments_conversionActionName",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "STRING"
+          },
+          {
+            "source_name": "segments_date",
+            "name": "segments_date",
+            "fields": [],
+            "alias": "segments_date",
+            "length": 2147483647,
+            "fieldName": "segments_date",
+            "datasource_id": "google_ads",
+            "_id": "<UNKNOWN_ID>",
+            "type": "DATE"
+          }
+        ]
+      },
+      "dataset_id": "<YOUR_DATASET_ID>",
+      "sql_dialect": "standard",
+      "auto_detect_datatype_changes": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

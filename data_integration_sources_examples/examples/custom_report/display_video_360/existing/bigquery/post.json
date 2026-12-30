@@ -1,0 +1,787 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "DV360-AstraZeneca-Report_copy2_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "DV360-NaturesWay-Report",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2022-01-11T15:11:11.509000Z",
+    "last_updated_at": "2026-12-30T08:12:09.628000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "display_video_360",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "existing",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "dv360",
+        "partners_type": "auto",
+        "locale": "en",
+        "quote": "\"",
+        "required_mapping_flag": false,
+        "source_format": "CSV",
+        "fz_partition": "d",
+        "timezone": "UTC",
+        "delimiter": ",",
+        "interval_time": "dont_split",
+        "interval_size": 1,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "filters": [],
+        "filter_partner": [
+          {
+            "id": "<DV360_PARTNER_ID — provide the partner ID from your DV360 account>",
+            "name": "<DV360_PARTNER_NAME — provide the partner display name>"
+          }
+        ],
+        "fz_batched": true,
+        "time_period": "date_range",
+        "query": {
+          "id": "<YOUR_ID>",
+          "name": "<YOUR_NAME>"
+        },
+        "type": "STANDARD",
+        "utc_offset": 0,
+        "filter_partner_ids": [
+          "<YOUR_FILTER_PARTNER_IDS>"
+        ]
+      }
+    },
+    "target": {
+      "name": "bigquery",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "Partner_ID",
+            "type": "INTEGER",
+            "is_key": true,
+            "fieldName": "Partner_ID",
+            "fields": [],
+            "id": "Partner_ID"
+          },
+          {
+            "name": "Partner",
+            "type": "STRING",
+            "fieldName": "Partner",
+            "fields": [],
+            "id": "Partner"
+          },
+          {
+            "name": "Partner_Status",
+            "type": "STRING",
+            "fieldName": "Partner_Status",
+            "fields": [],
+            "id": "Partner_Status"
+          },
+          {
+            "name": "Date",
+            "type": "STRING",
+            "is_key": true,
+            "fieldName": "Date",
+            "fields": [],
+            "id": "Date"
+          },
+          {
+            "name": "Campaign_ID",
+            "type": "INTEGER",
+            "is_key": true,
+            "fieldName": "Campaign_ID",
+            "fields": [],
+            "id": "Campaign_ID"
+          },
+          {
+            "name": "Campaign",
+            "type": "STRING",
+            "fieldName": "Campaign",
+            "fields": [],
+            "id": "Campaign"
+          },
+          {
+            "name": "Advertiser_ID",
+            "type": "INTEGER",
+            "is_key": true,
+            "fieldName": "Advertiser_ID",
+            "fields": [],
+            "id": "Advertiser_ID"
+          },
+          {
+            "name": "Advertiser",
+            "type": "STRING",
+            "fieldName": "Advertiser",
+            "fields": [],
+            "id": "Advertiser"
+          },
+          {
+            "name": "Advertiser_Currency",
+            "type": "STRING",
+            "fieldName": "Advertiser_Currency",
+            "fields": [],
+            "id": "Advertiser_Currency"
+          },
+          {
+            "name": "Advertiser_Integration_Code",
+            "type": "STRING",
+            "fieldName": "Advertiser_Integration_Code",
+            "fields": [],
+            "id": "Advertiser_Integration_Code"
+          },
+          {
+            "name": "Advertiser_Status",
+            "type": "STRING",
+            "fieldName": "Advertiser_Status",
+            "fields": [],
+            "id": "Advertiser_Status"
+          },
+          {
+            "name": "Insertion_Order_ID",
+            "type": "INTEGER",
+            "is_key": true,
+            "fieldName": "Insertion_Order_ID",
+            "fields": [],
+            "id": "Insertion_Order_ID"
+          },
+          {
+            "name": "Insertion_Order",
+            "type": "STRING",
+            "fieldName": "Insertion_Order",
+            "fields": [],
+            "id": "Insertion_Order"
+          },
+          {
+            "name": "Creative",
+            "type": "STRING",
+            "fieldName": "Creative",
+            "fields": [],
+            "id": "Creative"
+          },
+          {
+            "name": "Creative_ID",
+            "type": "STRING",
+            "is_key": true,
+            "fieldName": "Creative_ID",
+            "type_from_auto_mapping": "INTEGER",
+            "id": "Creative_ID",
+            "fields": []
+          },
+          {
+            "name": "Line_Item_Type",
+            "type": "STRING",
+            "fieldName": "Line_Item_Type",
+            "fields": [],
+            "id": "Line_Item_Type"
+          },
+          {
+            "name": "Line_Item_ID",
+            "type": "INTEGER",
+            "is_key": true,
+            "fieldName": "Line_Item_ID",
+            "fields": [],
+            "id": "Line_Item_ID"
+          },
+          {
+            "name": "Line_Item",
+            "type": "STRING",
+            "fieldName": "Line_Item",
+            "fields": [],
+            "id": "Line_Item"
+          },
+          {
+            "name": "Impressions",
+            "type": "INTEGER",
+            "fieldName": "Impressions",
+            "fields": [],
+            "id": "Impressions"
+          },
+          {
+            "name": "Active_View__Measurable_Impressions",
+            "type": "INTEGER",
+            "fieldName": "Active_View__Measurable_Impressions",
+            "fields": [],
+            "id": "Active_View__Measurable_Impressions"
+          },
+          {
+            "name": "Active_View__Viewable_Impressions",
+            "type": "INTEGER",
+            "fieldName": "Active_View__Viewable_Impressions",
+            "fields": [],
+            "id": "Active_View__Viewable_Impressions"
+          },
+          {
+            "name": "Clicks",
+            "type": "INTEGER",
+            "fieldName": "Clicks",
+            "fields": [],
+            "id": "Clicks"
+          },
+          {
+            "name": "Total_Media_Cost__Advertiser_Currency_",
+            "type": "FLOAT",
+            "fieldName": "Total_Media_Cost__Advertiser_Currency_",
+            "fields": [],
+            "id": "Total_Media_Cost__Advertiser_Currency_"
+          },
+          {
+            "name": "Media_Cost__Advertiser_Currency_",
+            "type": "FLOAT",
+            "fieldName": "Media_Cost__Advertiser_Currency_",
+            "fields": [],
+            "id": "Media_Cost__Advertiser_Currency_"
+          },
+          {
+            "name": "Revenue__Adv_Currency_",
+            "type": "FLOAT",
+            "fieldName": "Revenue__Adv_Currency_",
+            "fields": [],
+            "id": "Revenue__Adv_Currency_"
+          },
+          {
+            "name": "Starts__Video_",
+            "type": "INTEGER",
+            "fieldName": "Starts__Video_",
+            "fields": [],
+            "id": "Starts__Video_"
+          },
+          {
+            "name": "Complete_Views__Video_",
+            "type": "INTEGER",
+            "fieldName": "Complete_Views__Video_",
+            "fields": [],
+            "id": "Complete_Views__Video_"
+          },
+          {
+            "name": "Skips__Video_",
+            "type": "INTEGER",
+            "fieldName": "Skips__Video_",
+            "fields": [],
+            "id": "Skips__Video_"
+          },
+          {
+            "name": "First_Quartile_Views__Video_",
+            "type": "INTEGER",
+            "fieldName": "First_Quartile_Views__Video_",
+            "fields": [],
+            "id": "First_Quartile_Views__Video_"
+          },
+          {
+            "name": "Midpoint_Views__Video_",
+            "type": "INTEGER",
+            "fieldName": "Midpoint_Views__Video_",
+            "fields": [],
+            "id": "Midpoint_Views__Video_"
+          },
+          {
+            "name": "Third_Quartile_Views__Video_",
+            "type": "INTEGER",
+            "fieldName": "Third_Quartile_Views__Video_",
+            "fields": [],
+            "id": "Third_Quartile_Views__Video_"
+          },
+          {
+            "name": "Total_Conversions",
+            "type": "FLOAT",
+            "fieldName": "Total_Conversions",
+            "fields": [],
+            "id": "Total_Conversions"
+          },
+          {
+            "name": "CM_Post_View_Revenue",
+            "type": "FLOAT",
+            "fieldName": "CM_Post_View_Revenue",
+            "fields": [],
+            "id": "CM_Post_View_Revenue"
+          },
+          {
+            "name": "CM_Post_Click_Revenue",
+            "type": "FLOAT",
+            "fieldName": "CM_Post_Click_Revenue",
+            "fields": [],
+            "id": "CM_Post_Click_Revenue"
+          },
+          {
+            "name": "Active_View__Custom_Metric_ID",
+            "type": "STRING",
+            "fieldName": "Active_View__Custom_Metric_ID",
+            "fields": [],
+            "id": "Active_View__Custom_Metric_ID"
+          },
+          {
+            "name": "CM_Placement_ID",
+            "type": "INTEGER",
+            "is_key": true,
+            "fieldName": "CM_Placement_ID",
+            "fields": [],
+            "id": "CM_Placement_ID"
+          },
+          {
+            "name": "Floodlight_Activity_ID",
+            "type": "INTEGER",
+            "is_key": true,
+            "fieldName": "Floodlight_Activity_ID",
+            "fields": [],
+            "id": "Floodlight_Activity_ID"
+          },
+          {
+            "name": "Active_View__Custom_Metric_Name",
+            "type": "STRING",
+            "fieldName": "Active_View__Custom_Metric_Name",
+            "fields": [],
+            "id": "Active_View__Custom_Metric_Name"
+          },
+          {
+            "name": "Data_Source",
+            "type": "STRING",
+            "fieldName": "Data_Source",
+            "fields": [],
+            "id": "Data_Source"
+          },
+          {
+            "name": "YouTube__Views",
+            "type": "INTEGER",
+            "fieldName": "YouTube__Views",
+            "fields": [],
+            "id": "YouTube__Views"
+          },
+          {
+            "name": "Active_View__Audible___Fully_On_Screen_for_Half_of_Duration__TrueView__Impressions",
+            "type": "INTEGER",
+            "fieldName": "Active_View__Audible___Fully_On_Screen_for_Half_of_Duration__TrueView__Impressions",
+            "fields": [],
+            "id": "Active_View__Audible___Fully_On_Screen_for_Half_of_Duration__TrueView__Impressions"
+          },
+          {
+            "name": "Active_View__Audible___Fully_On_Screen_for_Half_of_Duration__TrueView__Measurable_Impressions",
+            "type": "INTEGER",
+            "fieldName": "Active_View__Audible___Fully_On_Screen_for_Half_of_Duration__TrueView__Measurable_Impressions",
+            "fields": [],
+            "id": "Active_View__Audible___Fully_On_Screen_for_Half_of_Duration__TrueView__Measurable_Impressions"
+          },
+          {
+            "name": "Active_View__Audible___Fully_On_Screen_for_Half_of_Duration__TrueView__Rate",
+            "type": "STRING",
+            "fieldName": "Active_View__Audible___Fully_On_Screen_for_Half_of_Duration__TrueView__Rate",
+            "fields": [],
+            "id": "Active_View__Audible___Fully_On_Screen_for_Half_of_Duration__TrueView__Rate"
+          },
+          {
+            "name": "CM360_Placement_ID",
+            "type": "INTEGER",
+            "is_key": true,
+            "fieldName": "CM360_Placement_ID",
+            "fields": [],
+            "id": "CM360_Placement_ID"
+          },
+          {
+            "name": "CM360_Post_View_Revenue",
+            "type": "FLOAT",
+            "fieldName": "CM360_Post_View_Revenue",
+            "fields": [],
+            "id": "CM360_Post_View_Revenue"
+          },
+          {
+            "name": "CM360_Post_Click_Revenue",
+            "type": "FLOAT",
+            "fieldName": "CM360_Post_Click_Revenue",
+            "fields": [],
+            "id": "CM360_Post_Click_Revenue"
+          },
+          {
+            "name": "Floodlight_Activity_Name",
+            "type": "STRING",
+            "fieldName": "Floodlight_Activity_Name",
+            "fields": [],
+            "id": "Floodlight_Activity_Name"
+          }
+        ],
+        "sql_dialect": "legacy",
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "header": 1,
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "sync_schema_back": false,
+        "source_format": "CSV",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1641914230630,
+        "quote": "\"",
+        "csvTypeMust": "csv",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "fieldName": "Partner_ID",
+            "length": 8388608,
+            "type": "INTEGER",
+            "name": "Partner_ID",
+            "fields": []
+          },
+          {
+            "fieldName": "Partner",
+            "length": 64,
+            "type": "STRING",
+            "name": "Partner",
+            "fields": []
+          },
+          {
+            "fieldName": "Partner_Status",
+            "length": 8,
+            "type": "STRING",
+            "name": "Partner_Status",
+            "fields": []
+          },
+          {
+            "fieldName": "Date",
+            "length": 16,
+            "type": "STRING",
+            "name": "Date",
+            "fields": []
+          },
+          {
+            "fieldName": "Campaign_ID",
+            "length": 8388608,
+            "type": "INTEGER",
+            "name": "Campaign_ID",
+            "fields": []
+          },
+          {
+            "fieldName": "Campaign",
+            "length": 64,
+            "type": "STRING",
+            "name": "Campaign",
+            "fields": []
+          },
+          {
+            "fieldName": "Advertiser_ID",
+            "length": 536870912,
+            "type": "INTEGER",
+            "name": "Advertiser_ID",
+            "fields": []
+          },
+          {
+            "fieldName": "Advertiser",
+            "length": 32,
+            "type": "STRING",
+            "name": "Advertiser",
+            "fields": []
+          },
+          {
+            "fieldName": "Advertiser_Currency",
+            "length": 4,
+            "type": "STRING",
+            "name": "Advertiser_Currency",
+            "fields": []
+          },
+          {
+            "fieldName": "Advertiser_Integration_Code",
+            "type": "STRING",
+            "name": "Advertiser_Integration_Code",
+            "fields": []
+          },
+          {
+            "fieldName": "Advertiser_Status",
+            "length": 8,
+            "type": "STRING",
+            "name": "Advertiser_Status",
+            "fields": []
+          },
+          {
+            "fieldName": "Insertion_Order_ID",
+            "length": 33554432,
+            "type": "INTEGER",
+            "name": "Insertion_Order_ID",
+            "fields": []
+          },
+          {
+            "fieldName": "Insertion_Order",
+            "length": 64,
+            "type": "STRING",
+            "name": "Insertion_Order",
+            "fields": []
+          },
+          {
+            "fieldName": "Creative",
+            "length": 16,
+            "type": "STRING",
+            "name": "Creative",
+            "fields": []
+          },
+          {
+            "fieldName": "Creative_ID",
+            "length": 536870912,
+            "type": "INTEGER",
+            "name": "Creative_ID",
+            "fields": []
+          },
+          {
+            "fieldName": "Line_Item_Type",
+            "length": 32,
+            "type": "STRING",
+            "name": "Line_Item_Type",
+            "fields": []
+          },
+          {
+            "fieldName": "Line_Item_ID",
+            "length": 67108864,
+            "type": "INTEGER",
+            "name": "Line_Item_ID",
+            "fields": []
+          },
+          {
+            "fieldName": "Line_Item",
+            "length": 64,
+            "type": "STRING",
+            "name": "Line_Item",
+            "fields": []
+          },
+          {
+            "fieldName": "Active_View__Custom_Metric_ID",
+            "length": 8,
+            "type": "STRING",
+            "name": "Active_View__Custom_Metric_ID",
+            "fields": []
+          },
+          {
+            "fieldName": "CM360_Placement_ID",
+            "length": 536870912,
+            "type": "INTEGER",
+            "name": "CM360_Placement_ID",
+            "fields": []
+          },
+          {
+            "fieldName": "Floodlight_Activity_ID",
+            "length": 16777216,
+            "type": "INTEGER",
+            "name": "Floodlight_Activity_ID",
+            "fields": []
+          },
+          {
+            "fieldName": "Active_View__Custom_Metric_Name",
+            "length": 8,
+            "type": "STRING",
+            "name": "Active_View__Custom_Metric_Name",
+            "fields": []
+          },
+          {
+            "fieldName": "Data_Source",
+            "length": 16,
+            "type": "STRING",
+            "name": "Data_Source",
+            "fields": []
+          },
+          {
+            "fieldName": "Floodlight_Activity_Name",
+            "length": 8,
+            "type": "STRING",
+            "name": "Floodlight_Activity_Name",
+            "fields": []
+          },
+          {
+            "fieldName": "Impressions",
+            "length": 8,
+            "type": "INTEGER",
+            "name": "Impressions",
+            "fields": []
+          },
+          {
+            "fieldName": "Active_View__Measurable_Impressions",
+            "length": 32,
+            "type": "INTEGER",
+            "name": "Active_View__Measurable_Impressions",
+            "fields": []
+          },
+          {
+            "fieldName": "Active_View__Viewable_Impressions",
+            "length": 8192,
+            "type": "INTEGER",
+            "name": "Active_View__Viewable_Impressions",
+            "fields": []
+          },
+          {
+            "fieldName": "Clicks",
+            "length": 8,
+            "type": "INTEGER",
+            "name": "Clicks",
+            "fields": []
+          },
+          {
+            "fieldName": "Total_Media_Cost__Advertiser_Currency_",
+            "type": "FLOAT",
+            "name": "Total_Media_Cost__Advertiser_Currency_",
+            "fields": []
+          },
+          {
+            "fieldName": "Media_Cost__Advertiser_Currency_",
+            "type": "FLOAT",
+            "name": "Media_Cost__Advertiser_Currency_",
+            "fields": []
+          },
+          {
+            "fieldName": "Revenue__Adv_Currency_",
+            "type": "FLOAT",
+            "name": "Revenue__Adv_Currency_",
+            "fields": []
+          },
+          {
+            "fieldName": "Starts__Video_",
+            "length": 8,
+            "type": "INTEGER",
+            "name": "Starts__Video_",
+            "fields": []
+          },
+          {
+            "fieldName": "Complete_Views__Video_",
+            "length": 8,
+            "type": "INTEGER",
+            "name": "Complete_Views__Video_",
+            "fields": []
+          },
+          {
+            "fieldName": "Skips__Video_",
+            "length": 8,
+            "type": "INTEGER",
+            "name": "Skips__Video_",
+            "fields": []
+          },
+          {
+            "fieldName": "First_Quartile_Views__Video_",
+            "length": 8,
+            "type": "INTEGER",
+            "name": "First_Quartile_Views__Video_",
+            "fields": []
+          },
+          {
+            "fieldName": "Midpoint_Views__Video_",
+            "length": 8,
+            "type": "INTEGER",
+            "name": "Midpoint_Views__Video_",
+            "fields": []
+          },
+          {
+            "fieldName": "Third_Quartile_Views__Video_",
+            "length": 8,
+            "type": "INTEGER",
+            "name": "Third_Quartile_Views__Video_",
+            "fields": []
+          },
+          {
+            "fieldName": "Total_Conversions",
+            "type": "FLOAT",
+            "name": "Total_Conversions",
+            "fields": []
+          },
+          {
+            "fieldName": "CM360_Post_View_Revenue",
+            "type": "FLOAT",
+            "name": "CM360_Post_View_Revenue",
+            "fields": []
+          },
+          {
+            "fieldName": "CM360_Post_Click_Revenue",
+            "type": "FLOAT",
+            "name": "CM360_Post_Click_Revenue",
+            "fields": []
+          },
+          {
+            "fieldName": "YouTube__Views",
+            "length": 8,
+            "type": "INTEGER",
+            "name": "YouTube__Views",
+            "fields": []
+          },
+          {
+            "fieldName": "Active_View__Audible___Fully_On_Screen_for_Half_of_Duration__TrueView__Impressions",
+            "length": 8,
+            "type": "INTEGER",
+            "name": "Active_View__Audible___Fully_On_Screen_for_Half_of_Duration__TrueView__Impressions",
+            "fields": []
+          },
+          {
+            "fieldName": "Active_View__Audible___Fully_On_Screen_for_Half_of_Duration__TrueView__Measurable_Impressions",
+            "length": 8,
+            "type": "INTEGER",
+            "name": "Active_View__Audible___Fully_On_Screen_for_Half_of_Duration__TrueView__Measurable_Impressions",
+            "fields": []
+          },
+          {
+            "fieldName": "Active_View__Audible___Fully_On_Screen_for_Half_of_Duration__TrueView__Rate",
+            "length": 8,
+            "type": "STRING",
+            "name": "Active_View__Audible___Fully_On_Screen_for_Half_of_Duration__TrueView__Rate",
+            "fields": []
+          }
+        ]
+      },
+      "dataset_id": "<YOUR_DATASET_ID>",
+      "sql_dialect": "legacy",
+      "auto_detect_datatype_changes": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

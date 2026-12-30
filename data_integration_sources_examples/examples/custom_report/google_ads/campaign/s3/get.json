@@ -1,0 +1,256 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "GAW to S3_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "Google adwords data to S3",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:31:13.504000Z",
+    "last_updated_at": "2026-12-29T12:31:13.504000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "google_ads_connection_copied",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "google_ads",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "is_convert_file": false,
+        "report_field_list": [
+          {
+            "category": "METRIC",
+            "parent": "metrics",
+            "type": "DOUBLE",
+            "name": "metrics.all_conversions",
+            "selectableWith": [
+              "ad_group",
+              "ad_group_ad",
+              "ad_group_ad_asset_view",
+              "ad_group_audience_view",
+              "ad_schedule_view",
+              "age_range_view",
+              "bidding_strategy",
+              "campaign",
+              "campaign_audience_view",
+              "campaign_budget",
+              "customer",
+              "detail_placement_view",
+              "display_keyword_view",
+              "distance_view",
+              "dynamic_search_ads_search_term_view",
+              "expanded_landing_page_view",
+              "extension_feed_item",
+              "feed_item",
+              "feed_placeholder_view",
+              "gender_view",
+              "geographic_view",
+              "group_placement_view",
+              "hotel_group_view",
+              "hotel_performance_view",
+              "income_range_view",
+              "keyword_view",
+              "landing_page_view",
+              "location_view",
+              "managed_placement_view",
+              "parental_status_view",
+              "product_group_view",
+              "search_term_view",
+              "segments.ad_network_type",
+              "segments.click_type",
+              "segments.conversion_action",
+              "segments.conversion_action_category",
+              "segments.conversion_action_name",
+              "segments.conversion_adjustment",
+              "segments.conversion_attribution_event_type",
+              "segments.conversion_lag_bucket",
+              "segments.conversion_or_adjustment_lag_bucket",
+              "segments.date",
+              "segments.day_of_week",
+              "segments.device",
+              "segments.external_conversion_source",
+              "segments.geo_target_airport",
+              "segments.geo_target_canton",
+              "segments.geo_target_city",
+              "segments.geo_target_country",
+              "segments.geo_target_county",
+              "segments.geo_target_district",
+              "segments.geo_target_metro",
+              "segments.geo_target_most_specific_location",
+              "segments.geo_target_postal_code",
+              "segments.geo_target_province",
+              "segments.geo_target_region",
+              "segments.geo_target_state",
+              "segments.hotel_booking_window_days",
+              "segments.hotel_center_id",
+              "segments.hotel_check_in_date",
+              "segments.hotel_check_in_day_of_week",
+              "segments.hotel_city",
+              "segments.hotel_class",
+              "segments.hotel_country",
+              "segments.hotel_date_selection_type",
+              "segments.hotel_length_of_stay",
+              "segments.hotel_price_bucket",
+              "segments.hotel_rate_rule_id",
+              "segments.hotel_rate_type",
+              "segments.hotel_state",
+              "segments.keyword.ad_group_criterion",
+              "segments.keyword.info.match_type",
+              "segments.keyword.info.text",
+              "segments.month",
+              "segments.partner_hotel_id",
+              "segments.placeholder_type",
+              "segments.product_aggregator_id",
+              "segments.product_bidding_category_level1",
+              "segments.product_bidding_category_level2",
+              "segments.product_bidding_category_level3",
+              "segments.product_bidding_category_level4",
+              "segments.product_bidding_category_level5",
+              "segments.product_brand",
+              "segments.product_channel",
+              "segments.product_channel_exclusivity",
+              "segments.product_condition",
+              "segments.product_country",
+              "segments.product_custom_attribute0",
+              "segments.product_custom_attribute1",
+              "segments.product_custom_attribute2",
+              "segments.product_custom_attribute3",
+              "segments.product_custom_attribute4",
+              "segments.product_item_id",
+              "segments.product_language",
+              "segments.product_merchant_id",
+              "segments.product_store_id",
+              "segments.product_title",
+              "segments.product_type_l1",
+              "segments.product_type_l2",
+              "segments.product_type_l3",
+              "segments.product_type_l4",
+              "segments.product_type_l5",
+              "segments.quarter",
+              "segments.search_term_match_type",
+              "segments.webpage",
+              "segments.week",
+              "segments.year",
+              "shopping_performance_view",
+              "topic_view",
+              "user_location_view",
+              "video"
+            ]
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "INT64",
+            "name": "campaign.target_impression_share.cpc_bid_ceiling_micros",
+            "parent": "campaign"
+          },
+          {
+            "category": "ATTRIBUTE",
+            "type": "ENUM",
+            "name": "campaign.target_impression_share.location",
+            "parent": "campaign"
+          },
+          {
+            "category": "METRIC",
+            "type": "DOUBLE",
+            "name": "metrics.absolute_top_impression_percentage",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "DOUBLE",
+            "name": "metrics.content_impression_share",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "INT64",
+            "name": "metrics.impressions",
+            "parent": "metrics"
+          },
+          {
+            "category": "METRIC",
+            "type": "INT64",
+            "name": "metrics.clicks",
+            "parent": "metrics"
+          }
+        ],
+        "accounts_manual": true,
+        "required_mapping_flag": true,
+        "extract_method": "all",
+        "accounts": [
+          "<ACCOUNTS — leave accounts empty to automatically discover/use all entities accessible via this connection; add specific entries to restrict to particular accounts. Each entry looks like: {\"manager_account\": <MANAGER_ACCOUNT>, \"manager_id\": <MANAGER_ID>, \"name\": <NAME>, \"id\": <ID>}.>"
+        ],
+        "filters": [],
+        "report": "campaign",
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ]
+      }
+    },
+    "target": {
+      "name": "s3",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": null,
+      "path": "<YOUR_PATH>",
+      "partitioned_kind": "by_day",
+      "fz_loading_mode": "auto-period",
+      "convert_file_type": null,
+      "bucket_name": "<YOUR_BUCKET_NAME>"
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

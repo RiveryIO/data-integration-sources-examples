@@ -1,0 +1,644 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "Trezix - Google Ads - Customer Settings_river_copied_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-03-26T12:39:11.457000Z",
+    "last_updated_at": "2026-12-30T08:16:03.666000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_ads",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "google_ads_connection_copied",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "custom_query": "<CUSTOM_QUERY — a JQL filter expression; leave empty to skip this filter>",
+        "accounts_ids": [
+          "<ACCOUNTS_IDS — leave accounts_ids empty to automatically discover/use all entities accessible via this connection; add specific ID(s) to restrict to particular accounts_ids(s).>"
+        ],
+        "utc_offset": 0,
+        "is_custom_query": true,
+        "filters": [],
+        "connection_type": "google_ads",
+        "interval_time": "monthly",
+        "fz_partition": "d",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "interval_size": 1,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "gzipTypeMust": null,
+        "extract_method": "all",
+        "end_date": null,
+        "quote": "\"",
+        "accounts_manual": true,
+        "required_mapping_flag": false,
+        "fz_batched": true,
+        "report": "customer_asset",
+        "time_period": "date_range",
+        "report_field_list": [],
+        "increment_field": null,
+        "delimiter": ","
+      }
+    },
+    "target": {
+      "name": "bigquery",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "customer_resourceName",
+            "type": "STRING",
+            "alias": "customer_resourceName",
+            "mode": "NULLABLE",
+            "fieldName": "customer_resourceName",
+            "fields": [],
+            "id": "customer_resourceName"
+          },
+          {
+            "name": "customer_callReportingSetting_callReportingEnabled",
+            "type": "BOOLEAN",
+            "alias": "customer_callReportingSetting_callReportingEnabled",
+            "mode": "NULLABLE",
+            "fieldName": "customer_callReportingSetting_callReportingEnabled",
+            "fields": [],
+            "id": "customer_callReportingSetting_callReportingEnabled"
+          },
+          {
+            "name": "customer_callReportingSetting_callConversionReportingEnabled",
+            "type": "BOOLEAN",
+            "alias": "customer_callReportingSetting_callConversionReportingEnabled",
+            "mode": "NULLABLE",
+            "fieldName": "customer_callReportingSetting_callConversionReportingEnabled",
+            "fields": [],
+            "id": "customer_callReportingSetting_callConversionReportingEnabled"
+          },
+          {
+            "name": "customer_callReportingSetting_callConversionAction",
+            "type": "STRING",
+            "alias": "customer_callReportingSetting_callConversionAction",
+            "mode": "NULLABLE",
+            "fieldName": "customer_callReportingSetting_callConversionAction",
+            "fields": [],
+            "id": "customer_callReportingSetting_callConversionAction"
+          },
+          {
+            "name": "customer_conversionTrackingSetting_conversionTrackingId",
+            "type": "STRING",
+            "alias": "customer_conversionTrackingSetting_conversionTrackingId",
+            "mode": "NULLABLE",
+            "fieldName": "customer_conversionTrackingSetting_conversionTrackingId",
+            "fields": [],
+            "id": "customer_conversionTrackingSetting_conversionTrackingId"
+          },
+          {
+            "name": "customer_conversionTrackingSetting_conversionTrackingStatus",
+            "type": "STRING",
+            "alias": "customer_conversionTrackingSetting_conversionTrackingStatus",
+            "mode": "NULLABLE",
+            "fieldName": "customer_conversionTrackingSetting_conversionTrackingStatus",
+            "fields": [],
+            "id": "customer_conversionTrackingSetting_conversionTrackingStatus"
+          },
+          {
+            "name": "customer_conversionTrackingSetting_googleAdsConversionCustomer",
+            "type": "STRING",
+            "alias": "customer_conversionTrackingSetting_googleAdsConversionCustomer",
+            "mode": "NULLABLE",
+            "fieldName": "customer_conversionTrackingSetting_googleAdsConversionCustomer",
+            "fields": [],
+            "id": "customer_conversionTrackingSetting_googleAdsConversionCustomer"
+          },
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "alias": "customer_id",
+            "mode": "NULLABLE",
+            "is_key": true,
+            "cluster_key": 1,
+            "sort": true,
+            "fields": [],
+            "fieldName": "customer_id",
+            "id": "customer_id"
+          },
+          {
+            "name": "customer_descriptiveName",
+            "type": "STRING",
+            "alias": "customer_descriptiveName",
+            "mode": "NULLABLE",
+            "fieldName": "customer_descriptiveName",
+            "fields": [],
+            "id": "customer_descriptiveName"
+          },
+          {
+            "name": "customer_currencyCode",
+            "type": "STRING",
+            "alias": "customer_currencyCode",
+            "mode": "NULLABLE",
+            "fieldName": "customer_currencyCode",
+            "fields": [],
+            "id": "customer_currencyCode"
+          },
+          {
+            "name": "customer_timeZone",
+            "type": "STRING",
+            "alias": "customer_timeZone",
+            "mode": "NULLABLE",
+            "fieldName": "customer_timeZone",
+            "fields": [],
+            "id": "customer_timeZone"
+          },
+          {
+            "name": "customer_autoTaggingEnabled",
+            "type": "BOOLEAN",
+            "alias": "customer_autoTaggingEnabled",
+            "mode": "NULLABLE",
+            "fieldName": "customer_autoTaggingEnabled",
+            "fields": [],
+            "id": "customer_autoTaggingEnabled"
+          },
+          {
+            "name": "customer_manager",
+            "type": "BOOLEAN",
+            "alias": "customer_manager",
+            "mode": "NULLABLE",
+            "fieldName": "customer_manager",
+            "fields": [],
+            "id": "customer_manager"
+          },
+          {
+            "name": "customer_testAccount",
+            "type": "BOOLEAN",
+            "alias": "customer_testAccount",
+            "mode": "NULLABLE",
+            "fieldName": "customer_testAccount",
+            "fields": [],
+            "id": "customer_testAccount"
+          },
+          {
+            "name": "asset_resourceName",
+            "type": "STRING",
+            "alias": "asset_resourceName",
+            "mode": "NULLABLE",
+            "fieldName": "asset_resourceName",
+            "fields": [],
+            "id": "asset_resourceName"
+          },
+          {
+            "name": "asset_type",
+            "type": "STRING",
+            "alias": "asset_type",
+            "mode": "NULLABLE",
+            "cluster_key": 3,
+            "sort": true,
+            "fields": [],
+            "fieldName": "asset_type",
+            "id": "asset_type"
+          },
+          {
+            "name": "asset_id",
+            "type": "STRING",
+            "alias": "asset_id",
+            "mode": "NULLABLE",
+            "is_key": false,
+            "cluster_key": 2,
+            "sort": true,
+            "fields": [],
+            "fieldName": "asset_id",
+            "id": "asset_id"
+          },
+          {
+            "name": "asset_source",
+            "type": "STRING",
+            "alias": "asset_source",
+            "mode": "NULLABLE",
+            "fieldName": "asset_source",
+            "fields": [],
+            "id": "asset_source"
+          },
+          {
+            "name": "customerAsset_resourceName",
+            "type": "STRING",
+            "alias": "customerAsset_resourceName",
+            "mode": "NULLABLE",
+            "fieldName": "customerAsset_resourceName",
+            "fields": [],
+            "id": "customerAsset_resourceName"
+          },
+          {
+            "name": "customerAsset_fieldType",
+            "type": "STRING",
+            "alias": "customerAsset_fieldType",
+            "mode": "NULLABLE",
+            "is_key": false,
+            "fieldName": "customerAsset_fieldType",
+            "fields": [],
+            "id": "customerAsset_fieldType"
+          },
+          {
+            "name": "customerAsset_status",
+            "type": "STRING",
+            "alias": "customerAsset_status",
+            "mode": "NULLABLE",
+            "fieldName": "customerAsset_status",
+            "fields": [],
+            "id": "customerAsset_status"
+          },
+          {
+            "name": "customerAsset_source",
+            "type": "STRING",
+            "alias": "customerAsset_source",
+            "mode": "NULLABLE",
+            "fieldName": "customerAsset_source",
+            "fields": [],
+            "id": "customerAsset_source"
+          },
+          {
+            "name": "customerAsset_primaryStatus",
+            "type": "STRING",
+            "alias": "customerAsset_primaryStatus",
+            "mode": "NULLABLE",
+            "fieldName": "customerAsset_primaryStatus",
+            "fields": [],
+            "id": "customerAsset_primaryStatus"
+          },
+          {
+            "name": "customerAsset_primaryStatusDetails",
+            "type": "STRING",
+            "alias": "customerAsset_primaryStatusDetails",
+            "mode": "REPEATED",
+            "fieldName": "customerAsset_primaryStatusDetails",
+            "fields": [],
+            "id": "customerAsset_primaryStatusDetails"
+          },
+          {
+            "name": "customerAsset_primaryStatusReasons",
+            "type": "STRING",
+            "alias": "customerAsset_primaryStatusReasons",
+            "mode": "REPEATED",
+            "fieldName": "customerAsset_primaryStatusReasons",
+            "fields": [],
+            "id": "customerAsset_primaryStatusReasons"
+          },
+          {
+            "name": "customer_conversionTrackingSetting_acceptedCustomerDataTerms",
+            "type": "BOOLEAN",
+            "alias": "customer_conversionTrackingSetting_acceptedCustomerDataTerms",
+            "mode": "NULLABLE",
+            "fieldName": "customer_conversionTrackingSetting_acceptedCustomerDataTerms",
+            "fields": [],
+            "id": "customer_conversionTrackingSetting_acceptedCustomerDataTerms"
+          },
+          {
+            "name": "customer_finalUrlSuffix",
+            "type": "STRING",
+            "alias": "customer_finalUrlSuffix",
+            "mode": "NULLABLE",
+            "fieldName": "customer_finalUrlSuffix",
+            "fields": [],
+            "id": "customer_finalUrlSuffix"
+          }
+        ],
+        "sql_dialect": "standard",
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "merge",
+      "merge_method": "switch_tables",
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "strip_outer_array": true,
+        "skip_loaded_files": false,
+        "header": 1,
+        "target_schema": "{Schema_GoogleAds}",
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "target_database": "<YOUR_TARGET_DATABASE>",
+        "sync_schema_back": false,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "start_date": 1796274250330,
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [
+          "customer_id",
+          "asset_id",
+          "asset_type"
+        ],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "name": "customer_resourceName",
+            "fields": [],
+            "alias": "customer_resourceName",
+            "length": 32,
+            "fieldName": "customer_resourceName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customer_callReportingSetting_callReportingEnabled",
+            "fields": [],
+            "alias": "customer_callReportingSetting_callReportingEnabled",
+            "length": 1,
+            "fieldName": "customer_callReportingSetting_callReportingEnabled",
+            "mode": "NULLABLE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "customer_callReportingSetting_callConversionReportingEnabled",
+            "fields": [],
+            "alias": "customer_callReportingSetting_callConversionReportingEnabled",
+            "length": 1,
+            "fieldName": "customer_callReportingSetting_callConversionReportingEnabled",
+            "mode": "NULLABLE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "customer_callReportingSetting_callConversionAction",
+            "fields": [],
+            "alias": "customer_callReportingSetting_callConversionAction",
+            "length": 64,
+            "fieldName": "customer_callReportingSetting_callConversionAction",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customer_conversionTrackingSetting_conversionTrackingId",
+            "fields": [],
+            "alias": "customer_conversionTrackingSetting_conversionTrackingId",
+            "length": 16,
+            "fieldName": "customer_conversionTrackingSetting_conversionTrackingId",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customer_conversionTrackingSetting_conversionTrackingStatus",
+            "fields": [],
+            "alias": "customer_conversionTrackingSetting_conversionTrackingStatus",
+            "length": 64,
+            "fieldName": "customer_conversionTrackingSetting_conversionTrackingStatus",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customer_conversionTrackingSetting_googleAdsConversionCustomer",
+            "fields": [],
+            "alias": "customer_conversionTrackingSetting_googleAdsConversionCustomer",
+            "length": 32,
+            "fieldName": "customer_conversionTrackingSetting_googleAdsConversionCustomer",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customer_id",
+            "fields": [],
+            "alias": "customer_id",
+            "length": 17179869184,
+            "fieldName": "customer_id",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "customer_descriptiveName",
+            "fields": [],
+            "alias": "customer_descriptiveName",
+            "length": 32,
+            "fieldName": "customer_descriptiveName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customer_currencyCode",
+            "fields": [],
+            "alias": "customer_currencyCode",
+            "length": 4,
+            "fieldName": "customer_currencyCode",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customer_timeZone",
+            "fields": [],
+            "alias": "customer_timeZone",
+            "length": 16,
+            "fieldName": "customer_timeZone",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customer_autoTaggingEnabled",
+            "fields": [],
+            "alias": "customer_autoTaggingEnabled",
+            "length": 1,
+            "fieldName": "customer_autoTaggingEnabled",
+            "mode": "NULLABLE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "customer_manager",
+            "fields": [],
+            "alias": "customer_manager",
+            "length": 8,
+            "fieldName": "customer_manager",
+            "mode": "NULLABLE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "customer_testAccount",
+            "fields": [],
+            "alias": "customer_testAccount",
+            "length": 8,
+            "fieldName": "customer_testAccount",
+            "mode": "NULLABLE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "asset_resourceName",
+            "fields": [],
+            "alias": "asset_resourceName",
+            "length": 64,
+            "fieldName": "asset_resourceName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "asset_type",
+            "fields": [],
+            "alias": "asset_type",
+            "length": 32,
+            "fieldName": "asset_type",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "asset_id",
+            "fields": [],
+            "alias": "asset_id",
+            "length": 16,
+            "fieldName": "asset_id",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "asset_source",
+            "fields": [],
+            "alias": "asset_source",
+            "length": 32,
+            "fieldName": "asset_source",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customerAsset_resourceName",
+            "fields": [],
+            "alias": "customerAsset_resourceName",
+            "length": 128,
+            "fieldName": "customerAsset_resourceName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customerAsset_fieldType",
+            "fields": [],
+            "alias": "customerAsset_fieldType",
+            "length": 32,
+            "fieldName": "customerAsset_fieldType",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customerAsset_status",
+            "fields": [],
+            "alias": "customerAsset_status",
+            "length": 8,
+            "fieldName": "customerAsset_status",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customerAsset_source",
+            "fields": [],
+            "alias": "customerAsset_source",
+            "length": 32,
+            "fieldName": "customerAsset_source",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customerAsset_primaryStatus",
+            "fields": [],
+            "alias": "customerAsset_primaryStatus",
+            "length": 8,
+            "fieldName": "customerAsset_primaryStatus",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "customerAsset_primaryStatusDetails",
+            "fields": [],
+            "alias": "customerAsset_primaryStatusDetails",
+            "length": 128,
+            "fieldName": "customerAsset_primaryStatusDetails",
+            "mode": "REPEATED",
+            "type": "STRING"
+          },
+          {
+            "name": "customerAsset_primaryStatusReasons",
+            "fields": [],
+            "alias": "customerAsset_primaryStatusReasons",
+            "length": 32,
+            "fieldName": "customerAsset_primaryStatusReasons",
+            "mode": "REPEATED",
+            "type": "STRING"
+          },
+          {
+            "name": "customer_conversionTrackingSetting_acceptedCustomerDataTerms",
+            "fields": [],
+            "alias": "customer_conversionTrackingSetting_acceptedCustomerDataTerms",
+            "length": 1,
+            "fieldName": "customer_conversionTrackingSetting_acceptedCustomerDataTerms",
+            "mode": "NULLABLE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "customer_finalUrlSuffix",
+            "fields": [],
+            "alias": "customer_finalUrlSuffix",
+            "length": 256,
+            "fieldName": "customer_finalUrlSuffix",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          }
+        ]
+      },
+      "dataset_id": "<YOUR_DATASET_ID>",
+      "sql_dialect": "standard",
+      "auto_detect_datatype_changes": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+{
+  "cross_id": "<RIVER_ID>",
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "legacy_custom_report_adobe_analytics_users_postgres_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "disabled",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:17:08.811000Z",
+    "last_updated_at": "2026-12-29T12:17:08.811000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "adobe_analytics",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "adobe_analytics",
+        "quote": "\"",
+        "fz_partition": "d",
+        "fz_batched": true,
+        "delimiter": ",",
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "utc_offset": 0,
+        "segments": [],
+        "required_mapping_flag": false,
+        "interval_time": "dont_split",
+        "report": "users",
+        "time_period": "date_range"
+      }
+    },
+    "target": {
+      "name": "postgres_rds",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "companyid",
+            "type": "INTEGER",
+            "alias": "companyid",
+            "mode": "NULLABLE",
+            "fieldName": "companyid",
+            "fields": [],
+            "id": "companyid"
+          },
+          {
+            "name": "loginId",
+            "type": "INTEGER",
+            "alias": "loginId",
+            "mode": "NULLABLE",
+            "fieldName": "loginId",
+            "fields": [],
+            "id": "loginId"
+          },
+          {
+            "name": "login",
+            "type": "STRING",
+            "alias": "login",
+            "mode": "NULLABLE",
+            "fieldName": "login",
+            "fields": [],
+            "id": "login"
+          },
+          {
+            "name": "admin",
+            "type": "BOOLEAN",
+            "alias": "admin",
+            "mode": "NULLABLE",
+            "fieldName": "admin",
+            "fields": [],
+            "id": "admin"
+          },
+          {
+            "name": "createDate",
+            "type": "STRING",
+            "alias": "createDate",
+            "mode": "NULLABLE",
+            "fieldName": "createDate",
+            "fields": [],
+            "id": "createDate"
+          },
+          {
+            "name": "disabled",
+            "type": "BOOLEAN",
+            "alias": "disabled",
+            "mode": "NULLABLE",
+            "fieldName": "disabled",
+            "fields": [],
+            "id": "disabled"
+          },
+          {
+            "name": "email",
+            "type": "STRING",
+            "alias": "email",
+            "mode": "NULLABLE",
+            "fieldName": "email",
+            "fields": [],
+            "id": "email"
+          },
+          {
+            "name": "firstName",
+            "type": "STRING",
+            "alias": "firstName",
+            "mode": "NULLABLE",
+            "fieldName": "firstName",
+            "fields": [],
+            "id": "firstName"
+          },
+          {
+            "name": "fullName",
+            "type": "STRING",
+            "alias": "fullName",
+            "mode": "NULLABLE",
+            "fieldName": "fullName",
+            "fields": [],
+            "id": "fullName"
+          },
+          {
+            "name": "imsUserId",
+            "type": "STRING",
+            "alias": "imsUserId",
+            "mode": "NULLABLE",
+            "fieldName": "imsUserId",
+            "fields": [],
+            "id": "imsUserId"
+          },
+          {
+            "name": "lastName",
+            "type": "STRING",
+            "alias": "lastName",
+            "mode": "NULLABLE",
+            "fieldName": "lastName",
+            "fields": [],
+            "id": "lastName"
+          },
+          {
+            "name": "lastAccess",
+            "type": "STRING",
+            "alias": "lastAccess",
+            "mode": "NULLABLE",
+            "fieldName": "lastAccess",
+            "fields": [],
+            "id": "lastAccess"
+          },
+          {
+            "name": "phoneNumber",
+            "type": "STRING",
+            "alias": "phoneNumber",
+            "mode": "NULLABLE",
+            "fieldName": "phoneNumber",
+            "fields": [],
+            "id": "phoneNumber"
+          },
+          {
+            "name": "tempLoginEnd",
+            "type": "STRING",
+            "alias": "tempLoginEnd",
+            "mode": "NULLABLE",
+            "fieldName": "tempLoginEnd",
+            "fields": [],
+            "id": "tempLoginEnd"
+          },
+          {
+            "name": "title",
+            "type": "STRING",
+            "alias": "title",
+            "mode": "NULLABLE",
+            "fieldName": "title",
+            "fields": [],
+            "id": "title"
+          }
+        ],
+        "sql_dialect": null,
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "use_rivery_metadata": false,
+        "number_of_errors_allowed": 0,
+        "allow_jagged_rows": true,
+        "strip_outer_array": true,
+        "skip_loaded_files": false,
+        "header": 1,
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "compression": false,
+        "sync_schema_back": true,
+        "source_format": "NEWLINE_DELIMITED_JSON",
+        "fz_path": "<YOUR_FZ_PATH>",
+        "quote": "\"",
+        "csvTypeMust": "json",
+        "fz_batched": true,
+        "mapping_order": [],
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "source_mapping": [
+          {
+            "name": "companyid",
+            "fields": [],
+            "alias": "companyid",
+            "length": 536870912,
+            "fieldName": "companyid",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "loginId",
+            "fields": [],
+            "alias": "loginId",
+            "length": 268435456,
+            "fieldName": "loginId",
+            "mode": "NULLABLE",
+            "type": "INTEGER"
+          },
+          {
+            "name": "login",
+            "fields": [],
+            "alias": "login",
+            "length": 64,
+            "fieldName": "login",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "admin",
+            "fields": [],
+            "alias": "admin",
+            "length": 1,
+            "fieldName": "admin",
+            "mode": "NULLABLE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "createDate",
+            "fields": [],
+            "alias": "createDate",
+            "length": 32,
+            "fieldName": "createDate",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "disabled",
+            "fields": [],
+            "alias": "disabled",
+            "length": 1,
+            "fieldName": "disabled",
+            "mode": "NULLABLE",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "email",
+            "fields": [],
+            "alias": "email",
+            "length": 64,
+            "fieldName": "email",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "firstName",
+            "fields": [],
+            "alias": "firstName",
+            "length": 64,
+            "fieldName": "firstName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "fullName",
+            "fields": [],
+            "alias": "fullName",
+            "length": 64,
+            "fieldName": "fullName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "imsUserId",
+            "fields": [],
+            "alias": "imsUserId",
+            "length": 64,
+            "fieldName": "imsUserId",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "lastName",
+            "fields": [],
+            "alias": "lastName",
+            "length": 32,
+            "fieldName": "lastName",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "lastAccess",
+            "fields": [],
+            "alias": "lastAccess",
+            "length": 32,
+            "fieldName": "lastAccess",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "phoneNumber",
+            "fields": [],
+            "alias": "phoneNumber",
+            "length": 4,
+            "fieldName": "phoneNumber",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "tempLoginEnd",
+            "fields": [],
+            "alias": "tempLoginEnd",
+            "length": 32,
+            "fieldName": "tempLoginEnd",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          },
+          {
+            "name": "title",
+            "fields": [],
+            "alias": "title",
+            "length": 64,
+            "fieldName": "title",
+            "mode": "NULLABLE",
+            "type": "STRING"
+          }
+        ],
+        "connection_type": "postgres"
+      },
+      "schema_name": "<YOUR_SCHEMA_NAME>",
+      "analyze_table": true
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": {
+      "enable_scheduler_retry": false,
+      "inherit": null,
+      "retry_count": null,
+      "delay_between_retries": null
+    }
+  },
+  "schedulers": [
+    {
+      "cron_expression": "0 0/1 1/1 * *",
+      "is_enabled": false
+    }
+  ]
+}

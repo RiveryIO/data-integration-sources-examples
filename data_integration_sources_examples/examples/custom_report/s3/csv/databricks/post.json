@@ -1,0 +1,216 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "legacy_custom_report_s3_csv_databricks_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T12:14:11.770000Z",
+    "last_updated_at": "2026-12-29T12:14:11.770000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "s3",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "aws",
+        "extract_method": "all",
+        "file_delimiter": "\\r\\n",
+        "end_date": null,
+        "delimiter": ",",
+        "quote": "\"",
+        "interval_type": "datetime",
+        "required_mapping_flag": false,
+        "file_pattern": "*.csv",
+        "fz_partition": "d",
+        "file_path": "<YOUR_FILE_PATH>",
+        "source_format": "CSV",
+        "interval_time": "dont_split",
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "filters": [
+          {
+            "file_type": "csv",
+            "fields": [],
+            "header_row": 1,
+            "file_adjs": {},
+            "has_headers": true
+          }
+        ],
+        "copied_files": "remain_original",
+        "bucket": "<YOUR_BUCKET>",
+        "gzipTypeMust": null,
+        "start_date": "2026-07-23 13:55:59"
+      }
+    },
+    "target": {
+      "name": "databricks",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "is_key": true,
+            "fields": [],
+            "fieldName": "id",
+            "id": "id"
+          },
+          {
+            "name": "name",
+            "type": "STRING",
+            "fields": [],
+            "fieldName": "name",
+            "id": "name"
+          },
+          {
+            "name": "amount",
+            "type": "FLOAT",
+            "fields": [],
+            "fieldName": "amount",
+            "id": "amount"
+          },
+          {
+            "name": "is_active",
+            "type": "BOOLEAN",
+            "fields": [],
+            "fieldName": "is_active",
+            "id": "is_active"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "dateFormat": "yyyy-mm-dd HH:MM:SS",
+            "fields": [],
+            "fieldName": "created_at",
+            "id": "created_at"
+          }
+        ],
+        "sql_dialect": null,
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "merge",
+      "merge_method": "merge",
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "sync_schema_back": false,
+        "compression": false,
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "quote": "\"",
+        "source_format": "CSV",
+        "header": 1,
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "mapping_order": [],
+        "start_date": 1785756427340,
+        "source_mapping": [
+          {
+            "type": "INTEGER",
+            "length": 8,
+            "fieldName": "id",
+            "name": "id",
+            "fields": []
+          },
+          {
+            "type": "STRING",
+            "length": 4,
+            "fieldName": "name",
+            "name": "name",
+            "fields": []
+          },
+          {
+            "type": "FLOAT",
+            "fieldName": "amount",
+            "name": "amount",
+            "fields": []
+          },
+          {
+            "type": "BOOLEAN",
+            "fieldName": "is_active",
+            "name": "is_active",
+            "fields": []
+          },
+          {
+            "name": "created_at",
+            "dateFormat": "yyyy-mm-dd HH:MM:SS",
+            "fields": [],
+            "time_format": "%Y-%m-%dT%H:%M:%S",
+            "fieldName": "created_at",
+            "type": "TIMESTAMP"
+          }
+        ]
+      },
+      "catalog_name": "<YOUR_CATALOG_NAME>",
+      "schema_name": "<YOUR_SCHEMA_NAME>",
+      "store_in_custom_location": null,
+      "custom_location_type": null,
+      "custom_location_path": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": "0 0/1 1/1 * *",
+      "is_enabled": false
+    }
+  ]
+}

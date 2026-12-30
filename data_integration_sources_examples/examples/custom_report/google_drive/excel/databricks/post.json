@@ -1,0 +1,684 @@
+{
+  "account_id": "<ACCOUNT_ID>",
+  "kind": "main_river",
+  "type": "source_to_target",
+  "name": "legacy_custom_report_google_drive_excel_databricks_mcp_v2",
+  "environment_id": "<ENVIRONMENT_ID>",
+  "environment_name": "Example Environment",
+  "group_id": "<GROUP_ID>",
+  "group_name": "Global",
+  "metadata": {
+    "description": "",
+    "river_status": "active",
+    "current_version_id": "<VERSION_ID>",
+    "created_by": "Example User",
+    "last_updated_by": "Example User",
+    "created_at": "2026-12-29T13:28:54.748000Z",
+    "last_updated_at": "2026-12-29T13:28:54.748000Z",
+    "is_deleted": false,
+    "suspended": null,
+    "last_activated": null,
+    "last_disabled": null
+  },
+  "properties": {
+    "properties_type": "source_to_target",
+    "source": {
+      "name": "google_drive",
+      "connection_id": "<SOURCE_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "run_type": "regular",
+      "cdc_settings": null,
+      "additional_settings": {
+        "connection_type": "google_drive",
+        "extract_method": "all",
+        "filters": [
+          {
+            "file_adjs": {},
+            "file_type": "excel",
+            "fields": [
+              {
+                "source_type": "source",
+                "type": "TIMESTAMP",
+                "name": "Time",
+                "alias": "time"
+              },
+              {
+                "source_type": "source",
+                "length": 2048,
+                "type": "INTEGER",
+                "name": "Channel",
+                "alias": "channel"
+              },
+              {
+                "source_type": "source",
+                "length": 128,
+                "type": "INTEGER",
+                "name": "RSRP",
+                "alias": "rsrp"
+              },
+              {
+                "source_type": "source",
+                "length": 16,
+                "type": "INTEGER",
+                "name": "RSRQ",
+                "alias": "rsrq"
+              },
+              {
+                "source_type": "source",
+                "length": 16,
+                "type": "INTEGER",
+                "name": "SINR",
+                "alias": "sinr"
+              },
+              {
+                "source_type": "source",
+                "length": 128,
+                "type": "INTEGER",
+                "name": "PCI",
+                "alias": "pci"
+              },
+              {
+                "source_type": "source",
+                "length": 4,
+                "type": "INTEGER",
+                "name": "Band",
+                "alias": "band"
+              },
+              {
+                "source_type": "source",
+                "type": "FLOAT",
+                "name": "DL_Mbps",
+                "alias": "dl_mbps"
+              },
+              {
+                "source_type": "source",
+                "type": "FLOAT",
+                "name": "UL_Mbps",
+                "alias": "ul_mbps"
+              },
+              {
+                "source_type": "source",
+                "length": 32,
+                "type": "INTEGER",
+                "name": "Latency_ms",
+                "alias": "latency_ms"
+              },
+              {
+                "source_type": "source",
+                "type": "FLOAT",
+                "name": "Lat",
+                "alias": "lat"
+              },
+              {
+                "source_type": "source",
+                "type": "FLOAT",
+                "name": "Lon",
+                "alias": "lon"
+              },
+              {
+                "source_type": "source",
+                "length": 64,
+                "type": "INTEGER",
+                "name": "Speed",
+                "alias": "speed"
+              },
+              {
+                "source_type": "source",
+                "length": 4096,
+                "type": "INTEGER",
+                "name": "Cell_ID",
+                "alias": "cell_id"
+              },
+              {
+                "source_type": "source",
+                "length": 128,
+                "type": "INTEGER",
+                "name": "TAC",
+                "alias": "tac"
+              },
+              {
+                "source_type": "source",
+                "length": 512,
+                "type": "INTEGER",
+                "name": "MCC",
+                "alias": "mcc"
+              },
+              {
+                "source_type": "source",
+                "length": 1,
+                "type": "INTEGER",
+                "name": "MNC",
+                "alias": "mnc"
+              },
+              {
+                "source_type": "source",
+                "length": 128,
+                "type": "INTEGER",
+                "name": "RSSI",
+                "alias": "rssi"
+              },
+              {
+                "source_type": "source",
+                "length": 16,
+                "type": "INTEGER",
+                "name": "CQI",
+                "alias": "cqi"
+              },
+              {
+                "source_type": "source",
+                "length": 4,
+                "type": "STRING",
+                "name": "Notes",
+                "alias": "notes"
+              },
+              {
+                "source_type": "meta_data",
+                "type": "STRING",
+                "name": "file_name",
+                "alias": "file_name"
+              },
+              {
+                "source_type": "meta_data",
+                "type": "STRING",
+                "name": "tab_name",
+                "alias": "sheet_name"
+              },
+              {
+                "source_type": "meta_data",
+                "type": "STRING",
+                "name": "file_path",
+                "alias": "file_path"
+              }
+            ],
+            "header_row": 1,
+            "not_null_columns": "Time, Channel , rrrr, hh",
+            "source_column_by": "name",
+            "has_headers": true,
+            "required_tabs": "2,3"
+          }
+        ],
+        "end_date": null,
+        "quote": "\"",
+        "folder_link": "<YOUR_FOLDER_LINK>",
+        "file_pattern": "API5107_A_name_mode.xlsx",
+        "fz_partition": "d",
+        "delimiter": ",",
+        "required_mapping_flag": false,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "file_delimiter": "\\r\\n",
+        "is_mapping_in_source": true,
+        "fz_batched": true,
+        "gzipTypeMust": null,
+        "start_date": "2026-12-15 18:44:49.674000",
+        "source_format": "CSV"
+      }
+    },
+    "target": {
+      "name": "databricks",
+      "connection_id": "<TARGET_CONNECTION_ID>",
+      "connection_name": "<YOUR_CONNECTION_NAME>",
+      "single_table_settings": {
+        "escape_character": null,
+        "match_keys": null,
+        "mapping": [
+          {
+            "name": "time",
+            "type": "TIMESTAMP",
+            "alias": "time",
+            "fieldName": "time",
+            "dateFormat": "yyyy-mm-dd HH:MM:SS",
+            "id": "time",
+            "fields": []
+          },
+          {
+            "name": "channel",
+            "type": "INTEGER",
+            "alias": "channel",
+            "fieldName": "channel",
+            "id": "channel",
+            "fields": []
+          },
+          {
+            "name": "rsrp",
+            "type": "INTEGER",
+            "alias": "rsrp",
+            "fieldName": "rsrp",
+            "id": "rsrp",
+            "fields": []
+          },
+          {
+            "name": "rsrq",
+            "type": "INTEGER",
+            "alias": "rsrq",
+            "fieldName": "rsrq",
+            "id": "rsrq",
+            "fields": []
+          },
+          {
+            "name": "sinr",
+            "type": "INTEGER",
+            "alias": "sinr",
+            "fieldName": "sinr",
+            "id": "sinr",
+            "fields": []
+          },
+          {
+            "name": "pci",
+            "type": "INTEGER",
+            "alias": "pci",
+            "fieldName": "pci",
+            "id": "pci",
+            "fields": []
+          },
+          {
+            "name": "band",
+            "type": "INTEGER",
+            "alias": "band",
+            "fieldName": "band",
+            "id": "band",
+            "fields": []
+          },
+          {
+            "name": "dl_mbps",
+            "type": "FLOAT",
+            "alias": "dl_mbps",
+            "fieldName": "dl_mbps",
+            "id": "dl_mbps",
+            "fields": []
+          },
+          {
+            "name": "ul_mbps",
+            "type": "FLOAT",
+            "alias": "ul_mbps",
+            "fieldName": "ul_mbps",
+            "id": "ul_mbps",
+            "fields": []
+          },
+          {
+            "name": "latency_ms",
+            "type": "INTEGER",
+            "alias": "latency_ms",
+            "fieldName": "latency_ms",
+            "id": "latency_ms",
+            "fields": []
+          },
+          {
+            "name": "lat",
+            "type": "FLOAT",
+            "alias": "lat",
+            "fieldName": "lat",
+            "id": "lat",
+            "fields": []
+          },
+          {
+            "name": "lon",
+            "type": "FLOAT",
+            "alias": "lon",
+            "fieldName": "lon",
+            "id": "lon",
+            "fields": []
+          },
+          {
+            "name": "speed",
+            "type": "INTEGER",
+            "alias": "speed",
+            "fieldName": "speed",
+            "id": "speed",
+            "fields": []
+          },
+          {
+            "name": "cell_id",
+            "type": "INTEGER",
+            "alias": "cell_id",
+            "fieldName": "cell_id",
+            "id": "cell_id",
+            "fields": []
+          },
+          {
+            "name": "tac",
+            "type": "INTEGER",
+            "alias": "tac",
+            "fieldName": "tac",
+            "id": "tac",
+            "fields": []
+          },
+          {
+            "name": "mcc",
+            "type": "INTEGER",
+            "alias": "mcc",
+            "fieldName": "mcc",
+            "id": "mcc",
+            "fields": []
+          },
+          {
+            "name": "mnc",
+            "type": "INTEGER",
+            "alias": "mnc",
+            "fieldName": "mnc",
+            "id": "mnc",
+            "fields": []
+          },
+          {
+            "name": "rssi",
+            "type": "INTEGER",
+            "alias": "rssi",
+            "fieldName": "rssi",
+            "id": "rssi",
+            "fields": []
+          },
+          {
+            "name": "cqi",
+            "type": "INTEGER",
+            "alias": "cqi",
+            "fieldName": "cqi",
+            "id": "cqi",
+            "fields": []
+          },
+          {
+            "name": "notes",
+            "type": "STRING",
+            "alias": "notes",
+            "fieldName": "notes",
+            "id": "notes",
+            "fields": []
+          },
+          {
+            "name": "file_name",
+            "type": "STRING",
+            "alias": "file_name",
+            "fieldName": "file_name",
+            "id": "file_name",
+            "fields": []
+          },
+          {
+            "name": "sheet_name",
+            "type": "STRING",
+            "alias": "sheet_name",
+            "fieldName": "sheet_name",
+            "id": "sheet_name",
+            "fields": []
+          },
+          {
+            "name": "file_path",
+            "type": "STRING",
+            "alias": "file_path",
+            "fieldName": "file_path",
+            "id": "file_path",
+            "fields": []
+          }
+        ],
+        "sql_dialect": null,
+        "split_tables": "no",
+        "split_data": null,
+        "split_interval": null,
+        "partition_type": null,
+        "partition_granularity": null,
+        "distribution_method": null
+      },
+      "table_name": "<YOUR_TABLE_NAME>",
+      "target_prefix": null,
+      "is_ordered_merge_key": null,
+      "order_expression": null,
+      "loading_method": "overwrite",
+      "merge_method": null,
+      "file_zone_settings": {
+        "path": "<YOUR_PATH>",
+        "bucket_name": "<YOUR_BUCKET_NAME>",
+        "partitioned_kind": "by_day",
+        "fz_loading_mode": "auto-period"
+      },
+      "file_path_destination": null,
+      "additional_settings": {
+        "allow_jagged_rows": true,
+        "sync_schema_back": false,
+        "compression": false,
+        "ignore_unknown_values": true,
+        "delimiter": ",",
+        "quote": "\"",
+        "source_format": "CSV",
+        "header": 1,
+        "fz_batched": true,
+        "fz_path": "<YOUR_FZ_PATH>",
+        "max_bad_records": 0,
+        "allow_quoted_new_line": true,
+        "mapping_order": [],
+        "start_date": 1797409730378,
+        "source_mapping": [
+          {
+            "name": "Time",
+            "source_type": "source",
+            "fields": [],
+            "dateFormat": "yyyy-mm-dd HH:MM:SS",
+            "alias": "time",
+            "fieldName": "time",
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "Channel",
+            "source_type": "source",
+            "fields": [],
+            "alias": "channel",
+            "length": 2048,
+            "fieldName": "channel",
+            "type": "INTEGER"
+          },
+          {
+            "name": "RSRP",
+            "source_type": "source",
+            "fields": [],
+            "alias": "rsrp",
+            "length": 128,
+            "fieldName": "rsrp",
+            "type": "INTEGER"
+          },
+          {
+            "name": "RSRQ",
+            "source_type": "source",
+            "fields": [],
+            "alias": "rsrq",
+            "length": 16,
+            "fieldName": "rsrq",
+            "type": "INTEGER"
+          },
+          {
+            "name": "SINR",
+            "source_type": "source",
+            "fields": [],
+            "alias": "sinr",
+            "length": 16,
+            "fieldName": "sinr",
+            "type": "INTEGER"
+          },
+          {
+            "name": "PCI",
+            "source_type": "source",
+            "fields": [],
+            "alias": "pci",
+            "length": 128,
+            "fieldName": "pci",
+            "type": "INTEGER"
+          },
+          {
+            "name": "Band",
+            "source_type": "source",
+            "fields": [],
+            "alias": "band",
+            "length": 4,
+            "fieldName": "band",
+            "type": "INTEGER"
+          },
+          {
+            "name": "DL_Mbps",
+            "source_type": "source",
+            "fields": [],
+            "alias": "dl_mbps",
+            "fieldName": "dl_mbps",
+            "type": "FLOAT"
+          },
+          {
+            "name": "UL_Mbps",
+            "source_type": "source",
+            "fields": [],
+            "alias": "ul_mbps",
+            "fieldName": "ul_mbps",
+            "type": "FLOAT"
+          },
+          {
+            "name": "Latency_ms",
+            "source_type": "source",
+            "fields": [],
+            "alias": "latency_ms",
+            "length": 32,
+            "fieldName": "latency_ms",
+            "type": "INTEGER"
+          },
+          {
+            "name": "Lat",
+            "source_type": "source",
+            "fields": [],
+            "alias": "lat",
+            "fieldName": "lat",
+            "type": "FLOAT"
+          },
+          {
+            "name": "Lon",
+            "source_type": "source",
+            "fields": [],
+            "alias": "lon",
+            "fieldName": "lon",
+            "type": "FLOAT"
+          },
+          {
+            "name": "Speed",
+            "source_type": "source",
+            "fields": [],
+            "alias": "speed",
+            "length": 64,
+            "fieldName": "speed",
+            "type": "INTEGER"
+          },
+          {
+            "name": "Cell_ID",
+            "source_type": "source",
+            "fields": [],
+            "alias": "cell_id",
+            "length": 4096,
+            "fieldName": "cell_id",
+            "type": "INTEGER"
+          },
+          {
+            "name": "TAC",
+            "source_type": "source",
+            "fields": [],
+            "alias": "tac",
+            "length": 128,
+            "fieldName": "tac",
+            "type": "INTEGER"
+          },
+          {
+            "name": "MCC",
+            "source_type": "source",
+            "fields": [],
+            "alias": "mcc",
+            "length": 512,
+            "fieldName": "mcc",
+            "type": "INTEGER"
+          },
+          {
+            "name": "MNC",
+            "source_type": "source",
+            "fields": [],
+            "alias": "mnc",
+            "length": 1,
+            "fieldName": "mnc",
+            "type": "INTEGER"
+          },
+          {
+            "name": "RSSI",
+            "source_type": "source",
+            "fields": [],
+            "alias": "rssi",
+            "length": 128,
+            "fieldName": "rssi",
+            "type": "INTEGER"
+          },
+          {
+            "name": "CQI",
+            "source_type": "source",
+            "fields": [],
+            "alias": "cqi",
+            "length": 16,
+            "fieldName": "cqi",
+            "type": "INTEGER"
+          },
+          {
+            "name": "Notes",
+            "source_type": "source",
+            "fields": [],
+            "alias": "notes",
+            "length": 4,
+            "fieldName": "notes",
+            "type": "STRING"
+          },
+          {
+            "name": "file_name",
+            "source_type": "meta_data",
+            "fields": [],
+            "alias": "file_name",
+            "fieldName": "file_name",
+            "type": "STRING"
+          },
+          {
+            "name": "tab_name",
+            "source_type": "meta_data",
+            "fields": [],
+            "alias": "sheet_name",
+            "fieldName": "sheet_name",
+            "type": "STRING"
+          },
+          {
+            "name": "file_path",
+            "source_type": "meta_data",
+            "fields": [],
+            "alias": "file_path",
+            "fieldName": "file_path",
+            "type": "STRING"
+          }
+        ]
+      },
+      "catalog_name": "<YOUR_CATALOG_NAME>",
+      "schema_name": "<YOUR_SCHEMA_NAME>",
+      "store_in_custom_location": null,
+      "custom_location_type": null,
+      "custom_location_path": null
+    },
+    "schemas": []
+  },
+  "settings": {
+    "run_timeout_seconds": null,
+    "notification": {
+      "warning": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "failure": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": null
+      },
+      "run_threshold": {
+        "email": "{Mail_Alert_Group}",
+        "is_enabled": false,
+        "execution_time_limit_seconds": 0
+      }
+    },
+    "schedule_retry_config": null
+  },
+  "schedulers": [
+    {
+      "cron_expression": null,
+      "is_enabled": false
+    }
+  ]
+}
